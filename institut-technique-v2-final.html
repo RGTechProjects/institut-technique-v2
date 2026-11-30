@@ -5265,7 +5265,7 @@ function vueCommissions(){
   if(ficheVar && !IDX[ficheVar]) ficheVar = '';
   if(ficheOutil && !(S.agrotech?.outils||[]).some(o=>o.id===ficheOutil)) ficheOutil = '';
   const corps = comActive==='csan' ? (comPartie==='essais' ? partieEssaisSan(anCom) : comPartie==='leviers' ? partieLeviers() : comPartie==='tarifs' ? partieTarifs() : partieCommission(c, anCom))
-    : comActive==='cvto' ? (comPartie==='essais' ? (cvtDispo(anCom) ? (CVT.ancien ? cvtRetourNouveau('essais')+partieEssais(anCom) : partieCVT()) : (estAdmin() ? '<div class="cvt">'+cvtImport()+'</div>' : '')+partieEssais(anCom)) : comPartie==='lp' ? (cvtDispo(anCom) ? (CVT.lpAncien ? cvtRetourNouveau('lp')+partieListe(anCom) : partieCVTLP()) : partieListe(anCom)) : comPartie==='prix' ? partiePrix(anCom) : partieCommission(c, anCom))
+    : comActive==='cvto' ? (comPartie==='essais' ? (cvtDispo(anCom) ? (CVT.ancien ? cvtRetourNouveau('essais')+partieEssais(anCom) : partieCVT()) : (peutEditer() ? '<div class="cvt">'+cvtImport()+'</div>' : '')+partieEssais(anCom)) : comPartie==='lp' ? (cvtDispo(anCom) ? (CVT.lpAncien ? cvtRetourNouveau('lp')+partieListe(anCom) : partieCVTLP()) : partieListe(anCom)) : comPartie==='prix' ? partiePrix(anCom) : partieCommission(c, anCom))
     : comActive==='cvfr' ? (comPartie==='essais' ? partieFraiseEssais() : comPartie==='liste' ? partieFraiseListes() : partieCommission(c, anCom))
     : (comPartie==='veille' ? partieVeille() : comPartie==='pilotes' ? partiePilotes() : comPartie==='methode' ? partieMethode() : partieCommission(c, anCom));
   const avecAn = comActive==='cvto' || comActive==='csan' || comPartie==='commission';
@@ -6050,7 +6050,7 @@ function cvtAccueil(){
       <div class="cvt-cards">${['inv', 'cam', 'prod'].map(carte).join('')}
         ${autres.map(([k, t, d])=>`<button class="cvt-card" data-cvt-ancien="${k}"><b>${t}</b><p>${d}</p><p class="n">Ouvrir les résultats</p></button>`).join('')}</div></div></section>
   <section class="cvt-p" id="cvt-banque">${cvtBanque()}</section>
-  ${estAdmin() ? cvtImport() : ''}`;
+  ${peutEditer() ? cvtImport() : ''}`;
 }
 const cvtImport = () => `<section class="cvt-p no-print"><div class="mc-pdf"><label class="btn sec">Importer les résultats (fichier de la maquette)<input type="file" accept=".html,.json" data-cvt-import hidden></label>${S.cvt?.importe ? `<span class="cvt-mute cvt-sm">${h(S.cvt.fichier || '')} · ${h(S.cvt.importe)}</span>` : ''}</div></section>`;
 
@@ -6231,7 +6231,7 @@ const cvtRetourNouveau = (partie) => `<div class="cvt-retourbar no-print"><butto
     if(t.matches?.('[data-cvt-dsel]') && peutEditer()){ const v = cvtVar(t.dataset.cvtDsel); if(!v) return; cvtSetAvis(v.id, t.value===(v.sites.cam?.avis || '') ? null : t.value); vueCommissions(); return; }
     if(t.matches?.('[data-cvt-note]') && peutEditer()){ cvtSetAvis(CVT.id, undefined, t.value.trim()); return; }
     if(t.matches?.('[data-cvt-aop]')){ CVT.lp.aop = t.value; vueCommissions(); return; }
-    if(t.matches?.('[data-cvt-import]') && t.files[0]){ if(!estAdmin()) return; const f = t.files[0]; t.value = ''; await cvtImporter(f); } });
+    if(t.matches?.('[data-cvt-import]') && t.files[0]){ if(!peutEditer()) return; const f = t.files[0]; t.value = ''; await cvtImporter(f); } });
 })();
 
 /* ---------- import (administratrice) : fichier HTML de la maquette ou export JSON ---------- */
@@ -6364,7 +6364,7 @@ function partieCommission(c, an){
   if(c.id==='cagt') return `${timelineCagt(an)}${vueCadres(c, an)}<div class="deux com-bas">${membresB}</div>`;   // frise du calendrier, puis les documents de la commission
   return `${calendrier}<div class="deux com-bas">${membresB}${vueCadres(c, an)}</div>
     ${c.id==='cvto' ? docsEssaisAn(an) : c.id==='csan' ? docsSanAn(an) : c.id==='cvfr' ? docsFraise(an) : ''}
-    ${c.id==='cagt' ? '' : `<div class="carte"><h3>Ressources communes</h3><p class="aide">Arborescence SharePoint de l'Institut, commune à toutes les commissions.</p>${blocDocs('sharepoint', !peutEditer())}</div>`}`;
+    ${c.id==='cagt' || c.id==='cvto' ? '' : `<div class="carte"><h3>Ressources communes</h3><p class="aide">Arborescence SharePoint de l'Institut, commune à toutes les commissions.</p>${blocDocs('sharepoint', !peutEditer())}</div>`}`;
 }
 /* Documents cadres de la campagne (an-1 / an) : listes, règles, profils produits… La version la plus récente de chaque document est mise en avant. */
 function vueCadres(c, an){
