@@ -2185,6 +2185,36 @@ td.g,td.o,td.r{font-weight:700} td.g{color:#2E7A4E; background:rgba(46,122,78,.0
 @media(max-width:900px){ .cvt-mapgrid,.cvt-g2{grid-template-columns:1fr} .cvt-seghead{grid-template-columns:90px minmax(0,1fr)} .cvt-seghead svg{width:90px} .cvt-vhead{grid-template-columns:1fr} .cvt-qrow{grid-template-columns:86px minmax(0,1fr)} }
 @media(prefers-reduced-motion:reduce){ .cvt-seg{animation:none !important} }
 @media print{ .cvt-search,.cvt-stabs,.cvt-decb{display:none !important} }
+/* ---- Agro-Tech Innovation : bandeau d'ouverture, futur mais sobre ---- */
+.at-hud{position:relative; border-radius:20px; margin:0 0 16px; padding:clamp(14px,2vw,22px); background:linear-gradient(135deg,#FFFFFF,#EDF4FA); border:1px solid #CFE0EE; box-shadow:0 6px 20px rgba(30,70,110,.07)}
+.at-hud-tete{display:flex; align-items:center; justify-content:space-between; gap:16px}
+.at-hud-sur{display:inline-flex; align-items:center; gap:8px; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:11px; letter-spacing:.1em; color:#4C7BA3; text-transform:uppercase}
+.at-led{width:8px; height:8px; border-radius:50%; background:#2E9E78}
+.at-hud h2{margin:6px 0 4px; font-family:'Archivo',sans-serif; font-weight:700; font-size:clamp(22px,2.6vw,28px); color:#1F4468; border:0; padding:0; background:none; text-transform:none; letter-spacing:0}
+.at-hud-txt p{margin:0; max-width:640px; font-size:14px; color:#5B7287}
+.at-robot{width:62px; height:62px; flex:none} .at-r-anneau,.at-r-anneau2{display:none}
+.at-hud-kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:16px}
+.at-hud-k{position:relative; overflow:hidden; padding:13px 16px 11px; border-radius:16px; color:#fff; background:linear-gradient(135deg,var(--kc,#2E9DBF),color-mix(in srgb,var(--kc,#2E9DBF) 58%,#0B2038)); box-shadow:0 6px 16px color-mix(in srgb,var(--kc,#2E9DBF) 28%,transparent); animation:pxMonte .6s cubic-bezier(.2,.8,.3,1) both; animation-delay:var(--d,0ms); transition:transform .2s}
+.at-hud-k:hover{transform:translateY(-3px)} .at-hud-k::after{content:''; position:absolute; right:-26px; top:-30px; width:100px; height:100px; border-radius:50%; background:rgba(255,255,255,.15)}
+.at-hud-k b{position:relative; display:block; font-family:'Archivo',sans-serif; font-weight:700; font-size:clamp(24px,2.6vw,30px); line-height:1.1; font-variant-numeric:tabular-nums; z-index:1} .at-hud-k span{position:relative; display:block; margin-top:3px; font-size:13px; font-weight:600; z-index:1} .at-hud-k small{position:relative; display:block; margin-top:3px; font-size:11.5px; opacity:.88; z-index:1}
+.at-hud h3{margin:0 0 8px; font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:11.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#4C7BA3; border:0; padding:0; background:none} .at-hud h3 small{margin-left:8px; font-weight:400; letter-spacing:.03em; text-transform:none; color:#8AA3B8}
+.at-hud-trio{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr); gap:18px; margin-top:18px; align-items:start} .at-hud-duo{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:18px; margin-top:18px; align-items:start}
+.at-pipe{display:flex; gap:6px} .at-pipe-s{flex:1 1 0; min-width:62px; display:flex; flex-direction:column; gap:2px; padding:9px 10px; text-align:left; border-radius:12px; cursor:pointer; font:inherit; color:#1F4468; background:color-mix(in srgb,var(--c) 13%,#fff); border:1px solid color-mix(in srgb,var(--c) 40%,#fff); transition:transform .15s,box-shadow .15s}
+.at-pipe-s.fixe{cursor:default} .at-pipe-s:hover{transform:translateY(-2px); box-shadow:0 6px 14px color-mix(in srgb,var(--c) 25%,transparent)} .at-pipe-s.fixe:hover{transform:none; box-shadow:none} .at-pipe-s.on{outline:2px solid var(--c); outline-offset:1px; background:color-mix(in srgb,var(--c) 24%,#fff)}
+.at-pipe-s b{font-family:'Archivo',sans-serif; font-size:22px; color:color-mix(in srgb,var(--c) 78%,#000)} .at-pipe-s span{font-size:11.5px; line-height:1.25; color:#3E5B75}
+.at-mat-l{display:flex; align-items:center} .at-mat-n{display:flex; flex-direction:column; align-items:center; gap:2px; min-width:60px; padding:8px 10px; border-radius:12px; border:1px solid color-mix(in srgb,var(--c) 45%,#fff); background:color-mix(in srgb,var(--c) 12%,#fff)}
+.at-mat-n i{font-style:normal; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em; color:#3E5B75} .at-mat-n b{font-family:'Archivo',sans-serif; font-size:22px; color:color-mix(in srgb,var(--c) 78%,#000)}
+.at-mat-t{flex:1; min-width:14px; height:0; border-top:2px dashed #B9CEDF}
+.at-sig{display:flex; flex-direction:column; gap:3px} .at-sig-l{display:grid; grid-template-columns:minmax(80px,1.1fr) minmax(0,1.6fr) 24px; gap:8px; align-items:center; padding:3px 4px; border:0; border-radius:6px; background:none; cursor:pointer; font:inherit; color:#3E5B75; text-align:left; font-size:12px}
+.at-sig-l:hover,.at-sig-l.on{background:#E3EEF7} .at-sig-l span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap} .at-sig-l i{display:block; height:8px; border-radius:99px; background:#DCE8F2; position:relative; overflow:hidden} .at-sig-l i::after{content:''; position:absolute; inset:0 auto 0 0; width:var(--w); background:linear-gradient(90deg,#2E9DBF,#4C6FC4); border-radius:99px} .at-sig-l b{font-family:'Archivo',sans-serif; font-size:12.5px; color:#1F4468; text-align:right}
+.at-sites-l{display:flex; flex-wrap:wrap; gap:6px} .at-sites-l span{font-size:11.5px; padding:3px 10px; border-radius:99px; border:1px solid #BFD6E8; background:#F1F7FC; color:#3E5B75}
+.at-circuit{display:flex; align-items:flex-start; margin-top:18px; overflow-x:auto; padding-bottom:4px} .at-noeud{display:flex; flex-direction:column; align-items:center; gap:7px; min-width:110px; max-width:140px; text-align:center}
+.at-noeud i{display:grid; place-items:center; width:38px; height:38px; border-radius:50%; font-style:normal; font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#fff; background:linear-gradient(135deg,#2E9DBF,#4C6FC4)} .at-noeud b{font-size:12.5px; line-height:1.3; color:#1F4468}
+.at-fil{flex:1; min-width:24px; height:0; margin-top:19px; border-top:2px dashed #B9CEDF}
+@media(max-width:1100px){ .at-hud-trio,.at-hud-duo{grid-template-columns:1fr} .at-pipe{flex-wrap:wrap} }
+@media(max-width:600px){ .at-robot{width:48px; height:48px} .at-hud-kpis{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media(prefers-reduced-motion:reduce){ .at-hud-k{animation:none !important} }
+.at-dl{display:grid; grid-template-columns:auto minmax(0,1fr); gap:3px 10px; margin:6px 0 0; font-size:12.5px} .at-dl dt{color:var(--ardoise); font-weight:600} .at-dl dd{margin:0; color:var(--encre)}
 </style>
 </head>
 <body>
@@ -6052,7 +6082,7 @@ function cvtAccueil(){
   <section class="cvt-p" id="cvt-banque">${cvtBanque()}</section>
   ${peutEditer() ? cvtImport() : ''}`;
 }
-const cvtImport = () => `<section class="cvt-p no-print"><div class="mc-pdf"><label class="btn sec">Importer les résultats (fichier de la maquette)<input type="file" accept=".html,.json" data-cvt-import hidden></label>${S.cvt?.importe ? `<span class="cvt-mute cvt-sm">${h(S.cvt.fichier || '')} · ${h(S.cvt.importe)}</span>` : ''}</div></section>`;
+const cvtImport = () => `<section class="cvt-p no-print"><div class="mc-pdf"><label class="btn sec">Ajouter les résultats<input type="file" accept=".html,.json" data-cvt-import hidden></label></div></section>`;
 
 /* ---------- segment ---------- */
 function cvtSegment(slug){
@@ -6361,7 +6391,7 @@ function partieCommission(c, an){
     <p class="aide">Référents de l'enjeu ${h(e.nom)} dans le fichier Excel de la cartographie.</p>
     <div class="com-membres">${membres.map(m=>`<div class="membre"><span>${h(m.n)}</span><span class="st">${m.s}</span></div>`).join('')}</div>
     ${externes.length?`<div class="sous">Externes</div>${externes.map(x=>`<div class="membre"><span>${h(x)}</span><span class="st">Externe</span></div>`).join('')}`:''}</div>`;
-  if(c.id==='cagt') return `${timelineCagt(an)}${vueCadres(c, an)}<div class="deux com-bas">${membresB}</div>`;   // frise du calendrier, puis les documents de la commission
+  if(c.id==='cagt') return `${atHudCom(an, membres.length)}${timelineCagt(an)}${vueCadres(c, an)}<div class="deux com-bas">${membresB}</div>`;   // frise du calendrier, puis les documents de la commission
   return `${calendrier}<div class="deux com-bas">${membresB}${vueCadres(c, an)}</div>
     ${c.id==='cvto' ? docsEssaisAn(an) : c.id==='csan' ? docsSanAn(an) : c.id==='cvfr' ? docsFraise(an) : ''}
     ${c.id==='cagt' || c.id==='cvto' ? '' : `<div class="carte"><h3>Ressources communes</h3><p class="aide">Arborescence SharePoint de l'Institut, commune à toutes les commissions.</p>${blocDocs('sharepoint', !peutEditer())}</div>`}`;
@@ -7412,14 +7442,14 @@ const docsParCat = docs => { const cats = [...new Set(docs.map(d=>d.cat||'Docume
 /* ---------------- Agro-Tech Innovation : veille technologique ---------------- */
 const STATUT_AT = {essai:['Essai en cours','info'], contacte:['Contacté','info'], repere:['Fiche seule','info'], acontacter:['À contacter','nd'], abandon:['Pas d\'intérêt','non']};
 const ORDRE_AT = ['essai','contacte','repere','acontacter','abandon'];
-const RETOUR_AT = {'Positive':'ok', 'Positif':'ok', 'Moyen':'part', 'À surveiller':'part', 'En attente':'part', 'En cours':'info', 'Pas concluant':'non', 'Négatif':'non'};
+const RETOUR_AT = {'Positive':'ok', 'Positif':'ok', 'Prometteur':'ok', 'Moyen':'part', 'À surveiller':'part', 'En attente':'part', 'En cours':'info', 'Pas concluant':'non', 'Négatif':'non'};
 const okRet = o => o.retour && o.retour!=="Pas d'essai";
-const RES_ESSAI = {'Positif':'ok', 'Moyen':'part', 'À surveiller':'part', 'Pas concluant':'non', 'Négatif':'non', 'En cours':'info'};
+const RES_ESSAI = {'Positif':'ok', 'Prometteur':'ok', 'Moyen':'part', 'À surveiller':'part', 'Pas concluant':'non', 'Négatif':'non', 'En cours':'info'};
 /* Résultat d'un essai : tant que l'année suivie n'est pas terminée (et que l'essai n'a pas de date de fin passée), l'essai est « En cours » ;
    à la clôture on lit le résultat saisi dans le fichier Excel (feuille « Essais »). « À surveiller » = essai non concluant, mais outil gardé à l'œil. */
 const MOIS_EN = {jan:0, feb:1, mar:2, apr:3, may:4, jun:5, jul:6, aug:7, sep:8, oct:9, nov:10, dec:11};
 const finEssai = l => { const m = String(l?.fin||'').trim().match(/^([A-Za-z]{3})\w*\s+(\d{4})$/); return m && MOIS_EN[m[1].toLowerCase()]!==undefined ? new Date(+m[2], MOIS_EN[m[1].toLowerCase()]+1, 1) : null; };   // 1er jour du mois suivant la fin
-const anneeEssaiTerminee = () => { const an = +(S.agrotech?.essais?.annee||0); return !!an && new Date() >= new Date(an+1, 0, 1); };
+const anneeEssaiTerminee = () => { const E = S.agrotech?.essais, an = +(E?.annee||0); return !!an && (!!E.resultatsPublies || new Date() >= new Date(an+1, 0, 1)); };   // résultats montrés à la clôture de l'année, ou dès qu'ils ont été présentés à la commission (resultatsPublies)
 function resEssai(l){ if(!l) return null; const f = finEssai(l), final = anneeEssaiTerminee() || (f && new Date()>=f), r = String(l.resultat||'').trim();
   if(!final || !r) return {lib:'En cours', libs:['En cours'], final:false};
   return {lib:r, libs: r==='À surveiller' ? ['Pas concluant','À surveiller'] : [r], final:true}; }
@@ -7438,7 +7468,7 @@ function suiviEssais(A){
   const E = A.essais; if(!E?.lignes?.length) return '';
   const cpt = {}; E.lignes.forEach(l=>{ const x = resEssai(l); x.libs.forEach(s=>{ cpt[s] = (cpt[s]||0)+1; }); });
   return `<div class="carte"><h3>Suivi des essais ${h(E.annee)} — résultats des tests terrain</h3>
-    <p class="aide">Ce que les sites pilotes ont mesuré. Cliquez sur un essai pour ouvrir la fiche de l'outil. ${anneeEssaiTerminee() ? 'Les résultats sont ceux saisis dans le fichier Excel de suivi.' : `Les essais ${h(E.annee)} sont en cours : leur résultat (positif, moyen, pas concluant…) sera affiché à la clôture de l'année, d'après le fichier Excel de suivi.`}</p>
+    <p class="aide">Ce que les sites pilotes ont mesuré. Cliquez sur un essai pour ouvrir la fiche de l'outil. ${anneeEssaiTerminee() ? (E.resultatsPublies ? 'Résultats présentés à la commission du '+h(E.resultatsPublies)+'.' : 'Les résultats sont ceux saisis dans le fichier Excel de suivi.') : `Les essais ${h(E.annee)} sont en cours : leur résultat (positif, moyen, pas concluant…) sera affiché à la clôture de l'année, d'après le fichier Excel de suivi.`}</p>
     <div class="at-stats">${Object.entries(cpt).map(([l,n])=>`<div class="at-stat bil-${RES_ESSAI[l]||'nd'}"><b>${n}</b><span>${h(l)}</span></div>`).join('')}</div>
     <div class="at-essais">${E.lignes.map(l=>{ const o = outilDeEssai(l), c = clsResAt(l);
       return `<article class="at-es r-${c}"${o?` data-outil="${h(o.id)}" tabindex="0" role="button"`:''}><header><b>${h(l.entreprise)}</b>${badgesRes(l)}</header>
@@ -7461,11 +7491,10 @@ function partieVeille(){
   const l = all.filter(o=>(!f.statut || o.statut===f.statut) && (!f.cat || o.cat===f.cat));
   const expl = Object.fromEntries((A.legende?.statuts||[]).map(x=>[x[0], x[2]]));
   const groupes = f.statut ? [[f.statut, l]] : ORDRE_AT.map(s=>[s, l.filter(o=>o.statut===s)]).filter(g=>g[1].length);
-  return `<div class="carte at-haut"><h3>Veille technologique — ${all.length} outils et entreprises</h3>
+  return atHudVeille(all, cs, cc, f) + `<div class="carte at-haut"><h3>Veille technologique — ${all.length} outils et entreprises</h3>
     <div class="sx-tete"><span class="sx-resume">Suivi tenu par la commission, mis à jour en ${h(A.majVeille||'—')} (${h(A.fichier||'')}).</span>
       <span class="sx-sp">${liensDoc(A.lien).ouvrir?`<a class="btn-ouvrir" href="${h(liensDoc(A.lien).ouvrir)}" target="_blank" rel="noopener">Ouvrir le tableau Excel</a>`:''}</span></div>
     <p class="aide">Cliquez sur un statut pour filtrer, ou sur un outil pour ouvrir sa fiche : description, maturité, sites pilotes, résultat de l'essai, limites, contact et documents. Les tarifs des fournisseurs ne sont pas repris ici.</p>
-    <div class="at-stats">${ORDRE_AT.filter(s=>cs[s]).map(s=>`<button class="at-stat st-${s}${f.statut===s?' on':''}" data-at-f="statut|${f.statut===s?'':s}" aria-pressed="${f.statut===s}"><b>${cs[s]}</b><span>${h(STATUT_AT[s][0])}</span></button>`).join('')}</div>
     <div class="san-filtre"><span>Catégorie</span><button class="chip" data-at-f="cat|" aria-pressed="${!f.cat}">Toutes</button>${Object.keys(cc).sort((a,b)=>cc[b]-cc[a]).map(c=>`<button class="chip" data-at-f="cat|${f.cat===c?'':h(c)}" aria-pressed="${f.cat===c}">${h(c)} <small>${cc[c]}</small></button>`).join('')}</div></div>
     ${groupes.map(([s, g])=>`<section class="carte at-groupe"><h4 class="at-gt st-${s}">${h(STATUT_AT[s][0])} <span>${g.length}</span><small>${h(expl[s]||'')}</small></h4>
       <div class="at-grille">${g.slice().sort((a,b)=>a.nom.localeCompare(b.nom,'fr')).map(carteOutil).join('')}</div></section>`).join('') || '<div class="carte"><p class="aide">Aucun outil pour ce filtre.</p></div>'}
@@ -7495,15 +7524,69 @@ function vueFicheOutil(id){
     <p class="aide sf-note">Données du tableau de veille de la commission et des fiches innovations. Les montants et conditions commerciales des fournisseurs ne sont pas repris dans l'app ; les documents commerciaux sont signalés « confidentiel ».</p>
   </aside>`;
 }
+/* ---------------- Agro-Tech : habillage « poste de pilotage » (robotique, futur) ---------------- */
+const AT_COUL = {essai:'#2E9DBF', contacte:'#4C6FC4', repere:'#8A68BA', acontacter:'#D9902B', abandon:'#D1648C'};
+const AT_DV = {DV1:['#D1648C', 'Stade expérimental'], DV2:['#D9902B', 'Recherche et développement'], DV3:['#2E9E78', 'Essais en production possible']};
+function atRobot(){
+  return `<svg class="at-robot" viewBox="0 0 140 140" role="img" aria-label="Robot">
+    <defs><linearGradient id="atRg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27435F"/><stop offset="1" stop-color="#0E2036"/></linearGradient><radialGradient id="atRe" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E8FFFF"/><stop offset=".45" stop-color="#2E9DBF"/><stop offset="1" stop-color="#2E9DBF" stop-opacity="0"/></radialGradient></defs>
+    <circle class="at-r-anneau" cx="70" cy="70" r="64" fill="none" stroke="#2E9DBF" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="3 9"/>
+    <circle class="at-r-anneau2" cx="70" cy="70" r="55" fill="none" stroke="#4C6FC4" stroke-opacity=".5" stroke-width="1" stroke-dasharray="22 14"/>
+    <line x1="70" y1="26" x2="70" y2="40" stroke="#2E9DBF" stroke-width="3" stroke-linecap="round"/><circle class="at-r-led" cx="70" cy="23" r="5" fill="#2E9DBF"/>
+    <rect x="26" y="62" width="9" height="26" rx="4" fill="#1B3550" stroke="#2E9DBF" stroke-opacity=".6"/><rect x="105" y="62" width="9" height="26" rx="4" fill="#1B3550" stroke="#2E9DBF" stroke-opacity=".6"/>
+    <rect x="36" y="40" width="68" height="58" rx="16" fill="url(#atRg)" stroke="#2E9DBF" stroke-opacity=".8" stroke-width="1.8"/>
+    <rect x="44" y="52" width="52" height="26" rx="10" fill="#07131F" stroke="#2E9DBF" stroke-opacity=".35"/>
+    <g class="at-r-yeux"><circle cx="58" cy="65" r="8" fill="url(#atRe)"/><circle cx="82" cy="65" r="8" fill="url(#atRe)"/><circle cx="58" cy="65" r="3.5" fill="#fff"/><circle cx="82" cy="65" r="3.5" fill="#fff"/></g>
+    <g fill="#2E9DBF" opacity=".85"><rect x="52" y="85" width="6" height="4" rx="1"/><rect x="61" y="85" width="6" height="4" rx="1"/><rect x="70" y="85" width="6" height="4" rx="1"/><rect x="79" y="85" width="6" height="4" rx="1"/></g>
+    <path d="M52 104 h36 l10 14 h-56z" fill="#16304A" stroke="#2E9DBF" stroke-opacity=".5"/><circle cx="70" cy="111" r="3" fill="#2E9E78"/>
+  </svg>`;
+}
+function atHud(titre, sous, kpis, extra = ''){
+  return `<section class="at-hud" aria-label="${h(titre)}">
+    <div class="at-hud-tete"><div class="at-hud-txt"><span class="at-hud-sur"><i class="at-led"></i>AGRO-TECH INNOVATION · SERRE DU FUTUR</span><h2>${h(titre)}</h2><p>${h(sous)}</p></div>${atRobot()}</div>
+    <div class="at-hud-kpis">${kpis.map(([v, lib, sous2, c], i)=>`<div class="at-hud-k" style="--d:${i*80}ms${c ? ';--kc:'+c : ''}"><b data-compte="${v}" data-dec="0">${(+v).toLocaleString('fr-FR')}</b><span>${h(lib)}</span>${sous2 ? `<small>${h(sous2)}</small>` : ''}</div>`).join('')}</div>${extra}</section>`;
+}
+const atNbSites = outils => new Set(outils.flatMap(o=>(o.sites||[]).map(s=>s.replace(/\s*\(.*$/, '').toLowerCase()))).size;
+/* veille : le pipeline des statuts sert de filtre */
+function atHudVeille(all, cs, cc, f){
+  const sites = atNbSites(all), dv = d => all.filter(o=>o.dv===d).length, cats = Object.keys(cc).sort((a, b)=>cc[b]-cc[a]), mx = Math.max(1, ...cats.map(c=>cc[c]));
+  const pipe = `<div class="at-pipe-b" role="group" aria-label="Pipeline des outils par statut"><h3>Pipeline des outils <small>cliquez pour filtrer</small></h3><div class="at-pipe">${ORDRE_AT.filter(s=>cs[s]).map(s=>`<button class="at-pipe-s${f.statut===s ? ' on' : ''}" style="flex:${Math.max(cs[s], 2)};--c:${AT_COUL[s]}" data-at-f="statut|${f.statut===s ? '' : s}" aria-pressed="${f.statut===s}"><b>${cs[s]}</b><span>${h(STATUT_AT[s][0])}</span></button>`).join('')}</div></div>`;
+  const maturite = `<div class="at-mat" aria-label="Maturité des outils"><h3>Maturité <small>DV</small></h3><div class="at-mat-l">${['DV1', 'DV2', 'DV3'].map((d, i)=>`<div class="at-mat-n" style="--c:${AT_DV[d][0]}" title="${h(AT_DV[d][1])}"><i>${d}</i><b>${dv(d)}</b></div>${i<2 ? '<em class="at-mat-t" aria-hidden="true"></em>' : ''}`).join('')}</div></div>`;
+  const signal = `<div class="at-sig" aria-label="Catégories"><h3>Catégories <small>${cats.length} domaines</small></h3>${cats.slice(0, 6).map(c=>`<button class="at-sig-l${f.cat===c ? ' on' : ''}" data-at-f="cat|${f.cat===c ? '' : h(c)}" aria-pressed="${f.cat===c}"><span>${h(c)}</span><i style="--w:${Math.round(cc[c]/mx*100)}%"></i><b>${cc[c]}</b></button>`).join('')}</div>`;
+  return atHud('Veille technologique', "Robots, capteurs, pièges connectés, IA : les technologies suivies par la commission et leur avancement.",
+    [[all.length, 'technologies suivies', `${cats.length} catégories`, '#2E9DBF'], [cs.essai || 0, 'en essai terrain', 'sur sites pilotes', '#2E9E78'], [sites, 'sites pilotes', 'chez les OP', '#4C6FC4'], [dv('DV3'), 'prêtes DV3', 'essais en production possibles', '#2E9E78'], [(cs.contacte || 0)+(cs.acontacter || 0), 'à relancer ou contactées', 'fournisseurs', '#D9902B'], [all.reduce((n, o)=>n+(o.docs?.length || 0), 0), 'documents', 'fiches, offres, présentations', '#8A68BA']],
+    `<div class="at-hud-trio">${pipe}${maturite}${signal}</div>`);
+}
+function atHudPilotes(A, pil, nbSites){
+  const E = A.essais, L = E?.lignes || [], cpt = {}; L.forEach(l=>resEssai(l).libs.forEach(s=>{ cpt[s] = (cpt[s] || 0)+1; }));
+  const unites = pil.reduce((n, o)=>n+(parseInt(o.nb) || 0), 0), pos = (cpt['Positif'] || 0)+(cpt['Prometteur'] || 0), ec = cpt['En cours'] || 0;
+  const COUL = {'Positif':'#2E9E78', 'Prometteur':'#2E9E78', 'Moyen':'#D9902B', 'À surveiller':'#D9902B', 'Pas concluant':'#D1648C', 'Négatif':'#D1648C', 'En cours':'#2E9DBF'}, tot = Math.max(1, Object.values(cpt).reduce((a, b)=>a+b, 0));
+  const sites = [...new Set(pil.flatMap(o=>(o.sites || []).map(s=>s.replace(/\s*\(.*$/, '').trim())))].filter(Boolean).slice(0, 14);
+  const barre = Object.keys(cpt).length ? `<div class="at-hud-duo"><div class="at-pipe-b"><h3>Résultats des essais ${h(E?.annee || '')} <small>${L.length} essais suivis</small></h3><div class="at-pipe">${Object.entries(cpt).map(([s, n])=>`<div class="at-pipe-s fixe" style="flex:${Math.max(n, 2)};--c:${COUL[s] || '#4C6FC4'}"><b>${n}</b><span>${h(s)}</span></div>`).join('')}</div></div>
+    <div class="at-sites"><h3>Sites pilotes <small>${nbSites}</small></h3><div class="at-sites-l">${sites.map(s=>`<span>${h(s)}</span>`).join('')}</div></div></div>` : '';
+  return atHud('Projets pilotes', "Les outils testés sur le terrain, site par site, et ce que les essais ont montré.",
+    [[pil.length, 'outils en essai', 'sites pilotes', '#2E9DBF'], [nbSites, 'sites pilotes', 'chez les OP', '#4C6FC4'], [L.length, 'essais suivis', `campagne ${E?.annee || ''}`, '#8A68BA'], [anneeEssaiTerminee() ? pos : ec, anneeEssaiTerminee() ? 'résultats positifs' : 'essais en cours', anneeEssaiTerminee() ? 'à la clôture' : 'résultat à la clôture', '#2E9E78'], [unites, 'unités déployées', 'robots, capteurs, pièges', '#D9902B'], [A.essais27?.lignes?.length || (A.projets || []).length, A.essais27?.lignes?.length ? 'essais proposés '+A.essais27.annee : 'projets « Serre du futur »', A.essais27?.lignes?.length ? 'à décider avec les OP' : 'études et filière', '#D1648C']], barre);
+}
+function atHudMethode(A, P){
+  const etapes = `<div class="at-circuit" aria-label="Étapes de sélection">${P.etapes.map((e, i)=>`<div class="at-noeud" style="--d:${i*120}ms"><i>${i+1}</i><b>${h(e[0])}</b></div>${i<P.etapes.length-1 ? '<em class="at-fil" aria-hidden="true"></em>' : ''}`).join('')}</div>`;
+  return atHud('Méthode & décisions', "Comment la commission choisit, teste et décide : de la veille au déploiement.",
+    [[P.etapes.length, 'étapes de sélection', 'de la veille à la décision', '#2E9DBF'], [3, 'niveaux de maturité', 'DV1 · DV2 · DV3', '#2E9E78'], [P.grille.length, 'critères d\'évaluation', 'grille de la commission', '#4C6FC4'], [P.pilote.length, 'étapes du pilote', 'avant décision', '#8A68BA'], [(A.binomes || []).length, 'binômes OP', 'technicien et producteur', '#D9902B'], [P.decisions.textes.length, 'décisions', `commission du ${P.decisions.date}`, '#D1648C']], etapes);
+}
+function atHudCom(an, nbMembres){
+  const E = espaceCom('cagt'), T = timelineDe(an), nbRdv = (T?.etapes || []).filter(e=>e.k==='rdv').length, nbDocs = (E.cadres?.[an] || []).length, nbPh = (T?.etapes || []).length;
+  return atHud('Calendrier & documents', "Le planning de la campagne, les rendez-vous de la commission et ses documents.",
+    [[nbRdv, 'rendez-vous de la commission', `campagne ${an}`, '#2E9DBF'], [nbPh, 'étapes au calendrier', 'lancement → liste positive', '#4C6FC4'], [nbDocs, 'documents de la commission', 'cadres et supports', '#2E9E78'], [nbMembres, 'membres', 'référents de l\'enjeu', '#D9902B']]);
+}
+
 /* ---------------- Agro-Tech : projets pilotes ---------------- */
 function partiePilotes(){
   const A = S.agrotech; if(!A?.outils?.length) return aucunImport('Projets pilotes');
   const pil = A.outils.filter(o=>o.statut==='essai').sort((a,b)=>ORDRE_AT.indexOf(a.statut)-ORDRE_AT.indexOf(b.statut) || a.nom.localeCompare(b.nom,'fr'));
   const nbSites = new Set(pil.flatMap(o=>o.sites.map(s=>s.replace(/\s*\(.*$/,'').toLowerCase()))).size;
   const th = [...new Set((A.projets||[]).map(p=>p.theme))];
-  return suiviEssais(A) + `<div class="carte"><h3>Outils en essai sur les sites pilotes — ${pil.length} outils</h3>
+  return atHudPilotes(A, pil, nbSites) + suiviEssais(A) + essais2027(A) + `<div class="carte"><h3>Outils en essai sur les sites pilotes — ${pil.length} outils</h3>
     ${(() => { const lib = o => resEssai(essaiDe(o))?.libs||[], n = s => pil.filter(o=>lib(o).includes(s)).length;
-      return kpiSegment([{l:'Outils en essai', v:pil.length, c:'info'}, ...(anneeEssaiTerminee() ? [{l:'Résultat positif', v:n('Positif'), c:'ok'}, {l:'Moyen', v:n('Moyen'), c:'part'}, {l:'Pas concluant', v:n('Pas concluant')+n('Négatif'), c:'non'}, {l:'À surveiller', v:n('À surveiller'), c:'part'}] : [{l:'En cours', v:n('En cours'), c:'info'}]), {l:'Sites pilotes cités', v:nbSites}]); })()}
+      return kpiSegment([{l:'Outils en essai', v:pil.length, c:'info'}, ...(anneeEssaiTerminee() ? [{l:'Positif ou prometteur', v:n('Positif')+n('Prometteur'), c:'ok'}, {l:'Moyen', v:n('Moyen'), c:'part'}, {l:'Pas concluant', v:n('Pas concluant')+n('Négatif'), c:'non'}, {l:'À surveiller', v:n('À surveiller'), c:'part'}] : [{l:'En cours', v:n('En cours'), c:'info'}]), {l:'Sites pilotes cités', v:nbSites}]); })()}
     <p class="aide">Les outils lancés sur un site pilote ou en phase d'essai. Chaque pilote suit le protocole de la commission (voir « Méthode & décisions »).</p>
     <div class="at-pil">${pil.map(o=>`<article class="at-p st-${o.statut}" data-outil="${h(o.id)}" tabindex="0" role="button"><header>${badgeAt(o.statut, o)}${badgeDvAt(o.dv)}<h5>${h(o.nom)}</h5></header>
       <p class="at-meta">${[o.type||o.cat, o.pays, o.espece].filter(Boolean).map(h).join(' · ')}</p><p class="at-desc">${h(coupeTxt(o.desc, 210))}</p>
@@ -7514,11 +7597,28 @@ function partiePilotes(){
     ${th.map(t=>`<div class="sous">${h(t)}</div>${(A.projets||[]).filter(p=>p.theme===t).map(p=>`<details class="es-docs at-proj"><summary>${h(p.titre)} <span class="zrp-compte">${p.docs.length}</span></summary>
       <p class="aide">${h(p.desc)}</p>${listeDocs(p.docs.map(d=>({...d, cat:''})))}${liensDoc(p.lien).ouvrir?`<p><a class="btn-ouvrir" href="${h(liensDoc(p.lien).ouvrir)}" target="_blank" rel="noopener">Ouvrir le dossier SharePoint</a></p>`:''}</details>`).join('')}`).join('')}</div>`;
 }
+/* Innovations à approfondir et essais proposés pour la campagne suivante (présentation de la commission du 30/11/2026) */
+function essais2027(A){
+  const E = A.essais27, I = A.innovations || [], lie = nom => (A.outils||[]).find(o=>premierMot(o.nom)===premierMot(nom));
+  const cible = nom => { const o = lie(nom); return o ? ` data-outil="${h(o.id)}" tabindex="0" role="button"` : ''; };
+  const innov = I.length ? `<div class="carte"><h3>Innovations à approfondir — ${I.length} sur ${(A.outils||[]).length} outils suivis</h3>
+    <p class="aide">Les innovations repérées pour répondre à quatre besoins des serres. Question aux producteurs : lesquelles approfondir ?</p>
+    <div class="at-essais">${I.map(x=>`<article class="at-es"${cible(x.nom)}><header><b>${h(x.nom)}</b><span class="at-st info">${h(x.besoin)}</span></header>
+      <p class="at-meta">${h(x.detail || '')}</p>
+      <dl class="at-dl"><dt>Maturité</dt><dd>${h(x.maturite)}</dd><dt>Coût</dt><dd>${h(x.cout)}</dd><dt>Suite</dt><dd>${h(x.suite)}</dd></dl>${lie(x.nom) ? '<span class="at-plus">Fiche de l\'outil ›</span>' : ''}</article>`).join('')}</div></div>` : '';
+  const es = E?.lignes?.length ? `<div class="carte"><h3>Essais proposés pour ${h(E.annee)} — ${E.lignes.length} essais</h3>
+    <p class="aide">${h(E.note || '')}</p>
+    <div class="at-essais">${E.lignes.map(x=>`<article class="at-es"${cible(x.outil)}><header><b>${h(x.outil)}</b><span class="at-st ${x.type==='Poursuite' ? 'info' : 'ok'}">${h(x.type)}</span></header>
+      <p class="at-meta">${h(x.site)}</p><p class="at-desc">${h(x.objectif)}</p>
+      <dl class="at-dl"><dt>Budget</dt><dd>${h(x.budget)}</dd></dl>${lie(x.outil) ? '<span class="at-plus">Fiche de l\'outil ›</span>' : ''}</article>`).join('')}</div>
+    ${E.adecider ? `<p class="aide"><b>À décider :</b> ${h(E.adecider)}</p>` : ''}</div>` : '';
+  return innov + es;
+}
 /* ---------------- Agro-Tech : méthode, critères et décisions ---------------- */
 function partieMethode(){
   const A = S.agrotech, P = A?.processus; if(!P) return aucunImport('Méthode & décisions');
   const L = u => liensDoc(u).ouvrir;
-  return `<div class="carte"><h3>Comment la commission choisit et teste les outils</h3><p class="aide">${h(P.objectif)}</p>
+  return atHudMethode(A, P) + `<div class="carte"><h3>Comment la commission choisit et teste les outils</h3><p class="aide">${h(P.objectif)}</p>
     <div class="at-etapes">${P.etapes.map((e,i)=>`<div class="at-e"><b>${i+1}</b><h5>${h(e[0])}</h5><p>${h(e[1])}</p></div>`).join('')}</div></div>
   <div class="deux">
     <div class="carte"><h3>Maturité des outils (DV)</h3>${P.dv.map(d=>`<div class="at-dv"><span class="${classeDvAt(d[0])}">${h(d[0])}</span><div><b>${h(d[1])}</b><p>${h(d[2])}</p></div></div>`).join('')}</div>
