@@ -2104,6 +2104,87 @@ details.sx-dev-seg > summary::before,details.li-groupe > summary::before{content
 details.sx-dev-seg > summary h5,details.li-groupe > summary h4{background:none; flex:1; padding-left:2px}
 details.sx-dev-seg > summary:hover,details.li-groupe > summary:hover{filter:brightness(.97)} details.sx-dev-seg > summary:focus-visible,details.li-groupe > summary:focus-visible{outline:2px solid var(--marque); outline-offset:-2px}
 details.sx-dev-seg[hidden],details.li-groupe[hidden]{display:none!important}
+/* ---- Commission Variétale tomates : accueil, segment, fiche variété (maquette) ---- */
+.cvt{--cvt-green:#2E7A4E; --cvt-tem:#A9521E; --cvt-tem2:#7F7266; --cvt-line:#E3D8C5; --cvt-soft:#F8F2E8; --cvt-ink:#2A241F; --cvt-mute:#786C60}
+.cvt-p{background:#fff; border:1px solid var(--cvt-line); border-radius:16px; padding:clamp(14px,2vw,24px); margin-bottom:16px}
+.cvt h1{margin:0 0 6px; font-family:'Archivo'; font-size:clamp(24px,3.2vw,34px); line-height:1.1; color:var(--cvt-ink)}
+.cvt-t{margin:0 0 12px; font-family:'Archivo'; font-size:17px; color:var(--marque,#A9521E); padding-left:12px; border-left:4px solid var(--marque,#A9521E)}
+.cvt-h4{margin:16px 0 6px; font-family:'Archivo'; font-size:14.5px; color:var(--cvt-ink)}
+.cvt-mute{color:var(--cvt-mute)} .cvt-sm{font-size:13px}
+.cvt-hero{display:grid; gap:14px} .cvt-hero > p{margin:0}
+.cvt-search{position:relative} .cvt-search input{width:100%; font:inherit; font-size:15.5px; padding:14px 16px 14px 46px; border:1.5px solid var(--marque,#A9521E); border-radius:99px; background:#fff}
+.cvt-loupe{position:absolute; left:17px; top:50%; translate:0 -52%; font-size:22px; color:var(--cvt-mute)}
+.cvt-results{position:absolute; z-index:30; left:0; right:0; top:calc(100% + 6px); background:#fff; border:1px solid var(--cvt-line); border-radius:12px; box-shadow:0 12px 30px rgba(0,0,0,.14); overflow:hidden}
+.cvt-results a{display:flex; gap:12px; align-items:center; justify-content:space-between; padding:10px 14px; text-decoration:none; color:inherit; border-top:1px solid var(--cvt-line); cursor:pointer} .cvt-results a:first-child{border-top:0} .cvt-results a:hover{background:var(--cvt-soft)}
+.cvt-kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); margin:0}
+.cvt-mapgrid{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:18px}
+.cvt-map{border:1px solid var(--cvt-line); border-radius:14px; overflow:hidden; background:#E3EBEF} .cvt-map svg{display:block; width:100%; height:auto}
+.cvt-mk{cursor:pointer} .cvt-mk:focus{outline:none} .cvt-mk:hover circle,.cvt-mk:hover rect{stroke:var(--marque,#A9521E); stroke-width:4}
+.cvt-legend{display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--cvt-mute); padding:8px 2px 0} .cvt-legend i{display:inline-block; width:10px; height:10px; margin-right:6px}
+.cvt-cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px; align-content:start}
+.cvt-card{border:1px solid var(--cvt-line); border-left:4px solid var(--cvt-line); border-radius:12px; padding:12px 14px; background:#fff; text-align:left; cursor:pointer; font-family:inherit; transition:transform .15s, box-shadow .15s}
+.cvt-card:hover{transform:translateY(-2px); box-shadow:0 8px 18px rgba(60,40,10,.1)} .cvt-card.live{border-left-color:var(--marque,#A9521E)} .cvt-card.on{border-color:var(--marque,#A9521E); background:var(--cvt-soft)}
+.cvt-card b{display:block; font-size:15px; font-family:'Archivo'; color:var(--cvt-ink)} .cvt-card.live b{color:var(--marque,#A9521E)} .cvt-card p{margin:4px 0 0; font-size:13px; color:var(--cvt-mute); line-height:1.4} .cvt-card .n{color:var(--cvt-ink); font-weight:600}
+.cvt-tete{display:flex; gap:10px 14px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:4px} .cvt-tete .cvt-t{margin:0}
+.cvt-chips{display:flex; gap:6px; flex-wrap:wrap}
+.cvt-fam{margin-top:16px} .cvt-fam h4{margin:0 0 8px; font-size:13px; letter-spacing:.04em; text-transform:uppercase; color:var(--cvt-mute)}
+.cvt-bank{display:grid; grid-template-columns:repeat(auto-fill,minmax(168px,1fr)); gap:10px}
+.cvt-seg{display:flex; flex-direction:column; border:1px solid var(--cvt-line); border-radius:14px; background:#fff; padding:8px 10px 12px; text-decoration:none; color:inherit; transition:transform .15s, border-color .15s, box-shadow .15s; animation:pxMonte .45s cubic-bezier(.2,.8,.3,1) both}
+.cvt-seg:hover,.cvt-seg:focus-visible{border-color:var(--marque,#A9521E); transform:translateY(-3px); box-shadow:0 10px 22px rgba(60,40,10,.12); outline:none}
+.cvt-seg svg{width:100%; height:auto; aspect-ratio:4/3; background:var(--cvt-soft); border-radius:10px} .cvt-seg b{font-size:14.5px; line-height:1.25; margin-top:8px; font-family:'Archivo'} .cvt-seg > span{font-size:13px; color:var(--cvt-mute)} .cvt-seg.dim{opacity:.38}
+.cvt-dots{display:inline-flex; gap:4px; margin-left:6px; vertical-align:1px} .cvt-dots i{width:8px; height:8px; border-radius:50%; background:var(--cvt-line)} .cvt-dots i.inv{background:#6f8fa8} .cvt-dots i.cam{background:var(--marque,#A9521E)} .cvt-dots i.prod{background:var(--cvt-green)}
+.cvt-retour{display:inline-flex; margin-bottom:12px; color:var(--marque,#A9521E); font-weight:700; text-decoration:none; font-size:14px} .cvt-retour:hover{text-decoration:underline}
+.cvt-retourbar{margin-bottom:12px}
+.cvt-seghead{display:grid; grid-template-columns:150px minmax(0,1fr); gap:20px; align-items:center} .cvt-seghead svg{width:150px; height:auto; background:var(--cvt-soft); border-radius:14px} .cvt-base{margin:0; padding-left:18px; font-size:13.5px}
+.cvt-scroll{overflow-x:auto}
+.cvt-table{width:100%; border-collapse:collapse; font-size:14px} .cvt-table th{text-align:left; font-size:12px; color:var(--marque-fonce,#7A3C0F); background:var(--marque-clair,#FBEFE3); font-weight:700; padding:8px 10px; border-bottom:2px solid var(--marque,#A9521E); vertical-align:bottom}
+.cvt-table td{padding:9px 10px; border-bottom:1px solid var(--cvt-line); vertical-align:middle} .cvt-table .num,.cvt-table th.num{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+.cvt-table tbody tr[data-cvt-var]{cursor:pointer} .cvt-table tbody tr:hover{background:var(--cvt-soft)}
+.cvt-table tr.tem td:first-child b::after{content:"Témoin"; margin-left:8px; font-size:11px; font-weight:700; color:var(--marque,#A9521E); border:1px solid var(--marque,#A9521E); border-radius:5px; padding:1px 5px; vertical-align:1px}
+td.g,td.o,td.r{font-weight:700} td.g{color:#2E7A4E; background:rgba(46,122,78,.09)} td.o{color:#B86E0E; background:rgba(224,161,58,.14)} td.r{color:#C0392B; background:rgba(192,57,43,.09)}
+.cvt-tag{display:inline-block; font-size:12px; font-weight:700; border-radius:6px; padding:2px 8px; white-space:nowrap}
+.cvt-tag.ok{background:rgba(46,122,78,.15); color:#2E7A4E} .cvt-tag.ko{background:rgba(192,57,43,.14); color:#C0392B} .cvt-tag.rev{background:rgba(224,161,58,.2); color:#B86E0E} .cvt-tag.dv{background:var(--cvt-soft); color:var(--cvt-mute); border:1px solid var(--cvt-line)} .cvt-tag.tob{background:rgba(217,130,43,.18); color:#B4601C}
+.cvt-idx{font-size:12.5px; font-weight:700; margin-left:6px} .cvt-idx.up{color:#2E7A4E} .cvt-idx.dn{color:#C0392B}
+.cvt-sel{font:inherit; font-size:14px; padding:8px 10px; border:1px solid #D9CFC0; border-radius:10px; background:#fff; min-height:38px; max-width:100%} .cvt-dsel{max-width:130px; min-height:34px; padding:5px 8px; font-size:13px}
+.cvt-dsel.ok{color:#2E7A4E; font-weight:700} .cvt-dsel.ko{color:#C0392B; font-weight:700} .cvt-dsel.rev{color:#B86E0E; font-weight:700}
+.cvt-note{font-size:13px; color:var(--cvt-mute); background:var(--cvt-soft); border-radius:10px; padding:10px 14px; margin:10px 0 0}
+.cvt-leg{font-size:13px; color:var(--cvt-mute); margin:-2px 0 12px} .cvt-leg summary{cursor:pointer; display:flex; align-items:center; gap:4px; min-height:28px} .cvt-leg p{margin:6px 0}
+.cvt-lg{display:inline-block; width:12px; height:12px; border-radius:3px} .cvt-lg.g{background:#2E7A4E} .cvt-lg.o{background:#E0A13A} .cvt-lg.r{background:#C0392B}
+.cvt-vhead{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px; align-items:end} .cvt-vico{width:130px} .cvt-vico svg{width:100%; height:auto; background:var(--cvt-soft); border-radius:12px}
+.cvt-meta{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:8px; font-size:14px; color:var(--cvt-mute)} .cvt-meta b{color:var(--cvt-ink)}
+.cvt-dec{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px; padding:12px 14px; background:var(--cvt-soft); border-radius:14px} .cvt-dlab{font-weight:800; font-size:14px; font-family:'Archivo'}
+.cvt-dec .cvt-sel{flex:1 1 240px} .cvt-decb{display:flex; gap:4px} .cvt-decb button{border:1px solid var(--cvt-line); background:#fff; border-radius:9px; padding:8px 14px; min-height:40px; font:inherit; font-weight:700; cursor:pointer}
+.cvt-decb button.on.ok{background:#2E7A4E; border-color:#2E7A4E; color:#fff} .cvt-decb button.on.ko{background:#C0392B; border-color:#C0392B; color:#fff} .cvt-decb button.on.rev{background:#E0A13A; border-color:#E0A13A; color:#fff}
+.cvt-lien{border:0; background:none; color:var(--marque,#A9521E); text-decoration:underline; cursor:pointer; font:inherit; padding:0}
+.cvt-stabs{display:flex; gap:6px; flex-wrap:wrap; margin-top:16px} .cvt-stabs button{border:1px solid var(--cvt-line); background:#fff; border-radius:10px; padding:10px 18px; font:inherit; font-weight:700; cursor:pointer; min-height:42px}
+.cvt-stabs button.on{background:var(--cvt-ink); color:#fff; border-color:var(--cvt-ink)} .cvt-stabs button:disabled{opacity:.4; cursor:default}
+.cvt-tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:12px 0 16px}
+.cvt-tile{border:1px solid var(--cvt-line); border-radius:14px; padding:12px 14px; background:#fff} .cvt-tile > span{font-size:12.5px; color:var(--cvt-mute); display:block}
+.cvt-tile > b{font-family:'Archivo'; font-size:clamp(22px,2.6vw,28px); line-height:1.15; white-space:nowrap} .cvt-tile > b small{font-size:13px; font-weight:600; color:var(--cvt-mute); margin-left:3px}
+.cvt-tile p{margin:4px 0 0; font-size:12.5px; color:var(--cvt-mute); line-height:1.35} .cvt-tile p b{color:var(--cvt-ink)}
+.cvt-tile.g,.cvt-tile.o,.cvt-tile.r{border-left-width:6px} .cvt-tile.g{border-left-color:#2E7A4E; background:linear-gradient(90deg,rgba(46,122,78,.07),#fff 60%)} .cvt-tile.g > b{color:#2E7A4E}
+.cvt-tile.o{border-left-color:#E0A13A; background:linear-gradient(90deg,rgba(224,161,58,.1),#fff 60%)} .cvt-tile.o > b{color:#B86E0E} .cvt-tile.r{border-left-color:#C0392B; background:linear-gradient(90deg,rgba(192,57,43,.07),#fff 60%)} .cvt-tile.r > b{color:#C0392B}
+.cvt-g2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.cvt-chart h4{display:flex; justify-content:space-between; gap:10px; align-items:baseline; flex-wrap:wrap; margin:0 0 6px; font-family:'Archivo'; font-size:14.5px} .cvt-chart h4 span{font-family:'Public Sans'; font-size:12px; font-weight:600; color:var(--cvt-mute)}
+.cvt-fig{min-height:120px} .cvt-svg{width:100%; height:auto; display:block}
+.cvt-key{display:flex; gap:12px; flex-wrap:wrap; font-size:12.5px; color:var(--cvt-mute); margin-top:6px} .cvt-key i{display:inline-block; width:18px; height:0; border-top:3px solid; margin-right:6px; vertical-align:3px} .cvt-key i.d{border-top-style:dashed} .cvt-key i.box{height:10px; width:10px; border:0; vertical-align:0}
+.cvt-vide{padding:22px; text-align:center; color:var(--cvt-mute); font-size:13.5px; border:1px dashed var(--cvt-line); border-radius:12px}
+.cvt-qcrit{margin-bottom:12px} .cvt-qcrit h4{margin:0 0 4px; font-size:13.5px; font-family:'Archivo'} .cvt-qrow{display:grid; grid-template-columns:120px minmax(0,1fr); gap:10px; align-items:center; margin:5px 0; font-size:12.5px} .cvt-qrow > span:first-child{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.cvt-bar{display:flex; height:22px; border-radius:6px; overflow:hidden; background:var(--cvt-soft)} .cvt-bar i{display:flex; align-items:center; justify-content:center; font-style:normal; font-size:11px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden}
+.cvt-tl{overflow-x:auto} .cvt-tl table{font-size:13px; border-collapse:collapse} .cvt-tl td,.cvt-tl th{padding:6px 8px; white-space:nowrap; border-bottom:1px solid var(--cvt-line); text-align:left} .cvt-tl th{font-size:12px; color:var(--cvt-mute)}
+.cvt-pill{display:inline-block; border-radius:6px; padding:2px 8px; font-size:12px; font-weight:700} .cvt-chipx{display:inline-block; background:var(--cvt-soft); border:1px solid var(--cvt-line); border-radius:6px; padding:1px 8px; margin:2px 0; font-size:12.5px}
+.cvt-coms{margin:0; padding-left:18px; font-size:13.5px; max-height:300px; overflow:auto} .cvt-coms li{margin:4px 0}
+.cvt-lk{display:flex; gap:8px; align-items:center; margin:6px 0; font-size:13px} .cvt-lk > span{width:70px} .cvt-lkr{display:flex; gap:8px; align-items:center; margin:2px 0} .cvt-lkr .cvt-bar{flex:1; height:14px} .cvt-lkr b{width:46px; text-align:right; font-size:12.5px}
+.cvt-lpg{margin-top:12px} .cvt-lpgrid{display:grid; gap:10px; padding:12px}
+.cvt-lpc{border:1px solid var(--cvt-line); border-radius:14px; background:#fff} .cvt-lpc[open]{border-color:var(--marque,#A9521E)}
+.cvt-lpc > summary{list-style:none; cursor:pointer; display:flex; gap:12px; align-items:flex-start; padding:12px 16px} .cvt-lpc > summary::-webkit-details-marker{display:none} .cvt-lpc > summary > div{flex:1} .cvt-lpc > summary p{margin:3px 0 0}
+.cvt-chev{font-size:22px; font-weight:700; color:var(--marque,#A9521E); line-height:1} .cvt-lpc[open] .cvt-chev{transform:rotate(45deg)}
+.cvt-docs{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; padding:0 16px 16px} .cvt-doc{background:var(--cvt-soft); border-radius:12px; padding:12px 14px} .cvt-doc h4{margin:0 0 8px; font-size:14px; color:var(--marque,#A9521E); font-family:'Archivo'}
+.cvt-slot{border:1.5px dashed var(--cvt-line); border-radius:8px; padding:12px; font-size:13px; color:var(--cvt-mute); background:#fff}
+.cvt-cons{margin-bottom:10px} .cvt-cons b{font-size:13px} .cvt-cons dl{display:grid; grid-template-columns:auto minmax(0,1fr); gap:2px 10px; margin:4px 0 0; font-size:13px} .cvt-cons dt{color:var(--cvt-mute)} .cvt-cons dd{margin:0}
+@media(max-width:900px){ .cvt-mapgrid,.cvt-g2{grid-template-columns:1fr} .cvt-seghead{grid-template-columns:90px minmax(0,1fr)} .cvt-seghead svg{width:90px} .cvt-vhead{grid-template-columns:1fr} .cvt-qrow{grid-template-columns:86px minmax(0,1fr)} }
+@media(prefers-reduced-motion:reduce){ .cvt-seg{animation:none !important} }
+@media print{ .cvt-search,.cvt-stabs,.cvt-decb{display:none !important} }
 </style>
 </head>
 <body>
@@ -2436,8 +2517,8 @@ const libEnjeu = n => (ENJEU_LIB[n]||[n])[0];
 const icoEnjeu = n => (ENJEU_LIB[n]||[,'•'])[1];
 
 /* ============ Persistance (Supabase, table app_state) ============ */
-const CLES = ['cartographie','indicateurs','hebdo','zrp','commissions','documents','contacts','essais','espaces','sanitaire','journal','agrotech','fraise','agrotextes','agroimages','tarifs','fichiers'];
-let S = {cartographie:null, indicateurs:null, hebdo:null, zrp:null, commissions:null, documents:null, contacts:null, essais:null, espaces:null, sanitaire:null, journal:null, agrotech:null, fraise:null, agrotextes:null, agroimages:null, tarifs:null, fichiers:null};
+const CLES = ['cartographie','indicateurs','hebdo','zrp','commissions','documents','contacts','essais','espaces','sanitaire','journal','agrotech','fraise','agrotextes','agroimages','tarifs','fichiers','cvt','cvavis'];
+let S = {cartographie:null, indicateurs:null, hebdo:null, zrp:null, commissions:null, documents:null, contacts:null, essais:null, espaces:null, sanitaire:null, journal:null, agrotech:null, fraise:null, agrotextes:null, agroimages:null, tarifs:null, fichiers:null, cvt:null, cvavis:null};
 let modeLocal = false;
 async function charger(){
   try{
@@ -2486,6 +2567,7 @@ function unifierStatutsAgro(){ const A = S.agrotech; if(!A) return;
   if(A.legende?.statuts){ A.legende.statuts = A.legende.statuts.filter(x=>x[0]!=='actif').map(x=>x[0]==='essai' ? ['essai','Essai en cours','Outil testé sur un site pilote : le résultat (positif, moyen, pas concluant…) est communiqué à la clôture de l\'année'] : x); } }
 function initialiserDonnees(){
   unifierStatutsAgro();
+  if(!S.cvavis || typeof S.cvavis!=='object') S.cvavis = {};
   if(!S.cartographie) S.cartographie = {'2025':seedAnnee('a25',true), '2026':seedAnnee('a26',false)};
   if(!S.indicateurs || ![2,3].includes(S.indicateurs.version)) S.indicateurs = {version:3, annees:{}};
   S.indicateurs.annees ||= {};
@@ -5183,7 +5265,7 @@ function vueCommissions(){
   if(ficheVar && !IDX[ficheVar]) ficheVar = '';
   if(ficheOutil && !(S.agrotech?.outils||[]).some(o=>o.id===ficheOutil)) ficheOutil = '';
   const corps = comActive==='csan' ? (comPartie==='essais' ? partieEssaisSan(anCom) : comPartie==='leviers' ? partieLeviers() : comPartie==='tarifs' ? partieTarifs() : partieCommission(c, anCom))
-    : comActive==='cvto' ? (comPartie==='essais' ? partieEssais(anCom) : comPartie==='lp' ? partieListe(anCom) : comPartie==='prix' ? partiePrix(anCom) : partieCommission(c, anCom))
+    : comActive==='cvto' ? (comPartie==='essais' ? (cvtDispo(anCom) ? (CVT.ancien ? cvtRetourNouveau('essais')+partieEssais(anCom) : partieCVT()) : (estAdmin() ? '<div class="cvt">'+cvtImport()+'</div>' : '')+partieEssais(anCom)) : comPartie==='lp' ? (cvtDispo(anCom) ? (CVT.lpAncien ? cvtRetourNouveau('lp')+partieListe(anCom) : partieCVTLP()) : partieListe(anCom)) : comPartie==='prix' ? partiePrix(anCom) : partieCommission(c, anCom))
     : comActive==='cvfr' ? (comPartie==='essais' ? partieFraiseEssais() : comPartie==='liste' ? partieFraiseListes() : partieCommission(c, anCom))
     : (comPartie==='veille' ? partieVeille() : comPartie==='pilotes' ? partiePilotes() : comPartie==='methode' ? partieMethode() : partieCommission(c, anCom));
   const avecAn = comActive==='cvto' || comActive==='csan' || comPartie==='commission';
@@ -5703,6 +5785,7 @@ function partiePrix(anSel){
   if(!c) return `<div class="carte"><h3>Prix des graines — catalogue ${an}</h3>
     <p class="aide">Pas de catalogue pour ${an}.${ans.length?` Disponibles : ${ans.map(a=>`<button class="chip" data-an-com="${a}">${a}</button>`).join(' ')}`:''}</p>${outils}</div>`;
   if(PX.an!==an){ Object.assign(PX, {an, seg:'', niv:'', res:false, max:null, rech:''}); PX.etat = {}; }
+  if(PX.init){ PX.rech = PX.init; PX.init = ''; }
   const x = pxCtx();
   return `<div class="carte px-page"><h3>Prix des graines — catalogue ${an}</h3>
     <div class="sx-confid">Confidentiel — ne pas diffuser. Prix des graines hors marge du pépiniériste.</div>
@@ -5735,6 +5818,434 @@ function lireCatalogue(wb){
       prixMoy:v_(l,'Prix moyen'), total:v_(l,'Valeur totale estimée'), note:v_(l,'Remarque')}); });
   const syn = lig('Synthèse')[0] || {};
   return {titre:v_(syn,'Titre'), methode:v_(syn,'Méthode'), totalActuel:v_(syn,'Montant total estimé'), totalResistant:v_(syn,'Montant si 100 % résistantes'), segments:ordre.map(s=>segs[s])};
+}
+
+/* ================= Commission Variétale tomates : accueil → segment → fiche variété =================
+   Reproduit la maquette « Commission_Variétale_Rougeline_2026 » (27/11/2026). Les résultats viennent de la rubrique `cvtomate`
+   (import par l'administratrice du fichier de la maquette ou de son export JSON) ; les avis de la commission sont dans `cvavis`.
+   Règle commune : chaque variété est comparée au témoin de son segment, sur le même site ; indice de rendement base 100 = témoin à la même semaine. */
+const CVT = {vue:'home', seg:'', id:'', site:'', prod:'all', src:'', ancien:false, lpAncien:false, lp:{q:'', st:'', aop:''}};
+const CVT_SITES = {inv:{nom:'Invenio', court:'Invenio', lieu:'Sainte-Livrade-sur-Lot (47)', lon:.59, lat:44.40}, cam:{nom:'Camargue Innovation', court:'Camargue', lieu:"Saint-Laurent-d'Aigouze (30)", lon:4.20, lat:43.63},
+  prod:{nom:'Essais producteurs DV3', court:'Producteurs', lieu:'Pré-développement chez les producteurs des OP'}};
+const CVT_OPLOC = {Valprim:{lieu:'Marmande', lon:.165, lat:44.50, dx:-230, dy:-150}, Cadralbret:{lieu:'Nérac', lon:.34, lat:44.14, dx:-250, dy:50}, Agrisud:{lieu:'Perpignan', lon:2.90, lat:42.70, dx:-330, dy:-40},
+  Pardi:{lieu:'Saint-Andiol', lon:4.95, lat:43.83, dx:40, dy:-170}, 'Primeurs de la Crau':{lieu:'Saint-Martin-de-Crau', lon:4.81, lat:43.64, dx:60, dy:60}};
+const CVT_DECS = ['Maintien', 'Arrêt', 'À revoir'], CVT_ORD = ['Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre'];
+const CVT_FAMS = ['Cerises', 'Cocktails', 'Grappes', 'Rondes et charnues', 'Côtelées', 'Allongées'];
+const CVT_TEMC = ['var(--cvt-tem)', 'var(--cvt-tem2)', '#b98a3a', '#6f8fa8'];
+const CVT_RULES = {rdt:'up', vit:'up', brix:'up', deg:'pts', pm:'near', vig:'near', p2:'down', pdech:'down'};
+let cvtCache = null, cvtGid = 0;
+const cvtDonnees = () => S.cvt?.varieties?.length ? S.cvt : null;
+const cvtDispo = an => { const d = cvtDonnees(); return !!d && +d.year===+an; };
+const cvtVar = id => { const d = cvtDonnees(); if(!d) return null; const cle = (d.importe||'')+'|'+d.varieties.length; if(cvtCache?.cle!==cle) cvtCache = {cle, VAR:Object.fromEntries(d.varieties.map(v=>[v.id, v]))}; return cvtCache.VAR[id]; };
+const cvtF = (v, d = 1) => v==null || !isFinite(v) ? '–' : Number(v).toLocaleString('fr-FR', {minimumFractionDigits:d, maximumFractionDigits:d});
+const cvtSlug = s => String(s).toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const cvtNorm = s => String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const cvtAvg = a => { const b = a.filter(v=>v!=null); return b.length ? b.reduce((x, y)=>x+y, 0)/b.length : null; };
+const cvtBrix = d => cvtAvg((d?.brix || []).map(p=>p[1]));
+const cvtSegOf = v => v.segs[0];
+const cvtFamille = s => /Grappe/.test(s) ? 'Grappes' : /Cocktail/.test(s) ? 'Cocktails' : /^Cerise/.test(s) ? 'Cerises' : /Côtelée/.test(s) ? 'Côtelées' : /Allongée/.test(s) ? 'Allongées' : 'Rondes et charnues';
+const cvtLastW = c => c?.length ? c[c.length-1][0] : null;
+const cvtCumAt = (c, w) => { let v = null; for(const [x, y] of c || []){ if(x<=w) v = y; else break; } return v; };
+function cvtRdtEq(d, recs){ if(!d?.c_rdt?.length) return null; const rs = recs.filter(r=>r?.c_rdt?.length), w = Math.min(cvtLastW(d.c_rdt), ...rs.map(r=>cvtLastW(r.c_rdt)));
+  return {w, val:cvtCumAt(d.c_rdt, w), ref:rs.length ? cvtAvg(rs.map(r=>cvtCumAt(r.c_rdt, w))) : null, n:rs.length}; }
+function cvtTemoins(v, site){
+  const d = v.sites[site]; if(!d) return [];
+  let ids = d.temoins || [];
+  if(site==='prod'){ const set = new Set(); for(const s of ['cam', 'inv']) for(const x of S.cvt.varieties){ const r = x.sites[s]; if(r && r.temoin && v.segs.includes(r.seg) && x.sites.prod) set.add(x.id); } ids = [...set]; }
+  return ids.filter(id=>id!==v.id).map(id=>cvtVar(id)).filter(x=>x && x.sites[site]);
+}
+/* avis de la commission : celui du fichier CVTO (Camargue), modifiable ; on garde la trace de qui l'a changé */
+const cvtAvis = v => { const x = S.cvavis?.[v.id]; return (x && x.d!==undefined ? x.d : v.sites.cam?.avis) || ''; };
+const cvtDecCls = d => d==='Maintien' ? 'ok' : d==='Arrêt' ? 'ko' : 'rev';
+function cvtSetAvis(id, d, note){
+  S.cvavis ||= {}; const x = S.cvavis[id] || {}, nx = {...x, date:new Date().toISOString().slice(0, 10), par:currentUser?.email || ''};
+  if(d!==undefined){ if(d===null) delete nx.d; else nx.d = d; } if(note!==undefined) nx.note = note;
+  if(nx.d===undefined && !nx.note) delete S.cvavis[id]; else S.cvavis[id] = nx; sauver('cvavis');
+}
+const cvtStatut = st => st ? `<span class="cvt-tag dv">${h(st)}</span>` : '';
+const cvtAvisTag = a => a ? `<span class="cvt-tag ${cvtDecCls(a)}">${h(a)}</span>` : '';
+const cvtIdxTag = i => i==null ? '' : `<span class="cvt-idx ${i>=100 ? 'up' : 'dn'}">${i}</span>`;
+/* largeur d'un graphique d'une grille à deux colonnes (polices et points à leur taille réelle) */
+const cvtW = () => Math.max(320, Math.min(720, Math.round(((document.getElementById('v-commissions')?.clientWidth || 1100) - (innerWidth<=900 ? 70 : 150))/(innerWidth<=900 ? 1 : 2))));
+
+/* ---------- illustrations des segments (fruits dessinés) ---------- */
+const CVT_COL = {Kumato:'#4b2a22', Indigo:'#3f3768', Pourpre:'#7d2c5c', Ivoire:'#eee0b0', Orange:'#ef7a24', Jaune:'#f1b433', Noire:'#5a2b2e', Dorée:'#c3bd3c', Rouge:'#d53a2a'};
+const cvtSegCoul = s => { for(const k of Object.keys(CVT_COL)) if(s.includes(k)) return CVT_COL[k]; return CVT_COL.Rouge; };
+const cvtShade = (hex, f) => { const n = parseInt(hex.slice(1), 16); let r = n>>16, g = n>>8 & 255, b = n & 255; const t = f>0 ? 255 : 0, p = Math.abs(f);
+  r = Math.round(r+(t-r)*p); g = Math.round(g+(t-g)*p); b = Math.round(b+(t-b)*p); return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1); };
+function cvtFruit(cx, cy, r, shape, color){
+  const id = 'cvf'+(cvtGid++), grad = `<radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${cvtShade(color, .45)}"/><stop offset=".45" stop-color="${color}"/><stop offset="1" stop-color="${cvtShade(color, -.35)}"/></radialGradient>`;
+  let body, top = cy-r;
+  if(shape==='long'){ body = `<ellipse cx="${cx}" cy="${cy}" rx="${r*.7}" ry="${r*1.12}" fill="url(#${id})"/>`; top = cy-r*1.12; }
+  else if(shape==='coeur'){ body = `<path d="M${cx} ${cy+1.25*r}C${cx-1.15*r} ${cy+.45*r} ${cx-1.05*r} ${cy-1.05*r} ${cx} ${cy-.9*r}C${cx+1.05*r} ${cy-1.05*r} ${cx+1.15*r} ${cy+.45*r} ${cx} ${cy+1.25*r}Z" fill="url(#${id})"/>`; top = cy-.95*r; }
+  else if(shape==='cotelee'){
+    let d = ''; for(let i = 0; i<=72; i++){ const a = i/72*Math.PI*2, rr = r*(1+.075*Math.cos(7*a)); d += (i ? 'L' : 'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*.84*Math.sin(a)).toFixed(1); }
+    let ribs = ''; for(const k of [-.55, -.2, .2, .55]) ribs += `<path d="M${cx+k*r*.5} ${cy-r*.8}Q${cx+k*r*1.25} ${cy} ${cx+k*r*.6} ${cy+r*.78}" fill="none" stroke="${cvtShade(color, -.3)}" stroke-opacity=".45" stroke-width="1.4"/>`;
+    body = `<path d="${d}Z" fill="url(#${id})"/>${ribs}`; top = cy-r*.84; }
+  else body = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id})"/>`;
+  const s = Math.max(r*.32, 4); let calyx = '';
+  for(let i = 0; i<5; i++) calyx += `<ellipse cx="${cx}" cy="${top+1}" rx="${s}" ry="${s*.28}" fill="#3f8a4a" transform="rotate(${i*72-90} ${cx} ${top+1}) translate(${s*.7} 0)"/>`;
+  return `<defs>${grad}</defs><ellipse cx="${cx}" cy="${cy+r*1.05}" rx="${r*.8}" ry="${r*.16}" fill="#000" opacity=".1"/>${body}${calyx}<rect x="${cx-1.2}" y="${top-s*.9}" width="2.4" height="${s}" rx="1" fill="#3f8a4a"/>`;
+}
+function cvtIcone(s){
+  const c = cvtSegCoul(s), multi = s.includes('Couleur') ? [CVT_COL.Rouge, CVT_COL.Jaune, CVT_COL.Noire] : [c, c, c, c, c]; let g = '';
+  if(/Grappe/.test(s)){ g = '<path d="M18 22Q60 8 104 24" fill="none" stroke="#3f8a4a" stroke-width="3" stroke-linecap="round"/>';
+    [[30, 44, 12], [52, 40, 13], [76, 43, 13], [41, 64, 12], [65, 65, 12.5]].forEach(([x, y, r])=>{ g += `<path d="M${x} ${y-r}L${x} 20" stroke="#3f8a4a" stroke-width="1.6"/>`+cvtFruit(x, y, r, 'round', c); }); }
+  else if(/Cocktail/.test(s)) g = cvtFruit(44, 50, 19, 'round', c)+cvtFruit(76, 54, 18, 'round', c);
+  else if(/Cerise/.test(s)){ const sh = /Allongée/.test(s) ? 'long' : 'round'; g = cvtFruit(36, 54, 13, sh, multi[0])+cvtFruit(60, 46, 14, sh, multi[1])+cvtFruit(84, 56, 13, sh, multi[2]); }
+  else if(/Cœur/.test(s)) g = cvtFruit(44, 46, 20, 'coeur', c)+cvtFruit(78, 52, 18, 'coeur', c);
+  else if(/Allongée/.test(s)) g = cvtFruit(46, 48, 19, 'long', c)+cvtFruit(76, 52, 18, 'long', c);
+  else if(/Côtelée/.test(s)) g = cvtFruit(60, 50, 30, 'cotelee', c);
+  else if(/Couleur/.test(s)) g = cvtFruit(36, 54, 17, 'round', multi[0])+cvtFruit(62, 46, 18, 'round', multi[1])+cvtFruit(88, 56, 16, 'round', multi[2]);
+  else if(/Charnue/.test(s)) g = cvtFruit(60, 50, 30, 'round', c);
+  else g = cvtFruit(46, 50, 22, 'round', c)+cvtFruit(80, 56, 19, 'round', c);
+  return `<svg viewBox="0 0 120 90" role="img" aria-label="${h(s)}">${g}</svg>`;
+}
+
+/* ---------- carte des essais (stations et OP) ---------- */
+const cvtPX = (lon, lat) => [((lon+1.7)/8*1000).toFixed(1), ((45.25-lat)/3.05*590).toFixed(1)];
+const CVT_COAST = [[-1.8,46.45],[8.3,46.45],[8.3,43.8],[7.5,43.78],[7.27,43.7],[7.12,43.56],[6.75,43.42],[6.64,43.27],[6.13,43.07],[5.93,43.1],[5.6,43.17],[5.37,43.3],[5.15,43.33],[4.94,43.4],[4.6,43.36],[4.43,43.45],[4.13,43.53],[3.7,43.4],[3.47,43.28],[3.2,43.15],[3.05,42.9],[3.04,42.7],[3.05,42.55],[3.17,42.44],[3.32,42.32],[3.18,42.25],[3.2,42.15],[-2,42.15],[-2,43.32],[-1.78,43.37],[-1.56,43.48],[-1.44,43.65],[-1.29,44.2],[-1.25,44.65],[-1.2,45.0],[-1.06,45.57],[-1.03,45.62],[-1.3,45.9],[-1.15,46.15],[-1.6,46.4]];
+const CVT_BORDER = [[-1.78,43.37],[-.75,42.95],[.7,42.85],[1.45,42.6],[2.3,42.45],[3.17,42.44]];
+const CVT_RIVERS = [[[-1.06,45.57],[-.55,45.0],[0,44.6],[.3,44.4],[.62,44.27],[1.0,44.0],[1.44,43.6],[.9,43.1]], [[4.6,43.36],[4.63,43.68],[4.8,43.95],[4.72,44.5],[4.83,45.2],[4.85,45.76]], [[.3,44.4],[.75,44.42],[1.4,44.45],[1.9,44.55]]];
+function cvtCarte(){
+  const D = S.cvt, line = pts => pts.map((p, i)=>(i ? 'L' : 'M')+cvtPX(p[0], p[1]).join(' ')).join('');
+  let s = `<svg viewBox="0 0 1000 590" role="img" aria-label="Carte des essais ${D.year}"><rect width="1000" height="590" fill="#E3EBEF"/>
+  <path d="${line(CVT_COAST)}Z" fill="#F3EDE2" stroke="#D8CDB8" stroke-width="2"/><path d="${line(CVT_BORDER)}" fill="none" stroke="#8a8174" stroke-width="1.5" stroke-dasharray="6 6" opacity=".6"/>
+  ${CVT_RIVERS.map(r=>`<path d="${line(r)}" fill="none" stroke="#9fbfd0" stroke-width="2" opacity=".7"/>`).join('')}
+  <text x="14" y="430" fill="#786c60" font-size="20" font-style="italic" opacity=".7">Océan</text><text x="14" y="454" fill="#786c60" font-size="20" font-style="italic" opacity=".7">Atlantique</text><text x="640" y="560" fill="#786c60" font-size="20" font-style="italic" opacity=".7">Mer Méditerranée</text>`;
+  const lbl = (x, y, dx, dy, t1, t2, t3, on)=>{ const bx = Math.max(6, Math.min(1000-246, +x+dx)), by = Math.max(6, Math.min(590-90, +y+dy)), w = 240, hh = t3 ? 86 : 62;
+    return `<g class="cvt-lbl"><line x1="${x}" y1="${y}" x2="${bx+(dx<0 ? w : 0)}" y2="${by+hh/2}" stroke="#8a8174" stroke-dasharray="3 4" opacity=".7"/>
+    <rect x="${bx}" y="${by}" width="${w}" height="${hh}" rx="9" fill="#fff" stroke="${on ? 'var(--marque)' : '#E3D8C5'}" stroke-width="${on ? 2.5 : 1.5}"/>
+    <text x="${bx+14}" y="${by+27}" font-size="20" font-weight="800" fill="var(--marque)">${h(t1)}</text><text x="${bx+14}" y="${by+51}" font-size="16" fill="#786c60">${h(t2)}</text>${t3 ? `<text x="${bx+14}" y="${by+73}" font-size="16" fill="#2a241f">${h(t3)}</text>` : ''}</g>`; };
+  for(const [op, e] of Object.entries(D.ops || {})){ const L = CVT_OPLOC[op]; if(!L) continue; const [x, y] = cvtPX(L.lon, L.lat), r = 16+Math.sqrt(e.essais)*3.6, on = CVT.src==='prod';
+    s += lbl(x, y, L.dx, L.dy, op, `${e.essais} essais · ${e.sites} site${e.sites>1 ? 's' : ''}`, L.lieu, on);
+    s += `<g class="cvt-mk" tabindex="0" role="button" data-cvt-src="prod" aria-label="${h(op)} : ${e.essais} essais"><circle cx="${x}" cy="${y}" r="${r}" fill="#2E7A4E" stroke="#fff" stroke-width="3"/><text x="${x}" y="${+y+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${e.essais}</text></g>`; }
+  for(const k of ['inv', 'cam']){ const T = CVT_SITES[k], [x, y] = cvtPX(T.lon, T.lat), n = D.varieties.filter(v=>v.sites[k]).length, on = CVT.src===k;
+    s += lbl(x, y, k==='inv' ? 60 : -150, k==='inv' ? -150 : 140, T.nom, `${n} variétés · résultats ${D.year}`, T.lieu, on);
+    s += `<g class="cvt-mk" tabindex="0" role="button" data-cvt-src="${k}" aria-label="${h(T.nom)}"><rect x="${x-11}" y="${y-11}" width="22" height="22" fill="var(--marque)" stroke="#fff" stroke-width="3" transform="rotate(45 ${x} ${y})"/></g>`; }
+  return s+'</svg>';
+}
+
+/* ---------- graphiques ---------- */
+const cvtNice = (lo, hi, n = 5) => { const sp = hi-lo || 1, st0 = sp/n, mag = 10**Math.floor(Math.log10(st0)), st = [1, 2, 2.5, 5, 10].map(m=>m*mag).find(m=>m>=st0), out = [];
+  for(let v = Math.floor(lo/st)*st; ; v += st){ out.push(+v.toFixed(6)); if(v>=hi-1e-9) break; } return out; };
+function cvtCourbe(series, o = {}){
+  const W = cvtW(), H = o.h || 250, m = {l:46, r:14, t:12, b:30}, iw = W-m.l-m.r, ih = H-m.t-m.b, cats = o.cats, pts = series.flatMap(s=>s.pts);
+  if(!pts.length) return '';
+  const xv = p => cats ? cats.indexOf(p[0]) : p[0], xs = pts.map(xv), ys = pts.map(p=>p[1]);
+  const x0 = cats ? 0 : Math.min(...xs), x1 = cats ? Math.max(cats.length-1, 1) : Math.max(...xs), yt = cvtNice(o.y0 ? 0 : Math.min(...ys)*.95, Math.max(...ys)*1.04), y0 = yt[0], y1 = yt[yt.length-1];
+  const X = v => m.l+(cats ? (v+.5)/cats.length*iw : (v-x0)/((x1-x0) || 1)*iw), Y = v => m.t+ih-(v-y0)/((y1-y0) || 1)*ih;
+  let s = yt.map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E3D8C5"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="11.5" fill="#786c60">${cvtF(v, v%1 ? 1 : 0)}</text>`).join('');
+  if(cats) cats.forEach((c, i)=>{ if(W>520 || i%2===0) s += `<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="11.5" fill="#786c60">${h(W>520 ? c : c.slice(0, 3))}</text>`; });
+  else { const step = Math.max(1, Math.ceil((x1-x0)/(W>520 ? 12 : 6))); for(let w = Math.ceil(x0); w<=x1; w += step) s += `<text x="${X(w)}" y="${H-10}" text-anchor="middle" font-size="11.5" fill="#786c60">S${w}</text>`; }
+  for(const se of [...series].reverse()){ const p = se.pts.filter(q=>xv(q)>=0); if(!p.length) continue;
+    s += `<path d="${p.map((q, i)=>(i ? 'L' : 'M')+X(xv(q)).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('')}" fill="none" stroke="${se.couleur}" stroke-width="${se.main ? 3 : 2}" ${se.main ? '' : 'stroke-dasharray="6 5"'} stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(cats || p.length<14) s += p.map(q=>`<circle cx="${X(xv(q))}" cy="${Y(q[1])}" r="${se.main ? 3.5 : 2.5}" fill="${se.couleur}"><title>${h(se.nom)} · ${cats ? h(q[0]) : 'S'+q[0]} : ${cvtF(q[1], o.d ?? 1)} ${h(o.unit || '')}</title></circle>`).join('');
+    else { const q = p[p.length-1]; s += `<circle cx="${X(xv(q))}" cy="${Y(q[1])}" r="4" fill="${se.couleur}"><title>${h(se.nom)} · S${q[0]} : ${cvtF(q[1], o.d ?? 1)} ${h(o.unit || '')}</title></circle>`; } }
+  return `<svg viewBox="0 0 ${W} ${H}" class="cvt-svg" role="img" aria-label="${h(o.label || '')}">${s}</svg>`;
+}
+function cvtBrixGraph(series){
+  const W = cvtW(), H = 240, dates = [...new Set(series.flatMap(s=>s.pts.map(p=>p[0])))].sort(); if(!dates.length) return '';
+  const m = {l:40, r:8, t:22, b:34}, iw = W-m.l-m.r, ih = H-m.t-m.b, yt = cvtNice(0, Math.max(...series.flatMap(s=>s.pts.map(p=>p[1])))*1.1, 4), y1 = yt[yt.length-1], gw = iw/dates.length, n = series.length, bw = Math.min(34, gw*.8/n), Y = v => m.t+ih-v/y1*ih;
+  let s = yt.map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E3D8C5"/><text x="${m.l-7}" y="${Y(v)+4}" text-anchor="end" font-size="11.5" fill="#786c60">${v}</text>`).join('');
+  const every = Math.ceil(dates.length/Math.max(1, Math.floor(iw/52)));
+  dates.forEach((d, gi)=>{ const gx = m.l+gi*gw+gw/2, used = series.filter(se=>se.pts.some(p=>p[0]===d));
+    used.forEach((se, i)=>{ const v = se.pts.find(p=>p[0]===d)[1], x = gx-used.length*bw/2+i*bw;
+      s += `<rect x="${x+1}" y="${Y(v)}" width="${bw-2}" height="${Y(0)-Y(v)}" rx="3" fill="${se.couleur}" ${se.main ? '' : 'opacity=".8"'}><title>${h(se.nom)} · ${d.split('-').reverse().join('/')} : Brix ${cvtF(v, 1)}</title></rect>`;
+      if(bw>=22) s += `<text x="${x+bw/2}" y="${Y(v)-5}" text-anchor="middle" font-size="11" font-weight="700" fill="#2a241f">${cvtF(v, 1)}</text>`; });
+    if(gi%every===0) s += `<text x="${gx}" y="${H-12}" text-anchor="middle" font-size="11.5" fill="#786c60">${d.slice(8, 10)}/${d.slice(5, 7)}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" class="cvt-svg" role="img" aria-label="Brix par date de mesure">${s}</svg>`;
+}
+
+/* ---------- comparaison au témoin : couleurs et indice ---------- */
+function cvtNote(m, val, ref){
+  if(val==null || ref==null || !isFinite(ref) || (CVT_RULES[m]!=='pts' && CVT_RULES[m]!=='down' && !ref)) return '';
+  const r = CVT_RULES[m];
+  if(r==='up'){ const x = val/ref; return x>=.98 ? 'g' : x>=.9 ? 'o' : 'r'; }
+  if(r==='near'){ const x = Math.abs(val/ref-1); return x<=.1 ? 'g' : x<=.2 ? 'o' : 'r'; }
+  const d = val-ref; return d<=1 ? 'g' : d<=3 ? 'o' : 'r';
+}
+const cvtGagne = p => p==null ? '' : p>=50 ? 'g' : p>=35 ? 'o' : 'r', cvtRang = (a, b) => a-b<=0 ? 'g' : a-b<=.5 ? 'o' : 'r';
+const CVT_LEGENDE = `<details class="cvt-leg"><summary><span class="cvt-lg g"></span><span class="cvt-lg o"></span><span class="cvt-lg r"></span> Lecture des couleurs : écart au témoin du même site</summary>
+  <p><b>Vert</b> au niveau du témoin ou mieux, <b>orange</b> léger retrait, <b>rouge</b> net retrait. Rendement, Brix, vitesse de floraison : vert dès 98 % du témoin, orange de 90 à 98 %, rouge sous 90 %. Poids moyen et vigueur : écart au témoin jusqu'à 10 % en vert, 10 à 20 % en orange, au-delà en rouge. Dégustation : classée devant le témoin sur au moins 50 % des fiches communes en vert, 35 à 50 % en orange, moins en rouge. 2nd choix et déchets : jusqu'à 1 point de plus que le témoin en vert, 1 à 3 points en orange, au-delà en rouge.</p>
+  <p><b>Indice de rendement</b> : base 100 = rendement cumulé du témoin du segment sur le même site, <b>arrêté à la même semaine</b> que la variété (dernière semaine de récolte commune). Indice 92 = 8 % de moins que le témoin à date égale.</p></details>`;
+const cvtMoyTem = (rows, f) => cvtAvg(rows.slice(1).filter(t=>f(t.rec)!=null).map(t=>f(t.rec)));
+function cvtTuile(lib, m, val, unite, dec, rows, f){
+  const me = rows[0], tr = rows.slice(1).filter(t=>f(t.rec)!=null), ref = cvtAvg(tr.map(t=>f(t.rec))), noms = tr.map(t=>t.nom).join(', '), cls = me.tem ? '' : cvtNote(m, val, ref);
+  let sub = '';
+  if(me.tem) sub = 'Variété témoin : sert de base 100';
+  else if(ref!=null && val!=null) sub = `Témoin ${h(noms)} : <b>${cvtF(ref, dec)}${unite ? ' '+h(unite) : ''}</b>`;
+  else if(val!=null) sub = 'Pas de valeur témoin comparable';
+  return `<div class="cvt-tile ${cls}"><span>${h(lib)}</span><b>${val==null ? '–' : cvtF(val, dec)}${unite ? `<small>${h(unite)}</small>` : ''}</b>${sub ? `<p>${sub}</p>` : ''}</div>`;
+}
+function cvtTuileRdt(d, rows){
+  if(rows[0].tem) return `<div class="cvt-tile"><span>Rendement commercialisable</span><b>${cvtF(d.rdt)}<small>kg/m²</small></b><p>Variété témoin : sert de base 100 · cumul à S${cvtLastW(d.c_rdt)}</p></div>`;
+  const tr = rows.slice(1), q = cvtRdtEq(d, tr.map(t=>t.rec));
+  if(!q || q.ref==null) return `<div class="cvt-tile"><span>Rendement commercialisable</span><b>${cvtF(d.rdt)}<small>kg/m²</small></b><p>Pas de témoin pesé comparable</p></div>`;
+  const noms = tr.filter(t=>t.rec?.c_rdt?.length).map(t=>t.nom).join(', ');
+  return `<div class="cvt-tile ${cvtNote('rdt', q.val, q.ref)}"><span>Rendement commercialisable à S${q.w}</span><b>${cvtF(q.val)}<small>kg/m²</small></b><p>Indice <b>${Math.round(q.val/q.ref*100)}</b> · base 100 = ${tr.length>1 ? 'moyenne des témoins ' : 'témoin '}${h(noms)} à S${q.w} (${cvtF(q.ref)} kg/m²)${q.w!==cvtLastW(d.c_rdt) ? ` · cumul total S${cvtLastW(d.c_rdt)} : ${cvtF(d.rdt)} kg/m²` : ''}</p></div>`;
+}
+function cvtDegVs(rec, trecs){
+  const m = new Map((rec?.deg?.sh || []).map(([k, r])=>[k, r])); let n = 0, win = 0, rv = 0, rt = 0;
+  for(const t of trecs) for(const [k, r] of t?.deg?.sh || []) if(m.has(k)){ const a = m.get(k); n++; if(a<r) win++; rv += a; rt += r; }
+  return n ? {n, win, pct:win/n*100, rv:rv/n, rt:rt/n} : null;
+}
+function cvtTuilesDeg(rows){
+  const me = rows[0].rec, tr = rows.slice(1), noms = tr.filter(t=>t.rec?.deg).map(t=>t.nom).join(', ');
+  if(!me?.deg) return '<div class="cvt-tile"><span>Dégustation</span><b>–</b><p>Non dégustée</p></div>';
+  const info = `${me.deg.n} notes, ${me.deg.ses} séance${me.deg.ses>1 ? 's' : ''}`;
+  if(rows[0].tem) return `<div class="cvt-tile"><span>Dégustation</span><b>Témoin</b><p>Variété de référence · ${info}</p></div>`;
+  const q = cvtDegVs(me, tr.map(t=>t.rec));
+  if(!q) return `<div class="cvt-tile"><span>Dégustation</span><b>–</b><p>Jamais dégustée sur la même fiche qu'un témoin · ${info}</p></div>`;
+  return `<div class="cvt-tile ${cvtGagne(q.pct)}"><span>Classée devant le témoin</span><b>${cvtF(q.pct, 0)}<small>% des fiches</small></b><p><b>${q.win}</b> fois sur ${q.n} fiches communes avec ${h(noms)}</p></div>
+    <div class="cvt-tile ${cvtRang(q.rv, q.rt)}"><span>Classement moyen</span><b>${cvtF(q.rv, 1)}<small>vs ${cvtF(q.rt, 1)} témoin</small></b><p>Sur les mêmes fiches (1 = préférée) · ${info}</p></div>`;
+}
+const cvtLegCourbes = (rows, boite) => `<div class="cvt-key">${rows.map((r, i)=>`<span><i class="${boite ? 'box' : i ? 'd' : ''}" style="${boite ? 'background' : 'border-color'}:${i ? CVT_TEMC[(i-1)%4] : 'var(--cvt-green)'}"></i>${h(r.nom)}${i ? ' (témoin)' : ''}</span>`).join('')}</div>`;
+const cvtSeries = (rows, f) => rows.map((r, i)=>({nom:r.nom, couleur:i ? CVT_TEMC[(i-1)%4] : 'var(--cvt-green)', main:!i, pts:f(r.rec) || []}));
+const cvtRoule = (pts, k = 3) => pts.map((p, i)=>{ const w = pts.slice(Math.max(0, i-k+1), i+1); return [p[0], +(w.reduce((a, q)=>a+q[1], 0)/w.length).toFixed(2)]; });
+const cvtVide = msg => `<div class="cvt-vide">${msg}</div>`;
+function cvtQualite(rows){
+  const crits = [['ferm', 'Fermeté'], ['col', 'Coloration'], ['pv', 'Parties vertes'], ['rem', 'Remplissage']], QO = ['#e0a13a', '#c8612b', '#8f3b1f', '#a89582', '#6f8fa8'];
+  return crits.map(([k, l])=>{ const cats = [...new Set(rows.flatMap(r=>Object.keys(r.rec?.org?.[k] || {})))].sort((a, b)=>(b==='Cible')-(a==='Cible')); if(!cats.length) return '';
+    const col = c => c==='Cible' ? 'var(--cvt-green)' : QO[cats.filter(x=>x!=='Cible').indexOf(c)%QO.length];
+    return `<div class="cvt-qcrit"><h4>${l}</h4>${rows.map(r=>{ const c = r.rec?.org?.[k] || {}, tot = Object.values(c).reduce((a, b)=>a+b, 0);
+      return `<div class="cvt-qrow"><span title="${h(r.nom)}">${h(r.nom)}</span>${tot ? `<div class="cvt-bar">${cats.filter(x=>c[x]).map(x=>`<i style="width:${c[x]/tot*100}%;background:${col(x)}" title="${h(x)} : ${c[x]} mesure(s) sur ${tot}">${c[x]/tot>=.18 ? h(x) : ''}</i>`).join('')}</div>` : '<span class="cvt-mute">non mesuré</span>'}</div>`; }).join('')}
+      <div class="cvt-key">${cats.map(x=>`<span><i class="box" style="background:${col(x)}"></i>${h(x)}</span>`).join('')}</div></div>`; }).join('') || cvtVide('Pas de mesure de qualité après conservation.');
+}
+const CVT_EQC = {'Très végétative':'#3f7fa0', 'Végétative':'#79abc4', 'Équilibrée':'#2E7A4E', 'Générative':'#e0a13a', 'Très générative':'#c8612b', 'RAS':'#2E7A4E', 'Partielle':'#e0a13a', 'Trop partielle':'#c0392b', '< 10 % déchets':'#9bb33a', '~ 10 % déchets':'#9bb33a', '10-20 % déchets':'#e0a13a', '10-30 % déchets':'#e0a13a', '> 20 % déchets':'#c0392b', '> 30 % déchets':'#c0392b'};
+function cvtTableauObs(rows, cle, titre){
+  const rs = rows.map(r=>({n:r.nom, p:Object.fromEntries(r.rec?.[cle] || [])})), pers = [...new Set(rs.flatMap(r=>Object.keys(r.p)))].sort((a, b)=>CVT_ORD.indexOf(a)-CVT_ORD.indexOf(b)); if(!pers.length) return '';
+  return `<h4 class="cvt-h4">${titre}</h4><div class="cvt-tl"><table><thead><tr><th></th>${pers.map(p=>`<th>${h(p)}</th>`).join('')}</tr></thead><tbody>${rs.map(r=>`<tr><td><b>${h(r.n)}</b></td>${pers.map(p=>{ const l = r.p[p]; const c = CVT_EQC[l] || '#786c60'; return `<td>${l ? `<span class="cvt-pill" style="background:color-mix(in srgb,${c} 20%,transparent);color:${c}">${h(l)}</span>` : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const cvtSens = rows => `<h4 class="cvt-h4">Défauts et sensibilités observés</h4>${rows.map(r=>`<p class="cvt-sm"><b>${h(r.nom)}</b> : ${r.rec?.sens?.length ? r.rec.sens.map(x=>`<span class="cvt-chipx">${h(x)}</span>`).join(' ') : '<span class="cvt-mute">rien de signalé (RAS)</span>'}</p>`).join('')}`;
+/* commentaires saisis par les techniciens sur la fiche de la variété (rubrique « espaces ») */
+function cvtComsTech(v){
+  const f = S.espaces?.fiches?.[cleSx(v.name)] || S.espaces?.fiches?.[cleSx(v.aliases?.[0] || '')] || null, cs = (f?.coms || []).slice().reverse();
+  return `<h4 class="cvt-h4">Commentaires des techniciens</h4>${cs.length ? `<ul class="cvt-coms">${cs.map(c=>`<li><b>${h((c.par || '').split('@')[0])}</b>${c.quand ? ` · ${h(c.quand)}` : ''} : ${h(c.t)}</li>`).join('')}</ul>` : '<p class="cvt-sm cvt-mute">Aucun commentaire pour l\'instant.</p>'}
+    <button class="btn sec no-print" data-fiche="${h(cleSx(v.name))}">Documents et commentaires de la variété</button>`;
+}
+
+/* ---------- accueil ---------- */
+const cvtSegs = () => S.cvt.segments || [...new Set(S.cvt.varieties.flatMap(v=>v.segs))].sort();
+function cvtBanque(){
+  const D = S.cvt, SEGS = cvtSegs(), cnt = s => D.varieties.filter(v=>v.segs.includes(s) && (!CVT.src || (v.sites[CVT.src] && (v.sites[CVT.src].seg===s || CVT.src==='prod')))).length;
+  return `<div class="cvt-tete"><h3 class="cvt-t">Résultats par segment agronomique</h3><div class="cvt-chips" role="group" aria-label="Filtrer par source">
+    ${[['', 'Toutes les sources'], ['inv', 'Invenio'], ['cam', 'Camargue'], ['prod', 'Producteurs']].map(([k, l])=>`<button class="chip" data-cvt-src="${k}" aria-pressed="${CVT.src===k}">${l}</button>`).join('')}</div></div>
+  ${CVT_FAMS.map(f=>{ const ss = SEGS.filter(s=>cvtFamille(s)===f); if(!ss.length) return '';
+    return `<div class="cvt-fam"><h4>${f}</h4><div class="cvt-bank">${ss.map(s=>{ const n = cnt(s), sites = ['inv', 'cam', 'prod'].filter(k=>D.varieties.some(v=>v.segs.includes(s) && v.sites[k]));
+      return `<a class="cvt-seg${n ? '' : ' dim'}" href="#" data-cvt-seg="${h(cvtSlug(s))}">${cvtIcone(s)}<b>${h(s)}</b><span>${n} variété${n>1 ? 's' : ''}<span class="cvt-dots">${sites.map(k=>`<i class="${k}" title="${CVT_SITES[k].court}"></i>`).join('')}</span></span></a>`; }).join('')}</div></div>`; }).join('')}`;
+}
+function cvtAccueil(){
+  const D = S.cvt, vs = D.varieties, nInv = vs.filter(v=>v.sites.inv).length, nCam = vs.filter(v=>v.sites.cam).length;
+  const notes = vs.reduce((t, v)=>t+['inv', 'cam'].reduce((a, s)=>a+(v.sites[s]?.deg?.n || 0), 0), 0)+(D.pstats?.notes || 0), mt = vs.filter(v=>cvtAvis(v)==='Maintien').length, ar = vs.filter(v=>cvtAvis(v)==='Arrêt').length;
+  const carte = k => { const T = CVT_SITES[k], n = vs.filter(v=>v.sites[k]).length, ligne = k==='prod' ? `${D.pstats?.essais || 0} essais · ${D.pstats?.sites || 0} sites · ${D.pstats?.notes || 0} notes de dégustation` : k==='cam' ? `${n} variétés · ${mt} maintien, ${ar} arrêt` : `${n} variétés · suivi des essais ${D.year}`;
+    return `<button class="cvt-card live${CVT.src===k ? ' on' : ''}" data-cvt-src="${k}" aria-pressed="${CVT.src===k}"><b>${T.nom}</b><p>${h(T.lieu)}</p><p class="n">${ligne}</p></button>`; };
+  const autres = [['grappes', 'Grappes DV3 · qualité', 'Mesures organoleptiques et conformité des grappes'], ['hiver', 'Essais hiver', "Tomates grappe d'hiver chez les producteurs"], ['sol', 'Essais sol agroécologie', 'Culture en sol vivant chez les producteurs'], ['rallyes', 'Rallyes variétaux', 'Comptes rendus des visites de la commission']];
+  return `<section class="cvt-p cvt-hero"><h1>Commission Variétale · résultats des essais ${D.year}</h1>
+    <div class="cvt-search"><span class="cvt-loupe" aria-hidden="true">⌕</span><input id="cvt-q" data-cvt-q type="search" autocomplete="off" placeholder="Rechercher une variété, un code, un semencier ou un segment…" aria-label="Rechercher"><div class="cvt-results" id="cvt-res" role="listbox" hidden></div></div>
+    <div class="es-kpis cvt-kpis"><div><b>${vs.length}</b><span>variétés évaluées</span></div><div><b>${nInv} · ${nCam}</b><span>variétés Invenio · Camargue</span></div><div><b>${D.pstats?.essais || 0}</b><span>essais producteurs · ${D.pstats?.sites || 0} sites</span></div>
+      <div><b>${notes.toLocaleString('fr-FR')}</b><span>notes de dégustation</span></div><div><b>${mt} / ${ar}</b><span>avis commission maintien / arrêt</span></div></div></section>
+  <section class="cvt-p"><h3 class="cvt-t">Carte des essais ${D.year} · choisissez un site ou une source</h3>
+    <div class="cvt-mapgrid"><div><div class="cvt-map" id="cvt-map">${cvtCarte()}</div><div class="cvt-legend"><span><i style="background:var(--marque);transform:rotate(45deg)"></i>Site d'expérimentation</span><span><i style="background:#2E7A4E;border-radius:50%"></i>Essais chez les producteurs (nombre d'essais par OP)</span><span>Cliquez pour filtrer les segments</span></div></div>
+      <div class="cvt-cards">${['inv', 'cam', 'prod'].map(carte).join('')}
+        ${autres.map(([k, t, d])=>`<button class="cvt-card" data-cvt-ancien="${k}"><b>${t}</b><p>${d}</p><p class="n">Ouvrir les résultats</p></button>`).join('')}</div></div></section>
+  <section class="cvt-p" id="cvt-banque">${cvtBanque()}</section>
+  ${estAdmin() ? cvtImport() : ''}`;
+}
+const cvtImport = () => `<section class="cvt-p no-print"><div class="mc-pdf"><label class="btn sec">Importer les résultats (fichier de la maquette)<input type="file" accept=".html,.json" data-cvt-import hidden></label>${S.cvt?.importe ? `<span class="cvt-mute cvt-sm">${h(S.cvt.fichier || '')} · ${h(S.cvt.importe)}</span>` : ''}</div></section>`;
+
+/* ---------- segment ---------- */
+function cvtSegment(slug){
+  const D = S.cvt, s = cvtSegs().find(x=>cvtSlug(x)===slug); if(!s){ CVT.vue = 'home'; return cvtAccueil(); }
+  const estTem = v => ['cam', 'inv'].some(k=>v.sites[k]?.temoin && v.sites[k].seg===s), ed = peutEditer();
+  const vs = D.varieties.filter(v=>v.segs.includes(s)).sort((a, b)=>estTem(b)-estTem(a) || a.name.localeCompare(b.name));
+  const base = ['inv', 'cam'].map(k=>{ const t = vs.filter(v=>v.sites[k]?.temoin && v.sites[k].seg===s && v.sites[k].rdt!=null);
+    return t.length ? `<li><b>${CVT_SITES[k].nom}</b> : base 100 = rendement cumulé ${t.length>1 ? 'moyen ' : ''}du témoin ${t.map(x=>h(x.name)).join(' et ')} <b>à la même semaine</b> que la variété comparée (${t.map(x=>`${h(x.name)} : ${cvtF(x.sites[k].rdt)} kg/m² à S${cvtLastW(x.sites[k].c_rdt)}`).join(' ; ')})</li>` : `<li><b>${CVT_SITES[k].nom}</b> : pas de témoin pesé dans ce segment</li>`; }).join('');
+  const cRdt = (v, k)=>{ const d = v.sites[k]; if(d?.rdt==null) return '<td class="num"></td>';
+    if(d.temoin && d.seg===s) return `<td class="num">${cvtF(d.rdt)} <span class="cvt-idx">100</span><br><span class="cvt-sm cvt-mute">à S${cvtLastW(d.c_rdt)}</span></td>`;
+    const tt = cvtTemoins(v, k), q = cvtRdtEq(d, tt.map(t=>t.sites[k])); if(!q) return `<td class="num">${cvtF(d.rdt)}</td>`;
+    const i = q.ref ? Math.round(q.val/q.ref*100) : null, c = cvtNote('rdt', q.val, q.ref);
+    return `<td class="num ${c}" title="${i!=null ? `À date égale S${q.w} : ${cvtF(q.val)} kg/m² contre ${cvtF(q.ref)} kg/m² pour le témoin ${h(tt.map(t=>t.name).join(', '))} (base 100)` : ''}">${cvtF(q.val)}${i!=null ? ` <span class="cvt-idx">${i}</span>` : ''}<br><span class="cvt-sm cvt-mute">à S${q.w}</span></td>`; };
+  const cDeg = v => { if(estTem(v)) return '<td class="num cvt-sm cvt-mute">témoin</td>'; let n = 0, win = 0, rv = 0, rt = 0;
+    for(const k of ['inv', 'cam', 'prod']){ const q = cvtDegVs(v.sites[k], cvtTemoins(v, k).map(t=>t.sites[k])); if(q){ n += q.n; win += q.win; rv += q.rv*q.n; rt += q.rt*q.n; } }
+    if(!n) return '<td class="num"></td>'; const p = win/n*100;
+    return `<td class="num ${cvtGagne(p)}" title="Classement moyen ${cvtF(rv/n, 1)} contre ${cvtF(rt/n, 1)} pour le témoin, sur ${n} fiches communes">${cvtF(p, 0)} %<br><span class="cvt-sm cvt-mute">${win}/${n} fiches</span></td>`; };
+  const cBrix = v => { const ks = ['inv', 'cam', 'prod'].filter(k=>cvtBrix(v.sites[k])!=null); if(!ks.length) return '<td class="num"></td>';
+    const val = cvtAvg(ks.map(k=>cvtBrix(v.sites[k]))), ref = cvtAvg(ks.map(k=>cvtAvg(cvtTemoins(v, k).map(t=>cvtBrix(t.sites[k]))))); return `<td class="num ${estTem(v) ? '' : cvtNote('brix', val, ref)}"${ref!=null ? ` title="Témoin : ${cvtF(ref, 1)}"` : ''}>${cvtF(val, 1)}</td>`; };
+  return `<a class="cvt-retour" href="#" data-cvt-home>← Tous les segments</a>
+  <section class="cvt-p"><div class="cvt-seghead">${cvtIcone(s)}<div><span class="cvt-mute cvt-sm">${cvtFamille(s)}</span><h1>${h(s)}</h1>
+    <p class="cvt-mute" style="margin:8px 0 4px">${vs.length} variété${vs.length>1 ? 's' : ''} évaluée${vs.length>1 ? 's' : ''} en ${D.year}. Indice de rendement :</p><ul class="cvt-base">${base}</ul></div></div></section>
+  <section class="cvt-p"><h3 class="cvt-t">Variétés du segment</h3>${CVT_LEGENDE}<div class="cvt-scroll"><table class="cvt-table"><thead><tr><th>Variété</th><th>Semencier</th><th>Statut</th><th class="num">Rdt Invenio kg/m² · indice</th><th class="num">Rdt Camargue kg/m² · indice</th><th class="num">Brix moyen</th><th class="num">Dégustation : devant le témoin</th><th class="num">Essais prod.</th><th>Avis commission</th></tr></thead><tbody>
+  ${vs.map(v=>`<tr class="${estTem(v) ? 'tem' : ''}" data-cvt-var="${h(v.id)}" tabindex="0"><td><b>${h(v.name)}</b>${v.aliases.length ? `<br><span class="cvt-sm cvt-mute">${h(v.aliases.join(' · '))}</span>` : ''}</td><td>${h(v.sem || '')}</td><td>${cvtStatut(v.statut)}</td>
+    ${cRdt(v, 'inv')}${cRdt(v, 'cam')}${cBrix(v)}${cDeg(v)}<td class="num">${Object.keys(v.sites.prod?.pp || {}).length || ''}</td>
+    <td>${ed ? `<select class="cvt-sel cvt-dsel ${cvtAvis(v) ? cvtDecCls(cvtAvis(v)) : ''}" data-cvt-dsel="${h(v.id)}" aria-label="Avis commission pour ${h(v.name)}"><option value="">À décider</option>${CVT_DECS.map(d=>`<option ${cvtAvis(v)===d ? 'selected' : ''}>${d}</option>`).join('')}</select>${S.cvavis?.[v.id]?.d!==undefined ? '<br><span class="cvt-sm cvt-mute">modifié</span>' : ''}` : cvtAvisTag(cvtAvis(v))}</td></tr>`).join('')}</tbody></table></div>
+    <p class="cvt-note">Brix et dégustation : moyenne des sources disponibles, comparée à la moyenne des témoins sur les mêmes sources. Avis commission : repris du fichier CVTO Camargue${ed ? ', modifiable ici ou sur la fiche (enregistré pour tous)' : ''}.</p></section>`;
+}
+
+/* ---------- fiche variété ---------- */
+function cvtFiche(id){
+  const v = cvtVar(id); if(!v){ CVT.vue = 'home'; return cvtAccueil(); }
+  const avail = ['inv', 'cam', 'prod'].filter(k=>v.sites[k]); if(!avail.includes(CVT.site)) CVT.site = avail[0];
+  const s = cvtSegOf(v), x = S.cvavis?.[v.id] || {}, ed = peutEditer(), av = cvtAvis(v);
+  return `<a class="cvt-retour" href="#" data-cvt-seg="${h(cvtSlug(s))}">← ${h(s)}</a>
+  <section class="cvt-p"><div class="cvt-vhead"><div><span class="cvt-mute cvt-sm">${h(v.segs.join(' · '))}</span><h1>${h(v.name)}</h1>
+    <div class="cvt-meta"><span>Semencier <b>${h(v.sem || '–')}</b></span><span>Statut <b>${h(v.statut || '–')}</b></span>${v.aliases.length ? `<span>Aussi nommée <b>${h(v.aliases.join(' · '))}</b></span>` : ''}</div></div><div class="cvt-vico">${cvtIcone(s)}</div></div>
+    <div class="cvt-dec"><span class="cvt-dlab">Avis commission ${S.cvt.year}</span>
+      ${ed ? `<div class="cvt-decb" role="group" aria-label="Avis commission">${CVT_DECS.map(d=>`<button data-cvt-dec="${d}" class="${av===d ? 'on '+cvtDecCls(d) : ''}" aria-pressed="${av===d}">${d}</button>`).join('')}</div>
+        <input class="cvt-sel" data-cvt-note value="${h(x.note || '')}" placeholder="Motif ou commentaire de la commission" aria-label="Motif de l'avis">`
+        : `${av ? cvtAvisTag(av) : '<span class="cvt-mute">Pas encore d\'avis</span>'}${x.note ? `<span>${h(x.note)}</span>` : ''}`}
+      <span class="cvt-sm cvt-mute">${x.d!==undefined ? `Modifié le ${h(x.date || '')}${x.par ? ' par '+h(x.par.split('@')[0]) : ''}${v.sites.cam?.avis && ed ? ` (fichier CVTO : ${h(v.sites.cam.avis)}) <button class="cvt-lien" data-cvt-revert>revenir à l'avis du fichier</button>` : ''}` : v.sites.cam?.avis ? 'Repris du fichier CVTO Camargue' : ''}</span></div>
+    <div class="cvt-stabs" role="tablist">${['inv', 'cam', 'prod'].map(k=>`<button role="tab" data-cvt-site="${k}" ${v.sites[k] ? '' : 'disabled'} class="${k===CVT.site ? 'on' : ''}" aria-selected="${k===CVT.site}">${CVT_SITES[k].court}${k==='prod' && v.sites.prod?.pp ? ` (${Object.keys(v.sites.prod.pp).length})` : ''}</button>`).join('')}</div></section>
+  ${CVT.site==='prod' ? cvtProducteurs(v) : cvtStation(v, CVT.site)}`;
+}
+function cvtStation(v, site){
+  const d = v.sites[site], tems = cvtTemoins(v, site), rows = [{nom:v.name, rec:d, tem:!!d.temoin}, ...tems.map(t=>({nom:t.name, rec:t.sites[site]}))];
+  const noteT = tems.length ? '' : `<p class="cvt-note">${d.temoin ? 'Cette variété est le témoin du segment sur ce site : elle sert de base 100.' : 'Aucun témoin du segment disponible pour cette source.'}</p>`;
+  const vigCats = [...new Set(rows.flatMap(r=>(r.rec?.c_vig || []).map(p=>p[0])))].sort((a, b)=>a[0]==='S' ? parseInt(a.slice(1))-parseInt(b.slice(1)) : CVT_ORD.indexOf(a)-CVT_ORD.indexOf(b));
+  const cats = CVT_ORD.filter(p=>rows.some(r=>(r.rec?.c_long || []).some(q=>q[0]===p)));
+  const T = (l, m, val, u, dec, f) => cvtTuile(l, m, val, u, dec, rows, f);
+  const fig = (titre, sous, svg, vide, boite) => `<div class="cvt-chart"><h4>${titre} <span>${sous}</span></h4><div class="cvt-fig">${svg || cvtVide(vide)}</div>${svg ? cvtLegCourbes(rows, boite) : ''}</div>`;
+  return `<section class="cvt-p"><h3 class="cvt-t">Résultats agronomiques · ${h(CVT_SITES[site].nom)}</h3>${noteT}${CVT_LEGENDE}<div class="cvt-tiles">
+    ${cvtTuileRdt(d, rows)}${T('Poids moyen', 'pm', d.pm, 'g', 0, r=>r?.pm)}${T('Vitesse de floraison', 'vit', d.vit, 'bq/sem', 2, r=>r?.vit)}${T('Vigueur (diamètre tige)', 'vig', d.vig, 'mm', 1, r=>r?.vig)}
+    ${site==='cam' ? T('2nd choix', 'p2', d.p2, '%', 1, r=>r?.p2)+T('Déchets', 'pdech', d.pdech, '%', 1, r=>r?.pdech) : ''}</div>
+  <div class="cvt-g2">
+    ${fig('Rendement commercialisable cumulé', 'kg/m², par semaine', d.c_rdt?.length ? cvtCourbe(cvtSeries(rows, r=>r?.c_rdt), {y0:1, unit:'kg/m²', label:'Rendement cumulé', h:270}) : '', 'Pas de pesée.')}
+    ${fig('Vitesse de floraison', 'bouquets/semaine, moyenne glissante 3 sem.', d.c_vit?.length ? cvtCourbe(cvtSeries(rows, r=>cvtRoule(r?.c_vit || [])), {d:2, unit:'bq/sem', label:'Vitesse de floraison', h:270}) : '', 'Pas de suivi de floraison.')}
+    ${fig('Longueur de plante moyenne', 'cm, par période', cats.length ? cvtCourbe(cvtSeries(rows, r=>r?.c_long), {cats, d:0, unit:'cm', label:'Longueur de plante'}) : '', 'Longueur de plante non mesurée.')}
+    ${fig('Vigueur', 'diamètre de tige, mm', vigCats.length ? cvtCourbe(cvtSeries(rows, r=>r?.c_vig), {cats:vigCats, d:1, unit:'mm', label:'Vigueur'}) : '', 'Vigueur non mesurée.')}</div>
+  <h3 class="cvt-t" style="margin-top:22px">Comportement de la plante</h3>
+  ${cvtTableauObs(rows, 'eq', 'Équilibre de plante') || cvtVide("Pas d'observation d'équilibre.")}<div style="height:12px"></div>${cvtTableauObs(rows, 'nou', 'Nouaison')}<div style="height:12px"></div>${cvtTableauObs(rows, 'forme', 'Forme du fruit (déchets de forme)')}${cvtSens(rows)}</section>
+  <section class="cvt-p"><h3 class="cvt-t">Qualité du fruit après conservation</h3><div class="cvt-tiles">${T('Brix moyen', 'brix', cvtBrix(d), '°Bx', 1, r=>cvtBrix(r))}</div>
+    <div class="cvt-g2">${fig('Brix', '°Bx par date de mesure', d.brix?.length ? cvtBrixGraph(cvtSeries(rows, r=>r?.brix)) : '', 'Pas de mesure de Brix.', true)}
+    <div>${cvtQualite(rows)}${d.org?.cal ? `<h4 class="cvt-h4">Calibre</h4><p class="cvt-sm">${Object.entries(d.org.cal).map(([k, n])=>`${h(k)} <span class="cvt-mute">(${n})</span>`).join(' · ')}</p>` : ''}</div></div></section>
+  <section class="cvt-p"><h3 class="cvt-t">Dégustation</h3><div class="cvt-tiles">${cvtTuilesDeg(rows)}</div></section>
+  <section class="cvt-p"><h3 class="cvt-t">Commentaires</h3>${d.com?.length ? `<ul class="cvt-coms">${d.com.map(c=>`<li>${h(c)}</li>`).join('')}</ul>` : '<p class="cvt-mute">Aucun commentaire dans les fichiers d\'essai.</p>'}${cvtComsTech(v)}</section>`;
+}
+function cvtProducteurs(v){
+  const d = v.sites.prod, pps = Object.values(d.pp || {}).sort((a, b)=>(a.op || '').localeCompare(b.op || '') || (a.prod || '').localeCompare(b.prod || ''));
+  if(CVT.prod!=='all' && !d.pp?.[CVT.prod]) CVT.prod = pps.length ? String(pps[0].num) : 'all';
+  const un = CVT.prod!=='all', rec = un ? d.pp[CVT.prod] : d, segT = cvtTemoins(v, 'prod'), tems = segT.map(t=>({nom:t.name, rec:un ? t.sites.prod.pp?.[CVT.prod] : t.sites.prod})).filter(t=>t.rec);
+  const rows = [{nom:v.name, rec}, ...tems];
+  const lk = (lab, k, bon) => `<h4 class="cvt-h4">${lab}</h4>${['Texture', 'Saveur', 'Arômes'].map(c=>`<div class="cvt-lk"><span>${c}</span><div style="flex:1">${rows.map((r, i)=>{ const z = r.rec?.deg?.[k]?.[c]; return z==null ? '' : `<div class="cvt-lkr"><div class="cvt-bar"><i style="width:${z}%;background:${i ? CVT_TEMC[(i-1)%4] : bon ? 'var(--cvt-green)' : '#c8612b'}"></i></div><b>${cvtF(z, 0)} %</b></div>`; }).join('')}</div></div>`).join('')}`;
+  const info = un ? `<div class="cvt-meta" style="margin:0 0 6px"><span>OP <b>${h(rec.op || '–')}</b></span><span>Société <b>${h(rec.soc || '–')}</b></span><span>Surface <b>${rec.sup!=null ? cvtF(rec.sup, 2) : '–'}</b></span><span>Plantation <b>${h(rec.plant || '–')}</b></span></div>`
+    : `<div class="cvt-scroll"><table class="cvt-table"><thead><tr><th>OP</th><th>Producteur</th><th>Société</th><th class="num">Surface</th><th>Plantation</th></tr></thead><tbody>${pps.map(z=>`<tr style="cursor:default"><td>${h(z.op || '')}</td><td>${h(z.prod || '')}</td><td>${h(z.soc || '')}</td><td class="num">${z.sup!=null ? cvtF(z.sup, 2) : ''}</td><td>${h(z.plant || '')}</td></tr>`).join('')}</tbody></table></div>`;
+  const fig = (titre, sous, svg, vide) => `<div class="cvt-chart"><h4>${titre} <span>${sous}</span></h4><div class="cvt-fig">${svg || cvtVide(vide)}</div>${svg ? cvtLegCourbes(rows, true) : ''}</div>`;
+  return `<section class="cvt-p"><h3 class="cvt-t">Essais chez les producteurs DV3</h3>
+    <div class="cvt-chips" role="group" aria-label="Producteur">${pps.map(z=>`<button class="chip" data-cvt-prod="${z.num}" aria-pressed="${CVT.prod===String(z.num)}">${h(z.prod)}<span class="cvt-sm" style="opacity:.75"> · ${h(z.op || '')}</span></button>`).join('')}<button class="chip" data-cvt-prod="all" aria-pressed="${!un}">Synthèse tous producteurs</button></div>
+    <div style="margin-top:12px">${info}</div>${tems.length ? '' : `<p class="cvt-note">${un ? 'Pas de témoin du segment évalué chez ce producteur.' : 'Aucun témoin du segment évalué chez les producteurs.'}</p>`}</section>
+  <section class="cvt-p"><h3 class="cvt-t">Résultats agronomiques${un ? ' · '+h(rec.prod) : ''}</h3>${CVT_LEGENDE}<p class="cvt-note">Pas de pesée dans les essais producteurs : ni rendement ni poids moyen. Observations périodiques du technicien${rec.nobs ? ` (${rec.nobs} fiche${rec.nobs>1 ? 's' : ''})` : ''}.</p>
+    ${cvtTableauObs(rows, 'eq', 'Équilibre de plante') || cvtVide("Pas d'observation périodique.")}<div style="height:12px"></div>${cvtTableauObs(rows, 'nou', 'Nouaison')}<div style="height:12px"></div>${cvtTableauObs(rows, 'forme', 'Forme du fruit (déchets de forme)')}${un ? cvtSens(rows) : ''}</section>
+  <section class="cvt-p"><h3 class="cvt-t">Qualité du fruit après conservation</h3><div class="cvt-tiles">${cvtTuile('Brix moyen', 'brix', cvtBrix(rec), '°Bx', 1, rows, r=>cvtBrix(r))}</div>
+    <div class="cvt-g2">${fig('Brix', '°Bx par date de mesure', rec.brix?.length ? cvtBrixGraph(cvtSeries(rows, r=>r?.brix)) : '', 'Pas de mesure de Brix.')}<div>${cvtQualite(rows)}</div></div></section>
+  <section class="cvt-p"><h3 class="cvt-t">Dégustation</h3><div class="cvt-tiles">${cvtTuilesDeg(rows)}</div>
+    ${rec.deg?.like ? `<div class="cvt-g2"><div>${lk("J'aime (% des notes)", 'like', 1)}</div><div>${lk("Je n'aime pas (% des notes)", 'dislike', 0)}</div></div>${cvtLegCourbes(rows, true)}` : ''}</section>
+  <section class="cvt-p"><h3 class="cvt-t">Commentaires terrain</h3>${rec.com?.length ? `<ul class="cvt-coms">${rec.com.map(c=>`<li>${h(c)}</li>`).join('')}</ul>` : '<p class="cvt-mute">Aucun commentaire dans les fichiers.</p>'}${cvtComsTech(v)}</section>`;
+}
+
+/* ---------- liste positive (variétés autorisées et DV3), groupées par dénomination ---------- */
+function cvtSynthese(v){
+  if(!v) return null; const s = v.sites, out = [];
+  for(const k of ['inv', 'cam']) if(s[k]?.rdt!=null) out.push(`Rdt ${CVT_SITES[k].court} <b>${cvtF(s[k].rdt)}</b> kg/m²${s[k].idx!=null && !s[k].temoin ? ` (${s[k].idx})` : ''}`);
+  const bx = cvtAvg(['inv', 'cam', 'prod'].map(k=>cvtBrix(s[k]))), dg = cvtAvg(['inv', 'cam', 'prod'].map(k=>s[k]?.deg?.score));
+  if(bx!=null) out.push(`Brix <b>${cvtF(bx)}</b>`);
+  let n = 0, w = 0; for(const k of ['inv', 'cam', 'prod']){ const q = cvtDegVs(s[k], cvtTemoins(v, k).map(t=>t.sites[k])); if(q){ n += q.n; w += q.win; } }
+  if(n) out.push(`Devant le témoin en dégustation <b>${cvtF(w/n*100, 0)} %</b>`); else if(dg!=null) out.push('Dégustée');
+  if(s.prod?.essais?.length) out.push(`<b>${s.prod.essais.length}</b> essai${s.prod.essais.length>1 ? 's' : ''} producteurs`);
+  return out;
+}
+const cvtNk = s => String(s||'').toUpperCase().replace(/[^A-Z0-9]/g, '');
+function cvtCarteLp(e){
+  const v = e.id ? cvtVar(e.id) : null, sy = cvtSynthese(v), px = e.prix || (() => { const p = prixVariete(String(S.cvt.year+1), cleSx(e.name)) || prixVariete(String(S.cvt.year), cleSx(e.name)); return p && prixM2(p.prix)!==null ? [p.an, prixM2(p.prix)] : null; })();
+  const cons = e.conseils?.length ? e.conseils.map(c=>`<div class="cvt-cons"><b>${c.sem ? 'Visite '+h(c.sem) : 'Préconisation'}</b><dl>${c.items.map(([k, z])=>`<dt>${h(k)}</dt><dd>${h(z)}</dd>`).join('')}</dl></div>`).join('') : '<p class="cvt-mute cvt-sm">Pas de préconisation saisie dans les fiches Optimisations DV3.</p>';
+  const av = v ? cvtAvis(v) : '';
+  return `<details class="cvt-lpc"><summary><div><b>${h(e.name)}</b>${v && cvtNk(v.name)!==cvtNk(e.name) && !cvtNk(e.name).startsWith(cvtNk(v.name)) ? ` <span class="cvt-mute cvt-sm">(${h(v.name)})</span>` : ''} <span class="cvt-tag ${e.statut==='DV3' ? 'ok' : 'dv'}">${e.statut==='LP' ? 'Liste positive' : 'DV3'}</span>${e.tob==='Oui' ? ' <span class="cvt-tag tob">ToBRFV</span>' : ''}
+      <p class="cvt-sm cvt-mute">${h((e.typo || []).join(' · '))} · ${h(e.sem || '')}</p>
+      <p class="cvt-sm">${sy && sy.length ? sy.join(' · ') : `<span class="cvt-mute">Pas d'essai en ${S.cvt.year}</span>`}${av ? ' · '+cvtAvisTag(av) : ''}</p></div><span class="cvt-chev" aria-hidden="true">+</span></summary>
+    <div class="cvt-docs">
+      <div class="cvt-doc"><h4>Résultats ${S.cvt.year}</h4>${v ? `<p class="cvt-sm">${(sy || []).join('<br>') || 'Variété évaluée sans mesure de rendement.'}</p><button class="btn sec" data-cvt-var="${h(v.id)}">Ouvrir la fiche résultats</button>` : `<p class="cvt-sm cvt-mute">Pas d'essai station ni producteur cette campagne.</p>`}</div>
+      <div class="cvt-doc"><h4>Fiche variétale</h4>${e.fiche ? `<p class="cvt-sm">${h(e.fiche)}</p>` : `<div class="cvt-slot">Fiche non déposée. Elle s'affichera ici, avec ses conseils, dès qu'elle sera ajoutée.</div>`}</div>
+      <div class="cvt-doc"><h4>Conseils de conduite</h4>${cons}</div>
+      <div class="cvt-doc"><h4>Tarif graines</h4>${px ? `<p class="cvt-sm"><b style="font-size:20px">${cvtF(px[1], 2)} €/m²</b><br><span class="cvt-mute">Tarif ${px[0]}${e.tob ? ' · résistance ToBRFV : '+h(e.tob) : ''}</span></p><button class="btn sec" data-cvt-prix="${h(e.name.split(/\s[(-]/)[0])}">Voir dans les prix des graines</button>` : `<p class="cvt-sm cvt-mute">Pas de tarif communiqué dans l'étude.</p>`}</div>
+    </div></details>`;
+}
+function cvtLpListe(){
+  const D = S.cvt, L = CVT.lp, n = cvtNorm, t = n(L.q.trim());
+  const es = (D.lp || []).filter(e=>(!L.st || e.statut===L.st) && (!L.aop || (e.aop || []).includes(L.aop)) && (!t || n([e.name, e.sem || '', ...(e.typo || []), cvtVar(e.id)?.name || '', ...(cvtVar(e.id)?.aliases || [])].join(' ')).includes(t))), groupes = {};
+  es.forEach(e=>(groupes[(e.aop || [])[0] || 'Autres'] ||= []).push(e));
+  return es.length ? Object.keys(groupes).sort().map(g=>`<details class="li-groupe cvt-lpg"${t || L.aop ? ' open' : ''}><summary><h4>${h(g)} <span>${groupes[g].length} variétés</span></h4></summary><div class="cvt-lpgrid">${groupes[g].map(cvtCarteLp).join('')}</div></details>`).join('')
+    : '<div class="cvt-p cvt-vide">Aucune variété ne correspond.</div>';
+}
+function cvtListePositive(){
+  const D = S.cvt, L = CVT.lp, nLP = (D.lp || []).filter(e=>e.statut==='LP').length, nDV = (D.lp || []).length-nLP, aops = [...new Set((D.lp || []).flatMap(e=>e.aop || []))].sort();
+  return `<section class="cvt-p cvt-hero"><h1>Liste positive et variétés DV3</h1>
+    <p class="cvt-mute" style="margin:0">${nLP} variétés en liste positive et ${nDV} en DV3 (campagne ${D.year-1}-${D.year}). Pour chacune : la synthèse des résultats ${D.year}, sa documentation et les conseils de conduite.</p>
+    <div class="es-kpis cvt-kpis"><div><b>${nLP}</b><span>en liste positive</span></div><div><b>${nDV}</b><span>en DV3</span></div><div><b>${(D.lp || []).filter(e=>e.tob==='Oui').length}</b><span>tolérantes ToBRFV</span></div><div><b>${(D.lp || []).filter(e=>e.id && cvtVar(e.id)).length}</b><span>évaluées en ${D.year}</span></div></div>
+    <div class="cvt-search"><span class="cvt-loupe" aria-hidden="true">⌕</span><input data-cvt-lq type="search" value="${h(L.q)}" placeholder="Rechercher une variété ou un semencier…" aria-label="Rechercher dans la liste positive"></div>
+    <div class="cvt-tete"><div class="cvt-chips" role="group" aria-label="Statut">${[['', 'Toutes'], ['LP', 'Liste positive'], ['DV3', 'DV3']].map(([k, l])=>`<button class="chip" data-cvt-st="${k}" aria-pressed="${L.st===k}">${l}</button>`).join('')}</div>
+      <select class="cvt-sel" data-cvt-aop aria-label="Dénomination AOPn"><option value="">Toutes les dénominations</option>${aops.map(a=>`<option ${L.aop===a ? 'selected' : ''}>${h(a)}</option>`).join('')}</select>
+      <button class="btn sec no-print" data-cvt-lpancien>Voir les listes PDF des campagnes</button></div></section>
+  <div id="cvt-lpl">${cvtLpListe()}</div>`;
+}
+function cvtPartie(){
+  const D = S.cvt, ret = CVT.vue==='seg' ? cvtSegment(CVT.seg) : CVT.vue==='var' ? cvtFiche(CVT.id) : cvtAccueil();
+  return `<div class="cvt">${ret}</div>`;
+}
+const partieCVT = () => cvtPartie();
+const partieCVTLP = () => `<div class="cvt">${cvtListePositive()}</div>`;
+const cvtRetourNouveau = (partie) => `<div class="cvt-retourbar no-print"><button class="btn sec" data-cvt-nouveau="${partie}">← Retour à la présentation de la commission ${S.cvt.year}</button></div>`;
+
+/* ---------- événements ---------- */
+(function brancherCvt(){
+  const el = document.getElementById('v-commissions');
+  const aller = (vue, o = {}) => { Object.assign(CVT, {vue}, o); vueCommissions(); window.scrollTo(0, 0); };
+  el.addEventListener('click', e=>{
+    const t = e.target; if(!t.closest) return; const r = document.getElementById('cvt-res'); if(r && !t.closest('.cvt-search')) r.hidden = true;
+    let b;
+    if(!t.closest('.cvt') && !t.closest('[data-cvt-nouveau]')) return;
+    if((b = t.closest('[data-cvt-nouveau]'))){ CVT.ancien = false; CVT.lpAncien = false; vueCommissions(); window.scrollTo(0, 0); return; }
+    if((b = t.closest('[data-cvt-ancien]'))){ if(SOURCES_ESSAIS[b.dataset.cvtAncien]) sourceEssai = b.dataset.cvtAncien; CVT.ancien = true; comPartie = 'essais'; vueCommissions(); window.scrollTo(0, 0); return; }
+    if((b = t.closest('[data-cvt-lpancien]'))){ CVT.lpAncien = true; vueCommissions(); window.scrollTo(0, 0); return; }
+    if((b = t.closest('[data-cvt-home]'))){ e.preventDefault(); aller('home'); return; }
+    if((b = t.closest('[data-cvt-seg]'))){ e.preventDefault(); aller('seg', {seg:b.dataset.cvtSeg}); return; }
+    if((b = t.closest('[data-cvt-var]'))){ if(t.closest('select')) return; e.preventDefault(); aller('var', {id:b.dataset.cvtVar, site:'', prod:'all'}); return; }
+    if((b = t.closest('[data-cvt-src]'))){ CVT.src = CVT.src===b.dataset.cvtSrc ? '' : b.dataset.cvtSrc; const m = document.getElementById('cvt-map'), bk = document.getElementById('cvt-banque');
+      if(m) m.innerHTML = cvtCarte(); if(bk) bk.innerHTML = cvtBanque(); el.querySelectorAll('.cvt-card.live').forEach(c=>{ const on = c.dataset.cvtSrc===CVT.src; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); }); return; }
+    if((b = t.closest('[data-cvt-site]'))){ if(b.disabled) return; CVT.site = b.dataset.cvtSite; vueCommissions(); return; }
+    if((b = t.closest('[data-cvt-prod]'))){ CVT.prod = b.dataset.cvtProd; vueCommissions(); return; }
+    if((b = t.closest('[data-cvt-dec]')) && peutEditer()){ cvtSetAvis(CVT.id, cvtAvis(cvtVar(CVT.id))===b.dataset.cvtDec ? '' : b.dataset.cvtDec); vueCommissions(); return; }
+    if(t.closest('[data-cvt-revert]') && peutEditer()){ cvtSetAvis(CVT.id, null); vueCommissions(); return; }
+    if((b = t.closest('[data-cvt-st]'))){ CVT.lp.st = b.dataset.cvtSt; vueCommissions(); return; }
+    if((b = t.closest('[data-cvt-prix]'))){ comPartie = 'prix'; PX.init = b.dataset.cvtPrix; vueCommissions(); window.scrollTo(0, 0); return; }
+  });
+  el.addEventListener('keydown', e=>{ if((e.key==='Enter' || e.key===' ') && e.target.matches?.('tr[data-cvt-var]')){ e.preventDefault(); e.target.click(); } });
+  el.addEventListener('input', e=>{ const t = e.target;
+    if(t.matches?.('[data-cvt-q]')){ const res = document.getElementById('cvt-res'), q = cvtNorm(t.value.trim()); if(q.length<2){ res.hidden = true; return; }
+      const sg = cvtSegs().filter(s=>cvtNorm(s).includes(q)).map(s=>({a:s, b:'Segment agronomique', tag:'', seg:cvtSlug(s)}));
+      const vv = S.cvt.varieties.filter(v=>cvtNorm([v.name, ...v.aliases, v.sem || '', ...v.segs, ...Object.values(v.sites).map(d=>d.code || '')].join(' ')).includes(q)).sort((a, b)=>cvtNorm(a.name).indexOf(q)-cvtNorm(b.name).indexOf(q))
+        .map(v=>({a:v.name, b:`${v.segs.join(', ')} · ${v.sem || ''}`, tag:Object.keys(v.sites).map(k=>CVT_SITES[k].court).join(' · '), id:v.id}));
+      const hits = [...sg, ...vv].slice(0, 9);
+      res.innerHTML = hits.length ? hits.map(x=>`<a href="#" role="option" ${x.id ? `data-cvt-var="${h(x.id)}"` : `data-cvt-seg="${h(x.seg)}"`}><span><b>${h(x.a)}</b><br><span class="cvt-sm cvt-mute">${h(x.b)}</span></span><span class="cvt-tag dv">${h(x.tag)}</span></a>`).join('') : `<a role="option" aria-disabled="true"><span class="cvt-mute">Aucun résultat pour « ${h(t.value)} »</span></a>`;
+      res.hidden = false; return; }
+    if(t.matches?.('[data-cvt-lq]')){ CVT.lp.q = t.value; const z = document.getElementById('cvt-lpl'); if(z) z.innerHTML = cvtLpListe(); } });
+  el.addEventListener('change', async e=>{ const t = e.target;
+    if(t.matches?.('[data-cvt-dsel]') && peutEditer()){ const v = cvtVar(t.dataset.cvtDsel); if(!v) return; cvtSetAvis(v.id, t.value===(v.sites.cam?.avis || '') ? null : t.value); vueCommissions(); return; }
+    if(t.matches?.('[data-cvt-note]') && peutEditer()){ cvtSetAvis(CVT.id, undefined, t.value.trim()); return; }
+    if(t.matches?.('[data-cvt-aop]')){ CVT.lp.aop = t.value; vueCommissions(); return; }
+    if(t.matches?.('[data-cvt-import]') && t.files[0]){ if(!estAdmin()) return; const f = t.files[0]; t.value = ''; await cvtImporter(f); } });
+})();
+
+/* ---------- import (administratrice) : fichier HTML de la maquette ou export JSON ---------- */
+function cvtLire(texte){
+  let o;
+  if(/^\s*\{/.test(texte)) o = JSON.parse(texte);
+  else { const i = texte.indexOf('Promise.resolve('), j = texte.indexOf('}).then(', i); if(i<0 || j<0) throw new Error('Données introuvables dans ce fichier.'); o = JSON.parse(texte.slice(i+16, j+1)); }
+  if(!o?.varieties?.length || !o.year) throw new Error('Ce fichier ne contient pas les résultats de la commission variétale.');
+  return {year:o.year, varieties:o.varieties, segments:o.segments || null, ops:o.ops || {}, pstats:o.pstats || {}, lp:o.lp || []};
+}
+async function cvtImporter(f){
+  let d; try{ d = cvtLire(await f.text()); }catch(e){ console.error(e); toast(String(e.message || 'Fichier illisible').slice(0, 120)); return; }
+  S.cvt = {...d, fichier:f.name, importe:new Date().toLocaleDateString('fr-FR'), par:currentUser?.email || ''}; cvtCache = null; CVT.vue = 'home'; CVT.ancien = false;
+  anCom = +d.year; sauver('cvt'); vueCommissions(); toast(`Résultats ${d.year} importés : ${d.varieties.length} variétés`);
 }
 
 /* ================= Agro-Tech : calendrier en frise (diapo « 7. Planning de la Commission » de la présentation de lancement du 26/11/2025) ================= */
@@ -8398,6 +8909,7 @@ function demanderAssistant(question, parVoix){
 // ce qui est arrivé depuis sa dernière lecture (date gardée sur son poste). Rien n'est envoyé hors de l'app.
 const connusNotif = {};
 function elementsNotif(cle, v){
+  if(cle==='cvt'){ const o = new Map(); if(v?.importe) o.set('cvt@'+v.importe+'@'+(v.fichier||''), {titre:v.fichier||'', chemin:'cvt', o:v}); return o; }
   const out = new Map(), titre = o => String(o.titre||o.t||o.nom||o.defaut||o.objectif||'').trim();
   const parId = ['hebdo','zrp','documents','espaces'].includes(cle), parImport = ['essais','sanitaire','indicateurs','agrotech','fraise','tarifs','fichiers'].includes(cle);
   if(!parId && !parImport) return out;
@@ -8427,6 +8939,7 @@ function libelleNotif(cle, x){
   if(cle==='agrotech') return {lib:'Agro-Tech Innovation — veille technologique mise à jour', titre:x.titre, vue:'commissions', com:'cagt'};
   if(cle==='tarifs') return {lib:'Commission sanitaire — mercuriale des intrants mise à jour', titre:x.titre, vue:'commissions', com:'csan'};
   if(cle==='fichiers') return {lib:c.startsWith('catalogue') ? 'Prix des graines — nouveau PDF du catalogue' : 'Mercuriale des intrants — nouveau PDF', titre:x.titre, vue:'commissions', com:c.startsWith('catalogue') ? 'cvto' : 'csan'};
+  if(cle==='cvt') return {lib:'Commission variétale — résultats '+(o.year||'')+' importés', titre:x.titre, vue:'commissions', com:'cvto'};
   if(cle==='fraise') return {lib:'Variétale Fraises — données mises à jour', titre:x.titre, vue:'commissions', com:'cvfr'};
   if(cle==='sanitaire') return {lib:'Commission sanitaire — '+(c==='essais' ? 'bilan des essais mis à jour' : 'données mises à jour'), titre:x.titre, vue:'commissions', com:'csan'};
   if(cle==='indicateurs') return {lib:'Indicateurs importés', titre:x.titre, vue:'indicateurs', admin:true};
