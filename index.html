@@ -2215,6 +2215,486 @@ td.g,td.o,td.r{font-weight:700} td.g{color:#2E7A4E; background:rgba(46,122,78,.0
 @media(max-width:600px){ .at-robot{width:48px; height:48px} .at-hud-kpis{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media(prefers-reduced-motion:reduce){ .at-hud-k{animation:none !important} }
 .at-dl{display:grid; grid-template-columns:auto minmax(0,1fr); gap:3px 10px; margin:6px 0 0; font-size:12.5px} .at-dl dt{color:var(--ardoise); font-weight:600} .at-dl dd{margin:0; color:var(--encre)}
+
+/* ===== Cartographie, Visites-voyages-réunions, Applis-agents-BI : maquettes de Florentin (déc. 2026) ===== */
+.mq{--bg:#f6f2ea;--panel:#fffdf9;--ink:#2b2320;--mute:#7d7068;--line:#e6dccd;--bx:#7a1f2b;--bxd:#6b1a23;--gold:#c9a347;--green:#3f6b2f;--pink:#f2dfe2;--sage:#e3edd8;--beige:#f5ead2;--rup:#c8102e;--conv:#e2882a;--sec:#1f6b45;--na:#ece6dc;color:var(--ink);font-size:16px;line-height:1.5}
+.mq,.mq *{box-sizing:border-box}.mq *{min-width:0}
+.mq h1,.mq h2,.mq h3{font-family:Archivo,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+.mq a{color:inherit}.mq button{font:inherit;color:inherit}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .eyebrow{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--mute);margin:0 0 8px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq h1.big{font-size:clamp(28px,3.4vw,40px);font-weight:800;color:var(--bx);padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq h1.big mark{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green);padding:0 4px;border-radius:3px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2vw,24px)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ch{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .num{width:30px;height:30px;border-radius:50%;background:var(--bx);color:#fff;display:grid;place-items:center;font:800 14px Archivo;flex:none}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ch h2{font-size:19px;color:var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .card p{margin:0 0 8px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .lead b{color:var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .sm{font-size:14px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .mute{color:var(--mute)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .qmap{position:relative;margin-top:6px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .qmap svg{display:block;width:100%;height:auto}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);margin-top:6px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .wheel{max-width:520px;margin:4px auto 0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .wheel svg{display:block;width:100%;height:auto}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .wheel a{cursor:pointer;outline:none}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .wheel a path{transition:fill .15s}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .wheel a:hover path,:is(#v-cartographie,#v-reunions,#v-outils) .mq .wheel a:focus-visible path{fill:var(--hc)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .wheel a:hover text,:is(#v-cartographie,#v-reunions,#v-outils) .mq .wheel a:focus-visible text{fill:#fff}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .wheel a:focus-visible path{stroke:var(--ink);stroke-width:3}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .whint{text-align:center;font:700 15px Archivo;color:var(--bx);min-height:22px;margin:4px 0 0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .steps{list-style:none;margin:8px 0 14px;padding:0;position:relative}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .steps:before{content:"";position:absolute;left:14px;top:14px;bottom:14px;border-left:2px solid var(--line)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;margin-bottom:12px;position:relative}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .steps .n{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font:800 13px Archivo}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .steps b{color:var(--bx);font-family:Archivo}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .steps span{display:block;font-size:14px;color:var(--mute)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .loop{background:var(--sage);border-radius:10px;padding:10px 14px;font-size:14.5px;color:var(--green)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .models{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .models div{border:1px solid var(--line);border-radius:9px;padding:12px 6px;text-align:center;font-size:13px;line-height:1.25}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .models b{display:block;font-size:13.5px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .models svg{color:var(--bx);display:block;margin:0 auto 6px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .eco{height:8px;border-radius:5px;background:linear-gradient(90deg,#c8402e,#d7a23a,#4f9a57)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ecol{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:4px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .yearbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 16px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .yb small{display:block;font:600 11px 'IBM Plex Mono',monospace;color:var(--bx);letter-spacing:.08em}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .yb b{font:800 26px Archivo}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rng{position:relative}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rng input{width:100%;accent-color:var(--rup);height:28px;cursor:pointer}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ticks{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);padding:0 4px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ticks .on{color:var(--ink);font-weight:700}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .xl{justify-self:start;background:var(--sec);color:#fff;font:600 11px 'IBM Plex Mono',monospace;padding:6px 10px;border-radius:4px;letter-spacing:.05em;white-space:nowrap}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .sec{margin-top:26px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .sech{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .sech h2{font-size:22px;font-weight:800;border-bottom:3px solid var(--bx);padding-bottom:4px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .scroll{overflow-x:auto}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq table{width:100%;border-collapse:separate;border-spacing:4px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .mx th{font:600 12px 'IBM Plex Mono',monospace;color:var(--mute);text-align:center;padding:4px;letter-spacing:.03em}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .mx th.l,:is(#v-cartographie,#v-reunions,#v-outils) .mq .mx td.l{text-align:left}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .mx td.l{padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-weight:600;white-space:nowrap}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .mx td.l a{text-decoration:none}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .mx td.l a:hover{color:var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .mx td.grp{writing-mode:vertical-rl;transform:rotate(180deg);font:800 11px Archivo;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-align:center;border-radius:6px;padding:6px 3px;width:26px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .cell{text-align:center;border-radius:8px;font:800 15px Archivo;color:#fff;min-width:74px;height:40px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .cell small{display:block;font:600 10.5px 'Public Sans';opacity:.9}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .cell.r{background:var(--rup)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .cell.c{background:var(--conv)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .cell.s{background:var(--sec)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .cell.n{background:repeating-linear-gradient(45deg,var(--na),var(--na) 6px,transparent 6px,transparent 12px);color:var(--mute);border:1px dashed var(--line)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .cell.t{background:var(--soft,transparent);color:var(--ink);border:1px solid var(--line)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .lg2{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);margin:10px 0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .lg2 i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rule{background:color-mix(in srgb,var(--gold) 14%,var(--panel));border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .back{display:inline-flex;gap:6px;color:var(--bx);font-weight:700;text-decoration:none;margin-bottom:12px;min-height:32px;align-items:center}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ehead{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:20px;align-items:center;margin-bottom:18px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ehead h1{font-size:clamp(40px,6vw,68px);font-weight:800;color:var(--bx);letter-spacing:-.01em}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .etype{display:inline-block;font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.06em;padding:4px 10px;border-radius:5px;color:#fff;margin-bottom:10px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .obj{font:700 clamp(19px,2.2vw,24px)/1.3 Archivo;color:var(--ink);margin-top:14px;padding-left:16px;border-left:4px solid var(--gold);max-width:62ch}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .obj small{display:block;font:600 12px 'IBM Plex Mono',monospace;color:var(--mute);letter-spacing:.06em;margin-bottom:4px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .kp div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .kp b{display:block;font:800 28px Archivo;line-height:1.1}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .kp span{font-size:13.5px;color:var(--mute)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rmap{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#e7eef1}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rmap svg{display:block;width:100%;height:auto}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rc{position:absolute;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:9px;padding:7px 10px;box-shadow:0 4px 14px rgb(0 0 0/.08);font-size:13px;line-height:1.3}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rc b{font:800 13px Archivo;color:var(--bx);display:flex;gap:6px;align-items:center;justify-content:space-between}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rc .st{font:700 10.5px 'Public Sans';color:#fff;background:var(--c);border-radius:4px;padding:1px 6px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rc ul{margin:4px 0 0;padding:0;list-style:none}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rc li:before{content:"● ";color:var(--c);font-size:9px;vertical-align:2px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rc .none{font-style:italic;color:var(--mute)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rlist{display:none}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .edit{margin-top:12px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .edit summary{cursor:pointer;font-weight:700;color:var(--bx);min-height:36px;display:flex;align-items:center}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .eg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:8px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .eg label{display:grid;gap:3px;font:600 12px 'IBM Plex Mono',monospace;color:var(--mute)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .in{font:15px 'Public Sans',sans-serif;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);min-height:42px;width:100%}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .in:focus,:is(#v-cartographie,#v-reunions,#v-outils) .mq .btn:focus-visible{outline:2px solid var(--bx);outline-offset:1px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:9px;border:1px solid var(--bx);background:var(--panel);color:var(--bx);font-weight:700;cursor:pointer}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .btn.p{background:var(--bx);color:#fff}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq table.it{border-spacing:0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .it th{font:600 12px 'IBM Plex Mono',monospace;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .it td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .it td.v{font:700 16px Archivo;white-space:nowrap}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .it td.p{color:var(--mute);white-space:nowrap}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .acts{display:grid;gap:10px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .acts{gap:0!important;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .act{border-bottom:1px solid var(--line);padding:9px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .act:last-child{border-bottom:0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .act .sup{margin-top:3px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .act h4{margin:0;font:700 14.5px Archivo,sans-serif}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .act p{margin:2px 0 0;font-size:13.5px;color:var(--mute)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .tag{display:inline-block;font:700 11.5px 'Public Sans';padding:2px 8px;border-radius:5px;white-space:nowrap}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .t-ok{background:color-mix(in srgb,var(--sec) 16%,transparent);color:var(--sec)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .t-pa{background:color-mix(in srgb,var(--conv) 18%,transparent);color:#b4621a}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .t-no{background:color-mix(in srgb,var(--rup) 12%,transparent);color:var(--rup)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .sup{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .sup a{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;text-decoration:none}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .x{border:0;background:none;color:var(--mute);cursor:pointer;min-width:30px;min-height:30px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .af{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin-top:12px;background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:12px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .af .full{grid-column:1/-1}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .empty{padding:18px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:10px;font-size:14px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .wheel a.sel path{fill:var(--hc)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .wheel a.sel text{fill:#fff}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .echips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .echips button{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer;min-height:38px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .echips button.on{background:var(--hc);border-color:var(--hc);color:#fff}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .mx .lk{border:0;background:none;font:inherit;font-weight:600;cursor:pointer;padding:0;text-align:left}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .mx .lk:hover{color:var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .mx tr.selrow td.l{border-color:var(--bx);box-shadow:inset 4px 0 0 var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .t-av{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--mute)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .extx{font-size:14px;margin:10px 0 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .extx span{background:var(--beige);border-radius:6px;padding:2px 8px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq #ebody .ehead{grid-template-columns:minmax(0,1fr);margin-bottom:14px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .st-t-ok{color:var(--sec)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .st-t-pa{color:#b4621a}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .st-t-no{color:var(--rup)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .st-t-av{color:var(--mute)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vsearch{display:flex;gap:8px;margin:0 0 16px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vsearch .in{flex:1;min-height:48px;font-size:16px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vsearch .btn{min-height:48px;padding:0 22px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vgrid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vbox.actif{border-color:var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vbh{display:flex;align-items:center;gap:8px;width:100%;border:0;background:color-mix(in srgb,var(--bx) 7%,var(--panel));padding:12px 14px;cursor:pointer;text-align:left;border-left:4px solid var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vbh b{font:800 16px Archivo,sans-serif;color:var(--bx);flex:1}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .cnt{font:800 13px Archivo,sans-serif;border-radius:99px;padding:1px 9px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .cnt.r{color:var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .cnt.v{color:var(--green);background:var(--sage)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .chev{color:var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vbl{padding:6px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vth{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;background:none;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:14.5px;text-align:left}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vth:hover{background:var(--bg)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vth.on{background:var(--bx);color:#fff}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vth b{font-weight:700}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .calh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .calnav{display:flex;gap:6px;align-items:center}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .calnav .in{width:auto;min-height:42px;font-weight:700}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .calnav .btn:disabled{opacity:.35;cursor:default}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .mstrip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-bottom:10px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .mstrip button{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:6px 2px;font-size:12.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:44px;justify-content:center}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .mstrip button b{font:800 11px Archivo,sans-serif;color:#fff;background:var(--bx);border-radius:99px;padding:0 6px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .mstrip button.on{background:var(--bx);color:#fff;border-color:var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .mstrip button.on b{background:#fff;color:var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .dow{font:600 12px 'IBM Plex Mono',monospace;color:var(--mute);text-align:center;padding:4px 0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .day{min-height:96px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:4px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .day.out{border:0;background:none}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .day.today{border-color:var(--bx);box-shadow:inset 0 0 0 1px var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .dn{align-self:flex-start;border:0;background:none;font:800 13px Archivo,sans-serif;cursor:pointer;border-radius:6px;padding:1px 6px;min-width:28px;min-height:24px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .dn:hover{background:var(--bx);color:#fff}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .day.today .dn{background:var(--bx);color:#fff}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ev{border:0;text-align:left;font-size:11.5px;line-height:1.25;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:3px;padding:2px 5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ev i{font-style:normal;font-weight:700}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ev.sel{background:var(--c);color:#fff}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .more{font-size:11px;color:var(--mute);font-weight:700}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vdet{margin-top:14px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .g2v{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vdet h3{font-size:16px;margin-bottom:8px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rf label{display:grid;gap:3px;font:600 12px 'IBM Plex Mono',monospace;color:var(--mute)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rf .full{grid-column:1/-1}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .evf{display:grid;grid-template-columns:1fr;gap:6px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .drop{display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px dashed var(--bx);border-radius:10px;padding:12px;text-align:center;cursor:pointer;font-weight:700;color:var(--bx);margin-top:8px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .drop.hot{background:color-mix(in srgb,var(--bx) 8%,transparent)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .docs-l{list-style:none;padding:0;margin:0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .docs-l li{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .docs-l a{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vcom{background:var(--bg);border-radius:9px;padding:8px 10px;margin-bottom:6px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vrow{width:100%;border:0;border-left:5px solid var(--c);background:none;text-align:left;cursor:pointer;grid-template-columns:52px minmax(0,1fr) auto!important}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vrow.on,:is(#v-cartographie,#v-reunions,#v-outils) .mq .vrow:hover{background:var(--bg)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vdate{text-align:center;font-size:12px;color:var(--mute);line-height:1.1}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vdate b{display:block;font:800 22px Archivo,sans-serif;color:var(--ink)}
+@media(max-width:860px){:is(#v-cartographie,#v-reunions,#v-outils) .mq .vgrid{grid-template-columns:minmax(0,1fr)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .g2v,:is(#v-cartographie,#v-reunions,#v-outils) .mq .rf{grid-template-columns:minmax(0,1fr)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .mstrip{grid-template-columns:repeat(6,minmax(0,1fr))}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .day{min-height:56px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ev{font-size:0;padding:0;height:6px}}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vtog{display:inline-flex;border:1px solid var(--bx);border-radius:9px;overflow:hidden}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vtog button{border:0;background:var(--panel);color:var(--bx);font-weight:700;padding:0 16px;min-height:42px;cursor:pointer}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vtog button.on{background:var(--bx);color:#fff}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ywrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ytab{border-collapse:collapse;width:100%;min-width:820px;font-size:13.5px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ytab th,:is(#v-cartographie,#v-reunions,#v-outils) .mq .ytab td{border-bottom:1px solid var(--line)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ytab thead th{background:var(--bg);font:600 12px 'IBM Plex Mono',monospace;padding:0;position:sticky;top:0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ytab thead th:first-child{text-align:left;padding:8px 10px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ym{border:0;background:none;width:100%;min-height:36px;cursor:pointer;font:inherit;color:var(--mute)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ym:hover{color:var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ytab tbody th{text-align:left;font-weight:400;padding:4px 8px 4px 10px;width:250px;display:flex;align-items:center;gap:6px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ytab tbody th b{margin-left:auto;font:800 12px Archivo,sans-serif;color:var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ylab{border:0;background:none;text-align:left;cursor:pointer;font:inherit;padding:4px 0;min-height:30px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ylab:hover{color:var(--bx);text-decoration:underline}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ytab td{border-left:1px solid var(--line);vertical-align:middle;text-align:center;padding:3px;min-width:46px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ytab td.cur{background:color-mix(in srgb,var(--bx) 6%,transparent)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ytab tr.vide th{color:var(--mute)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ytab tr.yg th{background:color-mix(in srgb,var(--bx) 7%,var(--panel));color:var(--bx);font:800 12px 'IBM Plex Mono',monospace;letter-spacing:.04em;text-transform:uppercase;padding:7px 10px;display:table-cell}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .yd{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:99px;border:0;background:var(--c);color:#fff;font:800 11px Archivo,sans-serif;margin:1px;cursor:pointer}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .yd.sel{outline:2px solid var(--ink);outline-offset:1px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .tset{border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px;margin:0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .tset legend{font:600 12px 'IBM Plex Mono',monospace;color:var(--mute);padding:0 4px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .tg{font:700 12px Archivo,sans-serif;color:var(--bx);margin:6px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rf .tck{display:flex;flex-direction:row;gap:8px;align-items:center;font:400 14px 'Public Sans',sans-serif;color:var(--ink);padding:6px 8px;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-height:36px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .tck input{accent-color:var(--bx);width:16px;height:16px;flex:none}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .tck:has(input:checked){border-color:var(--bx);background:color-mix(in srgb,var(--bx) 7%,transparent)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .frise{margin-bottom:16px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fhead h2{font-size:26px;color:var(--green);margin:2px 0 0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fscroll{overflow-x:auto;padding-bottom:4px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fz{position:relative}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fband{position:absolute;left:0;right:0;display:flex;gap:6px;align-items:flex-end;padding:30px 8px 10px;background:#e9e6df;border:3px solid var(--bxd);border-radius:2px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .farrow{position:absolute;left:10px;right:22px;top:12px;height:6px;background:var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .farrow::after{content:'';position:absolute;right:-20px;top:-8px;border:11px solid transparent;border-left:20px solid var(--bx);border-right:0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fm{flex:1;min-width:0;text-align:center;background:#f1edd7;border:2px solid var(--bxd);font:400 19px 'Public Sans',sans-serif;padding:8px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fl{position:absolute;z-index:1;width:3px;margin-left:-1.5px;background:var(--c)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fl[data-side=up]::after,:is(#v-cartographie,#v-reunions,#v-outils) .mq .fl[data-side=dn]::after{content:'';position:absolute;left:-5px;border:6.5px solid transparent}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fl[data-side=up]::after{bottom:-2px;border-top:9px solid var(--c);border-bottom:0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fl[data-side=dn]::after{top:-2px;border-bottom:9px solid var(--c);border-top:0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fbox{position:absolute;z-index:2;border:2.5px dashed var(--c);background:var(--panel);color:var(--c);font:700 13px/1.25 'Public Sans',sans-serif;overflow:hidden;display:flex;flex-direction:column}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fone{flex:1;border:0;background:none;color:inherit;font:inherit;text-align:center;padding:4px 6px;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fone span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fbox:not(.multi):hover,:is(#v-cartographie,#v-reunions,#v-outils) .mq .fbox.sel{background:color-mix(in srgb,var(--c) 10%,var(--panel));border-style:solid}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fbox.multi{padding:5px 6px;gap:1px;text-align:left}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fgh{font:800 12px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:0 2px 3px;border-bottom:1px dashed var(--c);margin-bottom:2px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fli{border:0;border-left:3px solid var(--c);background:none;color:var(--c);font:700 12.5px/1.2 'Public Sans',sans-serif;text-align:left;padding:3px 5px;min-height:28px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fli em{font:800 10.5px 'IBM Plex Mono',monospace;font-style:normal;opacity:.85}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fli:hover,:is(#v-cartographie,#v-reunions,#v-outils) .mq .fli.sel{background:color-mix(in srgb,var(--c) 12%,transparent)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fnow{position:absolute;border-left:2px dotted var(--ink);z-index:1}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fnow i{position:absolute;bottom:-16px;left:4px;font:700 11px 'IBM Plex Mono',monospace;white-space:nowrap;font-style:normal}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fact{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .valert{background:color-mix(in srgb,var(--gold) 14%,var(--panel));border:1px solid var(--gold);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vah{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vah b{font:800 15px Archivo,sans-serif;color:var(--bxd)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ftag{border:1px solid var(--bx);background:var(--panel);color:var(--bx);border-radius:99px;padding:2px 9px;font-size:12.5px;cursor:pointer;margin:2px 0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .valert ul{list-style:none;padding:0;margin:6px 0 0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .valert li button{border:0;border-left:4px solid var(--c);background:none;text-align:left;padding:5px 8px;cursor:pointer;font-size:14px;width:100%}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .valert li button:hover{background:var(--panel)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .valert em{font-style:normal;font:800 11px 'IBM Plex Mono',monospace;color:var(--bx);background:var(--panel);border-radius:5px;padding:1px 6px;margin-right:4px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .lk{border:0;background:none;color:var(--bx);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .lkf{display:grid;gap:6px;margin-top:10px;border:1.5px dashed var(--bx);border-radius:10px;padding:10px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .err{color:var(--rup);margin:0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .err:empty{display:none}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otypes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 16px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otypes button{--c:var(--bx);display:flex;flex-direction:column;align-items:flex-start;gap:0;border:1px solid var(--line);border-top:4px solid var(--c);background:var(--panel);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;font-size:13.5px;min-height:70px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otypes button b{font:800 26px Archivo,sans-serif;color:var(--c);line-height:1.1}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otypes button i{font-style:normal;color:var(--c);float:right;position:absolute}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otypes button{position:relative}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otypes button i{right:10px;top:8px;font-size:18px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otypes button.on{background:var(--c);color:#fff}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otypes button.on b,:is(#v-cartographie,#v-reunions,#v-outils) .mq .otypes button.on i{color:#fff}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vth.z{color:var(--mute)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ogh{font:800 13px 'IBM Plex Mono',monospace;color:var(--bx);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 8px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otile{display:flex;flex-direction:column;gap:8px;justify-content:space-between;text-align:left;border:1px solid var(--line);border-left:4px solid var(--bx);background:var(--panel);border-radius:10px;padding:12px;cursor:pointer;min-height:86px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otile:hover{border-color:var(--bx);box-shadow:0 2px 10px rgb(0 0 0/.06)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otile b{font:800 15px Archivo,sans-serif;color:var(--bxd)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otile.z{border-left-color:var(--line);opacity:.75}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otile.z b{color:var(--mute)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otile span{display:flex;gap:6px;flex-wrap:wrap}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otile em{font-style:normal;font:800 12px Archivo,sans-serif;color:#fff;background:var(--c);border-radius:99px;padding:2px 8px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otile small{color:var(--mute)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ocard{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:14px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .oct{display:flex;align-items:center;gap:6px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otag{font:700 11.5px 'IBM Plex Mono',monospace;color:var(--c)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otag i{font-style:normal}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ofav{margin-left:auto;border:0;background:none;font-size:22px;color:var(--gold);cursor:pointer;min-width:36px;min-height:36px;line-height:1}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ocard h3{font-size:17px;margin:0;color:var(--ink)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ocard>p.sm{margin:0;color:var(--mute);flex:1}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .othm{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .othm button{border:1px solid var(--line);background:var(--bg);border-radius:99px;font-size:12px;padding:2px 8px;cursor:pointer}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .othm button:hover{border-color:var(--bx);color:var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ometa{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;margin:0;font-size:13px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ometa dt{color:var(--mute)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ometa dd{margin:0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .oact a.btn{text-decoration:none}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .oact{display:flex;gap:6px;margin-top:6px;align-items:center}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .oact .btn{min-height:38px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .othead{margin-bottom:14px;border-left:5px solid var(--bx)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .othead h2{font-size:28px;color:var(--bx);margin:2px 0 6px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .othl{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .olegend{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--mute)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .olegend i{font-style:normal;color:var(--c)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .olegend b{color:var(--c)}
+@media(max-width:860px){:is(#v-cartographie,#v-reunions,#v-outils) .mq .otypes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+@media(max-width:900px){:is(#v-cartographie,#v-reunions,#v-outils) .mq .grid2{grid-template-columns:minmax(0,1fr)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ehead{grid-template-columns:minmax(0,1fr)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ehead svg{display:none}}
+@media(max-width:760px){:is(#v-cartographie,#v-reunions,#v-outils) .mq .rc{display:none}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rlist .rc{display:block;position:static}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .models{grid-template-columns:repeat(3,minmax(0,1fr))}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .yearbar{grid-template-columns:minmax(0,1fr)}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .af{grid-template-columns:minmax(0,1fr)}}.mq{font-family:'Public Sans',system-ui,sans-serif}
+.mq .supadd{display:inline-block}.mq .supadd summary{list-style:none;cursor:pointer}.mq .supadd summary::-webkit-details-marker{display:none}.mq .supadd[open]{display:block;width:100%}
+.mq .edit textarea.in{min-height:70px;resize:vertical}
+.mq .vtog{flex-wrap:wrap;max-width:100%}.mq .vtog button{padding:8px 14px}
+#v-cartographie .cmp-roue .mq{margin-top:4px}
+#v-cartographie .cmp-roue .wheel{max-width:480px}
+@media print{.mq .vtog,.mq .btn{display:none}}
+/* tailles plus sobres (13/12 : « trop gros ») */
+:is(#v-cartographie,#v-reunions,#v-outils) .mq{font-size:14.5px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq h1,:is(#v-cartographie,#v-reunions,#v-outils) .mq h2,:is(#v-cartographie,#v-reunions,#v-outils) .mq h3,:is(#v-cartographie,#v-reunions,#v-outils) .mq h4{font-weight:700}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq h1.big{font-size:clamp(22px,2.4vw,28px);padding-bottom:12px;margin-bottom:14px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ehead h1{font-size:clamp(22px,2.4vw,28px);letter-spacing:0}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .obj{font-size:15.5px;font-weight:600;margin-top:10px;max-width:none}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .sech h2{font-size:18px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .kp b{font-size:22px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .kp span{font-size:13px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .yb b{font-size:22px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .fhead h2{font-size:20px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .othead h2{font-size:22px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .ocard h3{font-size:15.5px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vdet h2{font-size:20px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otypes button b{font-size:22px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .vbh b{font-size:14.5px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .otile b{font-size:14px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .echips button{font-size:13px;min-height:34px;padding:5px 11px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .cell{font-size:14px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .rc{font-size:12px}
+:is(#v-cartographie,#v-reunions,#v-outils) .mq .sm{font-size:13px}
+/* ===== Cartographie : roue, filtre des enjeux, carte des experts (retouches du 15/12) ===== */
+#v-cartographie .cmp-roue .mq.wheelbox{width:100%}
+#v-cartographie .mq .wheel{max-width:560px;margin:0 auto}
+#v-cartographie .mq .wheel a.ws path{fill:#f0d9dc}
+#v-cartographie .mq .wheel a.wt path{fill:#dfead3}
+#v-cartographie .mq .wheel a.ws text{fill:#6a1823}
+#v-cartographie .mq .wheel a.wt text{fill:#2f5a22}
+#v-cartographie .mq .wheel a.ws:hover path,#v-cartographie .mq .wheel a.ws.sel path,#v-cartographie .mq .wheel a.ws:focus-visible path{fill:var(--bx)}
+#v-cartographie .mq .wheel a.wt:hover path,#v-cartographie .mq .wheel a.wt.sel path,#v-cartographie .mq .wheel a.wt:focus-visible path{fill:#3F6B2E}
+#v-cartographie .mq .wheel a:hover text,#v-cartographie .mq .wheel a.sel text,#v-cartographie .mq .wheel a:focus-visible text{fill:#fff}
+#v-cartographie .mq .whint{font-size:17px;margin-top:6px}
+#v-cartographie .mq .wleg{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:6px 0 0;font-size:13px;color:var(--mute)}
+#v-cartographie .mq .wleg span{display:inline-flex;align-items:center;gap:7px}
+#v-cartographie .mq .wleg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+#v-cartographie .mq .wleg .ls{background:#f0d9dc;border:2px solid var(--bx)}
+#v-cartographie .mq .wleg .lt{background:#dfead3;border:2px solid #3F6B2E}
+
+#v-cartographie .mq .egroups{display:grid;gap:12px;margin:8px 0 22px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgb(60 30 30/.05)}
+#v-cartographie .mq .eg1{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#v-cartographie .mq .eg1.gs{--gc:var(--bx)}
+#v-cartographie .mq .eg1.gt{--gc:#3F6B2E}
+#v-cartographie .mq .eglab{flex:0 0 170px;font:800 12px Archivo,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--gc);display:flex;align-items:center;gap:9px}
+#v-cartographie .mq .eglab:before{content:"";width:5px;height:22px;border-radius:3px;background:var(--gc)}
+#v-cartographie .mq .egroups .echips{margin:0;gap:8px;flex:1 1 380px}
+#v-cartographie .mq .egroups .echips button{border:1.5px solid color-mix(in srgb,var(--gc) 32%,#fff);background:color-mix(in srgb,var(--gc) 5%,#fff);color:var(--gc);border-radius:11px;padding:8px 15px;font:700 14px 'Public Sans',sans-serif;min-height:40px;transition:background .15s,box-shadow .15s,transform .15s}
+#v-cartographie .mq .egroups .echips button:hover{background:color-mix(in srgb,var(--gc) 13%,#fff);transform:translateY(-1px)}
+#v-cartographie .mq .egroups .echips button.on{background:var(--gc);border-color:var(--gc);color:#fff;box-shadow:0 5px 14px color-mix(in srgb,var(--gc) 38%,transparent)}
+@media(max-width:640px){#v-cartographie .mq .eglab{flex-basis:100%}}
+
+#v-cartographie .mq .rx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+#v-cartographie .mq .rxm{border:1px solid var(--line);border-radius:14px;background:#e9f0f3;overflow:hidden}
+#v-cartographie .mq .rxm svg{display:block;width:100%;height:auto}
+#v-cartographie .mq .rxl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#v-cartographie .mq .rx .rc{position:static;box-shadow:none;background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:11px;padding:10px 12px;font-size:13.5px}
+#v-cartographie .mq .rx .rc b{font:800 14px Archivo,sans-serif;gap:8px;justify-content:flex-start}
+#v-cartographie .mq .rx .rc b .no{width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 11.5px Archivo,sans-serif;flex:none}
+#v-cartographie .mq .rx .rc b .nm{flex:1;min-width:0}
+#v-cartographie .mq .rx .rc ul{margin-top:6px}
+@media(max-width:900px){#v-cartographie .mq .rx{grid-template-columns:minmax(0,1fr)}#v-cartographie .mq .rxm{max-width:440px;margin:0 auto}}
+@media(max-width:520px){#v-cartographie .mq .rxl{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Visites, voyages et réunions : barre de filtres claire, types en couleurs distinctes ===== */
+#v-reunions .mq .rvhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:8px 0 18px}
+#v-reunions .mq .rvbadge{background:var(--bx);color:#fff;border-radius:99px;padding:9px 18px;font:700 14px 'Public Sans',sans-serif;white-space:nowrap}
+#v-reunions .mq .rvfilt{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 22px;display:grid;gap:16px;box-shadow:0 3px 14px rgb(60 30 30/.07);margin-bottom:18px}
+#v-reunions .mq .rvl{display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px;align-items:center}
+#v-reunions .mq .rvlab{font:800 11.5px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bx)}
+#v-reunions .mq .rvtypes{display:flex;gap:10px;flex-wrap:wrap}
+#v-reunions .mq .rvt{--c:var(--bx);display:inline-flex;align-items:center;gap:9px;border:2px solid color-mix(in srgb,var(--c) 38%,#fff);background:color-mix(in srgb,var(--c) 7%,#fff);color:var(--c);border-radius:14px;padding:8px 20px;min-height:50px;font:700 15px 'Public Sans',sans-serif;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+#v-reunions .mq .rvt.all{--c:#4a3a3d}
+#v-reunions .mq .rvt i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+#v-reunions .mq .rvt b{font:800 17px Archivo,sans-serif}
+#v-reunions .mq .rvt:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--c) 15%,#fff)}
+#v-reunions .mq .rvt.on{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 42%,transparent)}
+#v-reunions .mq .rvt.on i{background:#fff}
+#v-reunions .mq .rvyears{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;flex-wrap:wrap}
+#v-reunions .mq .rvyears button{border:0;background:#fff;padding:0 20px;min-height:44px;font:700 15px Archivo,sans-serif;cursor:pointer;border-right:1px solid var(--line);color:var(--ink)}
+#v-reunions .mq .rvyears button:last-child{border-right:0}
+#v-reunions .mq .rvyears button:hover{background:var(--bg)}
+#v-reunions .mq .rvyears button.on{background:var(--bx);color:#fff}
+#v-reunions .mq .rvth{display:flex;gap:8px;flex-wrap:wrap}
+#v-reunions .mq .rvth .vth{width:auto;display:inline-flex;align-items:center;gap:8px;border:1.5px solid color-mix(in srgb,var(--c) 32%,#fff);background:color-mix(in srgb,var(--c) 5%,#fff);color:var(--c);border-radius:99px;padding:6px 8px 6px 14px;font:600 13.5px 'Public Sans',sans-serif;min-height:36px}
+#v-reunions .mq .rvth .vth:hover{background:color-mix(in srgb,var(--c) 13%,#fff)}
+#v-reunions .mq .rvth .vth b{background:color-mix(in srgb,var(--c) 16%,#fff);border-radius:99px;padding:1px 9px;font:800 12px Archivo,sans-serif;color:var(--c)}
+#v-reunions .mq .rvth .vth:not(:has(b)){padding-right:14px}
+#v-reunions .mq .rvth .vth.on{background:var(--c);color:#fff;border-color:var(--c)}
+#v-reunions .mq .rvth .vth.on b{background:rgb(255 255 255/.25);color:#fff}
+#v-reunions .mq .rvl .vsearch{margin:0;width:100%}
+#v-reunions .mq .rvl .vsearch .in{min-height:46px;font-size:15px}
+#v-reunions .mq .rvl .vsearch .btn{min-height:46px}
+#v-reunions .mq .rvrep{margin:0 0 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff7e6;border:1px solid #efd9a8;border-radius:12px;padding:10px 14px}
+#v-reunions .mq .vtog{border:2px solid var(--bx);border-radius:12px}
+#v-reunions .mq .vtog button{min-height:46px;padding:0 22px;font:700 15px 'Public Sans',sans-serif}
+#v-reunions .mq .valert{background:#fff7e6;border-color:#efd9a8}
+@media(max-width:760px){#v-reunions .mq .rvl{grid-template-columns:minmax(0,1fr);gap:6px}#v-reunions .mq .rvt{padding:8px 14px}}
+#v-reunions .mq .ytab tbody th{display:table-cell;vertical-align:middle;width:320px;white-space:nowrap}
+#v-reunions .mq .ytab tbody th b{float:right;margin:4px 2px 0 8px;background:color-mix(in srgb,var(--bx) 12%,#fff);border-radius:99px;padding:0 8px}
+#v-reunions .mq .ylab{text-align:left}
+#v-reunions #rv-zone .rvhead{margin-top:6px}
+
+/* ===== Applis, agents & BI : bandeau, tuiles de types en couleurs, thèmes en grandes tuiles ===== */
+#v-outils .mq .oi{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+#v-outils .mq .ohero{background:linear-gradient(120deg,#5b1420 0%,#7A1F2B 55%,#a03546 100%);border-radius:20px;padding:26px 30px;color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin:6px 0 20px;box-shadow:0 10px 26px rgb(122 31 43/.25);position:relative;overflow:hidden}
+#v-outils .mq .ohero:after{content:"";position:absolute;right:-70px;top:-80px;width:240px;height:240px;border-radius:50%;background:rgb(255 255 255/.07);pointer-events:none}
+#v-outils .mq .ohero .eyebrow{color:#f1c9cf}
+#v-outils .mq .ohero h1{font:800 clamp(24px,2.6vw,32px) Archivo,sans-serif;color:#fff;margin:0;border:0;padding:0;background:none}
+#v-outils .mq .ohero p{color:#f6e3e6;margin:6px 0 0;font-size:14.5px}
+#v-outils .mq .ohero .eyebrow{margin:0 0 6px}
+#v-outils .mq .ohero .vsearch{margin:0;position:relative;z-index:1}
+#v-outils .mq .ohero .vsearch .in{border:0;min-height:50px}
+#v-outils .mq .ohero .vsearch .btn.p{background:#fff;color:var(--bx);border-color:#fff;min-height:50px}
+@media(max-width:860px){#v-outils .mq .ohero{grid-template-columns:minmax(0,1fr);padding:20px}}
+
+#v-outils .mq .otypes{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:12px;margin:0 0 18px}
+#v-outils .mq .otypes button{flex-direction:row;align-items:center;gap:12px;border:2px solid color-mix(in srgb,var(--c) 30%,#fff);background:color-mix(in srgb,var(--c) 6%,#fff);border-radius:16px;padding:12px 14px;transition:transform .15s,box-shadow .15s,background .15s;position:relative}
+#v-outils .mq .otypes button:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c) 12%,#fff)}
+#v-outils .mq .oico{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--c);color:#fff;flex:none;font-size:23px}
+#v-outils .mq .otx{display:flex;flex-direction:column;min-width:0}
+#v-outils .mq .otypes button .otx b{font:800 26px Archivo,sans-serif;color:var(--c);line-height:1.05}
+#v-outils .mq .otx span{font-size:13px;font-weight:600;color:var(--ink);line-height:1.2}
+#v-outils .mq .otypes button.on{background:var(--c);border-color:var(--c);box-shadow:0 8px 20px color-mix(in srgb,var(--c) 40%,transparent)}
+#v-outils .mq .otypes button.on .oico{background:#fff;color:var(--c)}
+#v-outils .mq .otypes button.on .otx b,#v-outils .mq .otypes button.on .otx span{color:#fff}
+
+#v-outils .mq .otool{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+#v-outils .mq .ocrumb{font:800 19px Archivo,sans-serif;color:var(--bx)}
+#v-outils .mq .ohint{color:var(--mute);font-size:14px}
+#v-outils .mq .otool .btn.p{margin-left:auto}
+
+#v-outils .mq .ogh{display:flex;align-items:center;gap:10px;font:800 14px Archivo,sans-serif;letter-spacing:.07em;text-transform:uppercase;margin:22px 0 12px;color:var(--gg,#C9811C)}
+#v-outils .mq .ogh:before{content:"";width:6px;height:24px;border-radius:3px;background:var(--gg,#C9811C)}
+#v-outils .mq .ogh.c,#v-outils .mq .otiles.c{--gg:#1F6F6B}
+#v-outils .mq .ogh.e,#v-outils .mq .otiles.e{--gg:#7A1F2B}
+#v-outils .mq .otiles{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}
+#v-outils .mq .otile{border:1.5px solid color-mix(in srgb,var(--gg,#C9811C) 22%,#fff);border-left:6px solid var(--gg,#C9811C);background:#fff;border-radius:14px;padding:14px 16px;min-height:100px;box-shadow:0 2px 8px rgb(60 30 30/.06);transition:transform .15s,box-shadow .15s}
+#v-outils .mq .otile:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgb(60 30 30/.12);border-color:var(--gg,#C9811C)}
+#v-outils .mq .otile b{font:800 15.5px Archivo,sans-serif;color:var(--ink)}
+#v-outils .mq .otile.z{border:1.5px dashed var(--line);border-left:6px solid var(--line);box-shadow:none;background:transparent;opacity:1}
+#v-outils .mq .otile.z b{color:var(--mute);font-weight:700}
+#v-outils .mq .otile em{display:inline-flex;align-items:center;gap:5px;font:800 13px Archivo,sans-serif;padding:3px 11px}
+#v-outils .mq .otile em .oi{width:15px;height:15px}
+
+#v-outils .mq .ogrid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+#v-outils .mq .ocard{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:18px 18px 16px;gap:8px;box-shadow:0 3px 12px rgb(60 30 30/.07);transition:transform .15s,box-shadow .15s}
+#v-outils .mq .ocard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgb(60 30 30/.13)}
+#v-outils .mq .otag{display:inline-flex;align-items:center;gap:6px;font:800 11.5px 'Public Sans',sans-serif;letter-spacing:.04em;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);border-radius:99px;padding:4px 11px}
+#v-outils .mq .ocard h3{font:800 18.5px Archivo,sans-serif;margin:4px 0 0}
+#v-outils .mq .oact .btn.p{background:var(--c);border-color:var(--c)}
+#v-outils .mq .ofav{font-size:24px}
+#v-reunions .mq .fhead h2{color:var(--bx);font-size:24px}
+#v-reunions .mq .fband{background:linear-gradient(180deg,#f7f1e6,#ede4d4);border:0;border-radius:16px;padding:36px 10px 12px;box-shadow:inset 0 0 0 1px var(--line)}
+#v-reunions .mq .farrow{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--bx),#c0566a);top:15px}
+#v-reunions .mq .farrow::after{border-left-color:#c0566a;top:-8px}
+#v-reunions .mq .fm{background:#fff;border:1.5px solid #e5d8c3;border-radius:10px;font:700 15px 'Public Sans',sans-serif;color:var(--ink);padding:10px 2px}
+#v-reunions .mq .fbox{border:0;border-left:6px solid var(--c);border-radius:12px;background:#fff;box-shadow:0 4px 14px rgb(60 30 30/.15)}
+#v-reunions .mq .fbox:not(.multi):hover,#v-reunions .mq .fbox.sel{background:color-mix(in srgb,var(--c) 9%,#fff)}
+#v-reunions .mq .fl{width:2px;margin-left:-1px;opacity:.75}
+#v-reunions .mq .fgh{text-transform:none;font-size:12.5px;border-bottom:1px solid color-mix(in srgb,var(--c) 35%,#fff)}
+
 </style>
 </head>
 <body>
@@ -2264,6 +2744,7 @@ td.g,td.o,td.r{font-weight:700} td.g{color:#2E7A4E; background:rgba(46,122,78,.0
   <section class="vue" id="v-reunions"></section>
   <section class="vue" id="v-hebdo"></section>
   <section class="vue" id="v-commissions"></section>
+  <section class="vue" id="v-outils"></section>
   <section class="vue" id="v-annuaire"></section>
   <section class="vue" id="v-admin"></section>
   <section class="vue" id="v-profil"></section>
@@ -2547,8 +3028,8 @@ const libEnjeu = n => (ENJEU_LIB[n]||[n])[0];
 const icoEnjeu = n => (ENJEU_LIB[n]||[,'•'])[1];
 
 /* ============ Persistance (Supabase, table app_state) ============ */
-const CLES = ['cartographie','indicateurs','hebdo','zrp','commissions','documents','contacts','essais','espaces','sanitaire','journal','agrotech','fraise','agrotextes','agroimages','tarifs','fichiers','cvt','cvavis'];
-let S = {cartographie:null, indicateurs:null, hebdo:null, zrp:null, commissions:null, documents:null, contacts:null, essais:null, espaces:null, sanitaire:null, journal:null, agrotech:null, fraise:null, agrotextes:null, agroimages:null, tarifs:null, fichiers:null, cvt:null, cvavis:null};
+const CLES = ['cartographie','indicateurs','hebdo','zrp','commissions','documents','contacts','essais','espaces','sanitaire','journal','agrotech','fraise','agrotextes','agroimages','tarifs','fichiers','cvt','cvavis','rdv','outils','carto'];
+let S = {cartographie:null, indicateurs:null, hebdo:null, zrp:null, commissions:null, documents:null, contacts:null, essais:null, espaces:null, sanitaire:null, journal:null, agrotech:null, fraise:null, agrotextes:null, agroimages:null, tarifs:null, fichiers:null, cvt:null, cvavis:null, rdv:null, outils:null, carto:null};
 let modeLocal = false;
 async function charger(){
   try{
@@ -2597,6 +3078,9 @@ function unifierStatutsAgro(){ const A = S.agrotech; if(!A) return;
   if(A.legende?.statuts){ A.legende.statuts = A.legende.statuts.filter(x=>x[0]!=='actif').map(x=>x[0]==='essai' ? ['essai','Essai en cours','Outil testé sur un site pilote : le résultat (positif, moyen, pas concluant…) est communiqué à la clôture de l\'année'] : x); } }
 function initialiserDonnees(){
   unifierStatutsAgro();
+  if(!S.rdv || typeof S.rdv!=='object') S.rdv = {liste:[]}; if(!Array.isArray(S.rdv.liste)) S.rdv.liste = [];
+  if(!S.outils || typeof S.outils!=='object') S.outils = {liste:[]}; if(!Array.isArray(S.outils.liste)) S.outils.liste = [];
+  if(!S.carto || typeof S.carto!=='object') S.carto = {}; ['refs','acts','over','sup'].forEach(k=>{ if(!S.carto[k] || typeof S.carto[k]!=='object') S.carto[k] = {}; });
   if(!S.cvavis || typeof S.cvavis!=='object') S.cvavis = {};
   if(!S.cartographie) S.cartographie = {'2025':seedAnnee('a25',true), '2026':seedAnnee('a26',false)};
   if(!S.indicateurs || ![2,3].includes(S.indicateurs.version)) S.indicateurs = {version:3, annees:{}};
@@ -2709,7 +3193,7 @@ function totalInterne(nom){ return OPS.reduce((a,o)=>a+nbExperts(nom,o),0); }
 /* ============ Navigation ============ */
 const VUES = [
   ['cartographie','Cartographie'], ['indicateurs','Indicateurs'], ['reunions','Visites, voyages & réunions'], ['hebdo','Réunion hebdo'],
-  ['commissions','Commissions']
+  ['commissions','Commissions'], ['outils','Applis, agents & BI']
 ];
 function bâtirNav(){
   // Indicateurs et Admin : réservés aux administrateurs
@@ -2727,7 +3211,7 @@ function aller(id){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderAll(){
-  vueCartographie(); vueIndicateurs(); vueReunions(); vueHebdo(); vueCommissions(); vueAnnuaire();
+  vueCartographie(); vueIndicateurs(); vueReunions(); vueHebdo(); vueCommissions(); vueOutils(); vueAnnuaire();
 }
 
 /* ============ 01 · Cartographie (lecture seule, données Excel) ============ */
@@ -2758,31 +3242,15 @@ function barreAnneeCarto(){
 }
 
 function vueCartographie(){
-  const el = document.getElementById('v-cartographie'), adm = estAdmin();
+  const el = document.getElementById('v-cartographie');
   el.innerHTML = `
   <div class="entete">
     <div class="eyebrow">01 — Cartographie · Le projet 2025-2030</div>
     <h2 class="titre-projet">Un Institut <span>technique</span>, <span>collectif</span>, <span>innovant</span>, <span>fiable</span></h2>
   </div>
   ${blocComprendre()}
-
-  <h3 class="titre-section" id="ancreEnjeux">Les enjeux de l'Institut</h3>
-  <p class="intro">Chaque enjeu est un objectif technique partagé par toutes les OP, avec des référents positionnés, des actions
-  annuelles et des indicateurs. Les <b>enjeux stratégiques</b> sont portés par une commission (variétale, sanitaire, agro-tech)
-  et mobilisent toutes les OP. Les <b>enjeux transversaux</b> concernent toutes les filières et suivent la règle d'équité : chaque OP y positionne des référents
-  au prorata de sa production. Cliquez sur un enjeu pour voir ses référents et ses actions.</p>
-  ${['Stratégique','Transversal'].map(t=>{ const l=D.enjeux.filter(e=>e.type===t);
-    // une ligne jusqu'à 5 enjeux, sinon deux lignes égales (8 → 4 + 4)
-    return `<div class="bande-enjeux">
-    <div class="bande-lib">${t==='Stratégique'?'Enjeux stratégiques':'Enjeux transversaux'}</div>
-    <div class="cartes-enjeux" style="--cols:${l.length<=5?l.length:Math.ceil(l.length/2)}">${l.map(boutonEnjeu).join('')}</div></div>`; }).join('')}
-
-  <h3 class="titre-section" id="ancreSuivi">Suivi annuel</h3>
-  <p class="intro">Données du fichier Excel « Cartographie Institut Technique 25-30 », en lecture seule.
-  Faites glisser le curseur pour passer d'une année à l'autre et comparer.</p>
-  ${barreAnneeCarto()}
-  ${ANNEES_EXCEL[anCarto] ? contenuAnnee(adm) : `<div class="carte"><h3>${anCarto} n'est pas encore dans l'Excel</h3>
-    <p class="aide" style="margin:0">Les actions de ${anCarto} apparaîtront ici quand le fichier Excel aura sa colonne ${anCarto}.</p></div>`}`;
+  ${CAM.bloc()}`;
+  CAM.brancher();
 }
 
 /* L'Institut en 4 questions : qui, comment, sur quoi, pour quoi.
@@ -2860,9 +3328,8 @@ function blocComprendre(){
       </article>
       <article class="cmp-carte cmp-roue">
         <h4><i>2</i> Sur quoi ?</h4>
-        <p class="cmp-lead">Onze domaines de travail, avec les producteurs au centre.</p>
-        ${roueDomaines()}
-        <p class="cmp-focus" aria-live="polite"><b data-focus>Survolez un domaine</b></p>
+        <p class="cmp-lead">Treize enjeux de travail, avec les producteurs au centre. <b>Cliquez sur un enjeu</b> : son suivi s'affiche juste en dessous.</p>
+        ${CAM.roue()}
       </article>
       <article class="cmp-carte cmp-comment">
         <h4><i>3</i> Comment ?</h4>
@@ -3024,6 +3491,663 @@ function pageEnjeu(nom, adm){
   el.addEventListener('change', e=>{
     if(e.target.matches('[data-an-carto]')){ anCarto=+e.target.value; vueCartographie(); document.getElementById('ancreSuivi').scrollIntoView(); }
   });
+})();
+
+/* Préférences propres à chaque utilisateur (thèmes suivis, rendez-vous vus, outils favoris) : gardées dans ce navigateur */
+const MQP = (function(){
+  let k = '', o = null; const cle = () => 'it_v3_prefs_' + (currentUser?.email || 'anon');
+  return { get(){ if(cle() !== k){ k = cle(); try{ o = JSON.parse(localStorage.getItem(k) || '{}') || {}; }catch(_){ o = {}; } o.follow ||= []; o.seen ||= {}; o.favs ||= []; } return o; },
+           save(){ try{ localStorage.setItem(k, JSON.stringify(o)); }catch(_){} } };
+})();
+/* ============ Cartographie v2 : roue des 13 enjeux, suivi annuel sur la même page, positionnement des OP (maquette de Florentin, 09/12/2026) ============
+   Experts, actions et indicateurs de départ : C13 (fichiers « Cartographie » et « Indicateurs » 25-30). Les saisies de l'administratrice
+   (experts d'une année, statut des actions, nouvelles actions, supports) sont dans S.carto = {refs, acts, over, sup} et passent avant C13. */
+const C13 = {"years":[2025,2026,2027,2028,2029,2030],"cible":{"VALPRIM":5,"CADRALBRET":3,"PERRINOTS":1,"AGRISUD":6,"PARDI":3,"CRAU":2},"sites":[{"op":"UDC","nom":"UDC Rougeline (siège)","ville":"Marmande","lon":0.165,"lat":44.5},{"op":"VALPRIM","nom":"Valprim","ville":"Marmande","lon":0.2,"lat":44.47},{"op":"PERRINOTS","nom":"Les Perrinots","ville":"Marmande","lon":0.13,"lat":44.53},{"op":"CADRALBRET","nom":"Cadralbret","ville":"Nérac","lon":0.34,"lat":44.14},{"op":"AGRISUD","nom":"Agrisud","ville":"Perpignan","lon":2.9,"lat":42.7},{"op":"PARDI","nom":"Pardi","ville":"Saint-Andiol","lon":4.95,"lat":43.83},{"op":"CRAU","nom":"Primeurs de la Crau","ville":"Saint-Martin-de-Crau","lon":4.81,"lat":43.64}],"enjeux":[{"id":"economique","nom":"Économique","type":"Stratégique","obj":"Analyser les Performances des Exploitations et Conseiller les Stratégies de Production Rentables","nref26":12,"nact26":8,"ind":[{"lab":"Nombre de diagnostics d'exploitation annuels par Ops","obj":"exploitations / an","val":{"2025":"/"}},{"lab":"Nombre de stratégies avec une fiche Macro Rendement","obj":"Toutes stratégies","val":{"2025":"105"}},{"lab":"Nombre de stratégies avec une fiche Macro Prix","obj":"Toutes stratégies","val":{"2025":"/"}},{"lab":"Nombre de stratégies avec une fiche Macro Conditionnement","obj":"Toutes stratégies","val":{"2025":"/"}},{"lab":"Nombre de stratégies avec une fiche Macro Energie","obj":"Toutes stratégies","val":{"2025":"/"}},{"lab":"Nombre de stratégies avec une fiche Macro Charge agro","obj":"Toutes stratégies","val":{"2025":"/"}},{"lab":"Proportion d'Ops utilisants l'Appli ASP Rentabilité (Objectif 100%)","obj":"100 %","val":{"2025":"0 %"}}],"indsrc":["ECONOMIQUE"]},{"id":"varietal-tomate","nom":"Variétal tomate","type":"Stratégique","obj":"Devenir leader du Développement des Innovations « Amont » de nos Filières Stratégiques","nref26":16,"nact26":13,"ind":[{"lab":"Nombre d'Essais Variétaux Financés","obj":"À définir","val":{"2025":"66","2026":"94"}},{"lab":"Nombre de visites Internes de nos outils de développement","obj":"À définir","val":{"2025":"6","2026":"9"}},{"lab":"Nombre de visites externes de nos outils de développement (Semenciers / Clients)","obj":"À définir","val":{"2025":"47 Sem. / 0 Clients","2026":"46 Sem. / 1 Clients"}},{"lab":"Nombre d'exclusivités négociées","obj":"À définir","val":{"2025":"0","2026":"0"}},{"lab":"Nombre de variétés intégrant la liste positive","obj":"À définir","val":{"2025":"10","2026":"6"}},{"lab":"Proportion de Surfaces Résist-Tobrfv","obj":"100 %","val":{"2025":"42 %","2026":"60 %"}},{"lab":"Proportion de Segments avec plus de 3 variétés en Liste Positive (LP et DV3)","obj":"À définir","val":{"2025":"35 %","2026":"38 %"}},{"lab":"Nombre d'essais privées (screening semences) sur les exploitations de l'UDC Rougeline","obj":"À définir","val":{"2025":"/","2026":"/"}}],"indsrc":["VARIETAL TOMATE"]},{"id":"varietal-fraise","nom":"Variétal fraise","type":"Stratégique","obj":"Devenir leader du Développement des Innovations « Amont » de nos Filières Stratégiques","nref26":7,"nact26":9,"ind":[{"lab":"Nombre d'Essais Variétaux Financés","obj":"À définir","val":{"2025":"1","2026":"0"}},{"lab":"Nombre de visites Internes des essais variétaux","obj":"À définir","val":{"2025":"2","2026":"2"}},{"lab":"Nombre de visites externes ds essais (Semenciers / Clients)","obj":"À définir","val":{"2025":"0 Sem. / 0 Cli.","2026":"0 Sem. / 0 Cli."}},{"lab":"Nombre d'exclusivités négociées","obj":"À définir","val":{"2025":"0","2026":"0"}},{"lab":"Nombre de variétés intégrant la liste positive","obj":"À définir","val":{"2025":"0","2026":"1"}},{"lab":"Proportion de Profils Produits avec plus de 3 variétés en Liste Positive (LP et DV3)","obj":"À définir","val":{"2025":"33 %","2026":"67 %"}}],"indsrc":["VARIETAL FRAISE"]},{"id":"sanitaire","nom":"Sanitaire","type":"Stratégique","obj":"Valider les stratégies sanitaires innovantes ET défendre les solutions existantes","nref26":15,"nact26":12,"ind":[{"lab":"Nombres de personnes formés","obj":"À définir","val":{"2025":"22 (Camargue + SO)","2026":"0"}},{"lab":"Nombres Essais Sanitaires UDC (Tomate / Fraise / Autres)","obj":"À définir","val":{"2025":"11 To / 6 Fh / autres","2026":"10 To / 12 Fh / 1 Autres"}},{"lab":"Nombres Essais Sanitaires Instituts (Tomate / Fraise / Autres)","obj":"À définir","val":{"2025":"6 To / 6 Fh / autres","2026":"2 To / 5 Fh / 2 Autres"}},{"lab":"Nombres de produits évalués","obj":"À définir","val":{"2025":"13","2026":"9"}},{"lab":"Nombre de partenaires engagés hors UDC","obj":"À définir","val":{"2025":"7 (dont 4 OPs)","2026":"?"}},{"lab":"Nombre de Fiches Stratégies","obj":"À définir","val":{"2025":"2","2026":"1"}},{"lab":"Nombre d'AMM 120 jours / reconnaissance mutuelles obtenues","obj":"À définir","val":{"2025":"n.r.","2026":"3 To / 3 Fh / 1 Cc"}},{"lab":"Gain économique annuel","obj":"À définir","val":{}},{"lab":"IFT Moyen Chimique / Biocontrôle","obj":"À définir","val":{}},{"lab":"Nombre de sites engagés par filières","obj":"À définir","val":{}},{"lab":"Produits en danger par filières","obj":"À définir","val":{}}],"indsrc":["SANITAIRE"]},{"id":"ia-serre","nom":"IA / Serre du futur","type":"Stratégique","obj":"Développer une agriculture de précision qui combine efficience en production et adaptation au changement climatique","nref26":13,"nact26":7,"ind":[{"lab":"Nombre de StarUps / Nouvelles Technologies de Serres Recensées","obj":"À définir","val":{"2025":"23"}},{"lab":"Nombre de démonstrations nouveaux Outils Capteurs effectués","obj":"À définir","val":{"2025":"1"}},{"lab":"Nombre d'essai nouvelles technologies chez les Producteurs","obj":"À définir","val":{"2025":"/"}},{"lab":"Nombres de Retours d'Expériences formalisés","obj":"À définir","val":{"2025":"3"}}],"indsrc":["IA ET SERRE DU FUTUR"]},{"id":"gout","nom":"Goût","type":"Transversal","obj":"Caractériser et comprendre les mécanismes qui font le goût des espèces","nref26":7,"nact26":10,"ind":[{"lab":"Volumes Réalisés Label Rouge","obj":"À définir","val":{"2026":"140"}},{"lab":"Nombre (proportion) de variétés segments \"gustatifs\" intégrants les listes Positives en développement","obj":"À définir","val":{"2026":"35 %"}},{"lab":"Nombre d'intégrations Variétales au Label Rouge","obj":"À définir","val":{"2025":"0","2026":"2"}}],"indsrc":["GOÛT"]},{"id":"eau-climat","nom":"Eau → Climat","type":"Transversal","obj":"Assurer notre robustesse face aux changements climatiques","nref26":4,"nact26":5,"ind":[{"lab":"Nombres d'Exploitation avec consommation en eau partagée à l'UDC","obj":"100 %","val":{}},{"lab":"Nombre d'étude de cas Technico-Economique et Réglementaire","obj":"À définir","val":{"2025":"4"}},{"lab":"Nombres de Rallyes sur le thème du Climat","obj":"À définir","val":{"2025":"1","2026":"1"}},{"lab":"% études de corrélation réalisées (14 au total)","obj":"100 %","val":{"2025":"0 %"}}],"indsrc":["EAU ET CLIMAT"]},{"id":"decarbonation","nom":"Décarbonation","type":"Transversal","obj":"Accompagner les Producteurs sur les Solutions Energétiques Alternatives et Définir la Serre Efficiente de Demain","nref26":6,"nact26":3,"ind":[{"lab":"% des surfaces avec un diagnostic Ecoserre Tomates","obj":"80 % (2026)","val":{"2025":"50 %"}},{"lab":"% des surfaces avec un diagnostic Ecoserre Fraises","obj":"80 % (2027)","val":{"2025":"0 %"}},{"lab":"% des surfaces avec un diagnostic Ecoserre Concombre","obj":"80 % (2028)","val":{"2025":"0 %"}}],"indsrc":["DECARBONATION"]},{"id":"main-oeuvre","nom":"Main d'œuvre","type":"Transversal","obj":"Cartographier les pratiques des Producteurs et déterminer les facteurs d'influence de gestion de main d'œuvre","nref26":3,"nact26":2,"ind":[],"indsrc":[]},{"id":"dechets","nom":"Déchets biosourcés","type":"Transversal","obj":"Cartographier les pratiques des Producteurs et évaluer économiquement les différents circuits de valorisation","nref26":6,"nact26":4,"ind":[{"lab":"Nombres de contacts Prestataires d'intérêts sur le secteur Sud diffusés","obj":"À définir","val":{"2025":"16"}},{"lab":"Nombre de déchets avec une étude technico-économique des voies de valorisation","obj":"À définir","val":{"2025":"4"}},{"lab":"Nombres de déchets avec une caractérisation de leurs pouvoirs méthanogène","obj":"À définir","val":{"2025":"3"}},{"lab":"Surfaces engagés dans l'appel d'offre","obj":"À définir","val":{}},{"lab":"Gain économique annuel / ha","obj":"À définir","val":{}},{"lab":"Nombres de sites de production avec recyclage des déchets verts par épandage, unité de compostage et/ou méthanisation","obj":"À définir","val":{}}],"indsrc":["INTRANTS / DECHETS"]},{"id":"intrants","nom":"Intrants biosourcés","type":"Transversal","obj":"Cartographier les pratiques des Producteurs et déterminer les leviers d'amélioration et les conditions d'utilisation des ressources alternatives","nref26":2,"nact26":1,"ind":[{"lab":"Nombres de contacts Prestataires d'intérêts sur le secteur Sud diffusés","obj":"À définir","val":{"2025":"16"}},{"lab":"Nombre de déchets avec une étude technico-économique des voies de valorisation","obj":"À définir","val":{"2025":"4"}},{"lab":"Nombres de déchets avec une caractérisation de leurs pouvoirs méthanogène","obj":"À définir","val":{"2025":"3"}},{"lab":"Surfaces engagés dans l'appel d'offre","obj":"À définir","val":{}},{"lab":"Gain économique annuel / ha","obj":"À définir","val":{}},{"lab":"Nombres de sites de production avec recyclage des déchets verts par épandage, unité de compostage et/ou méthanisation","obj":"À définir","val":{}}],"indsrc":["INTRANTS / DECHETS"]},{"id":"developpement","nom":"Développement","type":"Transversal","obj":"Assurer la veille du développement des nouvelles filières émergentes","nref26":6,"nact26":5,"ind":[{"lab":"Newsletter annuelle « Veille cultures innovantes »","obj":"1/an","val":{"2025":"0","2026":"0"}},{"lab":"Nombre d'études de faisabilité cultures Innovantes","obj":"4 cumulées","val":{"2025":"2","2026":"1"}}],"indsrc":["DEVELOPPEMENT"]},{"id":"biodiversite","nom":"Biodiversité / Sol vivant","type":"Transversal","obj":"Cartographier les pratiques des Producteurs et évaluer économiquement les différents circuits de valorisation","nref26":8,"nact26":1,"ind":[],"indsrc":[]}],"refs":{"economique":{"2026":{"UDC":["Aicha Id M Hamed","Florentin Boiziot"],"VALPRIM":["Hugues François","Marie Barrabe Manceau","Charlotte Naulleau"],"CADRALBRET":["Kim Conesa","Sylvie Ferion"],"PERRINOTS":[],"AGRISUD":["Félicia Fruhling"],"PARDI":["Frédéric Arnaud","Emma Pouget","Sylvain Guichard"],"CRAU":["Marie Helene Simon"]}},"varietal-tomate":{"2026":{"UDC":["Florentin Boiziot"],"VALPRIM":["Charlotte Naulleau","André Jezequel"],"CADRALBRET":["Kim Conesa","Jonas Hollaar"],"PERRINOTS":["Kevin Amblard","Rui de Vilas Boas"],"AGRISUD":["Valy Goy","Toby Wright","Félicia Fruhling"],"PARDI":["Henri Jourdain","Vincent Clément","Emma Pouget"],"CRAU":["Sebastien Manelli","Serge Arravechia","Margaux Poloni"]}},"varietal-fraise":{"2026":{"UDC":["Florentin Boiziot"],"VALPRIM":["Camille Membré","Evanie Palu","Stéphanie Girou"],"CADRALBRET":["Denis Carlesso","Léa Berrini"],"PERRINOTS":["Thierry Cambe"],"AGRISUD":[],"PARDI":[],"CRAU":[]}},"gout":{"2026":{"UDC":["Florentin Boiziot","Benoit Beaussac"],"VALPRIM":["Charlotte Naulleau"],"CADRALBRET":["Kim Conesa"],"PERRINOTS":[],"AGRISUD":["Félicia Fruhling"],"PARDI":["Emma Pouget","Jean Philippe Briand"],"CRAU":[]}},"sanitaire":{"2026":{"UDC":["Audrey Tinarelli"],"VALPRIM":["Charlotte Naulleau","Hugues François","Camille Membre"],"CADRALBRET":["Kim Conesa","Léa Berrini","Rémi Pipino"],"PERRINOTS":[],"AGRISUD":["Lucile Comes","Marie Lise Sery","Aurélie Cabrol"],"PARDI":["Emma Pouget","Fabrice Wegner","Florian Martin"],"CRAU":["Margaux Poloni","Marie Claire Meiffre"]}},"eau-climat":{"2026":{"UDC":["Audrey Tinarelli"],"VALPRIM":["Marie Barrabe"],"CADRALBRET":["Léa Berrini","Nouveau recrutement"],"PERRINOTS":[],"AGRISUD":[],"PARDI":[],"CRAU":[]}},"decarbonation":{"2026":{"UDC":["Audrey Tinarelli","Florent Blanc"],"VALPRIM":["Marie Barrabé (à confirmer)"],"CADRALBRET":["Kim Conesa","Léa Berrini","Sylvie Férion"],"PERRINOTS":[],"AGRISUD":[],"PARDI":[],"CRAU":[]}},"main-oeuvre":{"2026":{"UDC":[],"VALPRIM":["Hugues François"],"CADRALBRET":["Kim Conesa"],"PERRINOTS":[],"AGRISUD":[],"PARDI":["Nadia Galabert"],"CRAU":[]}},"dechets":{"2026":{"UDC":["Audrey Tinarelli"],"VALPRIM":["Charlotte Naulleau (à confirmer)"],"CADRALBRET":["Léa Berrini","Nouveau recrutement"],"PERRINOTS":[],"AGRISUD":[],"PARDI":[],"CRAU":["Marie-Hélène","Margaux POLONI"]}},"intrants":{"2026":{"UDC":[],"VALPRIM":["Hugues François"],"CADRALBRET":["Nouveau recrutement"],"PERRINOTS":[],"AGRISUD":[],"PARDI":[],"CRAU":[]}},"developpement":{"2026":{"UDC":["Florentin Boiziot"],"VALPRIM":["Hugues François","Camille Membré"],"CADRALBRET":["Kim Conesa","Léa Berrini"],"PERRINOTS":[],"AGRISUD":[],"PARDI":["Fabrice Wegner"],"CRAU":[]}},"ia-serre":{"2026":{"UDC":["Aicha Id m Hamed"],"VALPRIM":["Charlotte Naulleau","Pierre Réau"],"CADRALBRET":["Kastien Ruffoni","Léa Berrini"],"PERRINOTS":["Bruno Toppan"],"AGRISUD":["Lucile Comes","Nicolas Bertrand"],"PARDI":["Elie Faraut","Davy Clément","Emma Pouget"],"CRAU":["Jean François Saffin","Margaux Poloni"]}},"biodiversite":{"2026":{"UDC":["Audrey Tinarelli"],"VALPRIM":["Evan Castelain"],"CADRALBRET":["Késia Doumerc"],"PERRINOTS":[],"AGRISUD":["Emilie Carniel","Lucile Comes"],"PARDI":["fabrice wegner"],"CRAU":["Marie-Hélène","Margaux POLONI"]}}},"ext":{"economique":[],"varietal-tomate":["Semenciers"],"varietal-fraise":["Justine Garnodier – CTIFL","Myriam Carmentrans – Chambre 47"],"gout":["Mickael Lebechec – CNRS","Valentine Cottet - CTIFL"],"sanitaire":[],"eau-climat":["ACMG"],"decarbonation":[],"main-oeuvre":["Eric Van der Horst"],"dechets":[],"intrants":[],"developpement":[],"ia-serre":[],"biodiversite":["Johanna Villenave -Chasset Noé Biodiversité Julie Sabourin - Collectif Nouveaux champs"]},"anim":{"economique":"GT ASP RENTABILITE Club de Progrés VA","varietal-tomate":"COMMISSION VARIETALE TOMATES","varietal-fraise":"COMMISSION VARTIETALE FRAISES","gout":"GT LABEL ROUGE TOMATES EQUIPE TECHNIQUE GOÛT","sanitaire":"COMMISSIONS SANITAIRES","eau-climat":null,"decarbonation":null,"main-oeuvre":null,"dechets":null,"intrants":null,"developpement":"Groupes Projets (Poivron / Salade…)","ia-serre":"Commission Agro-Tech Innovation","biodiversite":null},"acts":{"economique":{"2025":[{"id":"x-economique-2025-2","titre":"Mise à jour des Références de Rendements Rougeline","pilote":"Aicha Id M Hamed","statut":"Effectué","src":1},{"id":"x-economique-2025-3","titre":"Mise à jour des données de Charges Agronomiques","pilote":"Aicha Id M Hamed","statut":"Effectué","src":1},{"id":"x-economique-2025-4","titre":"Formalisation des ITK cibles Fraises / Tomates / Concombres","pilote":"Florentin Boiziot / Audrey Tinarelli","statut":"Partiel","src":1},{"id":"x-economique-2025-5","titre":"Création D’une Base référentielle Prix Payé Producteurs","pilote":"Aicha Id M Hamed","statut":"Non Effectué","src":1},{"id":"x-economique-2025-6","titre":"Diffuser et faire vivre l’Appli ASP Rentabilité auprès des Techniciens","pilote":"Aicha Id M Hamed","statut":"Partiel","src":1},{"id":"x-economique-2025-7","titre":"Etude Economique positionnement du Concombre dans les creux de production","pilote":"Félicia Fruhling / Florentin Boiziot","statut":"Effectué","src":1}],"2026":[{"id":"x-economique-2026-2","titre":"Déployer un Porcessus Processus Diagnostic d’exploitations","pilote":"Aicha Id M Hamed","statut":"À venir","src":1},{"id":"x-economique-2026-3","titre":"Définir et déployer les Indicateurs de Rentabilité groupe RG","pilote":"Aicha Id M Hamed","statut":"À venir","src":1},{"id":"x-economique-2026-4","titre":"Construire une base de donnée Référence de conditionnement","pilote":"Aicha Id M Hamed / Remy Moreau","statut":"À venir","src":1},{"id":"x-economique-2026-5","titre":"Intégrer les Prix de référence dans l'Application ASP Rentabilité","pilote":"Aicha Id M Hamed / Antoine Caruana","statut":"À venir","src":1},{"id":"x-economique-2026-6","titre":"Déployer l'Appli ASP auprès des Ops","pilote":"Hugues François / Kim Conesa / Emma Pouget","statut":"À venir","src":1},{"id":"x-economique-2026-7","titre":"Mettre à jour des Références de Rendements Rougeline","pilote":"Aicha Id M Hamed","statut":"À venir","src":1},{"id":"x-economique-2026-8","titre":"Mettre à jour des données de Charges Agronomiques","pilote":"Aicha Id M Hamed","statut":"À venir","src":1},{"id":"x-economique-2026-9","titre":"Améliorer l'ergononmie de l'application ASP suite aux demandes des membres du GT","pilote":"Aicha Id M Hamed","statut":"À venir","src":1}]},"varietal-tomate":{"2025":[{"id":"x-varietal-tomate-2025-10","titre":"Synthèse Mensuelle des données essais Tomates via Power BI","pilote":"Florentin Boiziot","statut":"Effectué","src":1},{"id":"x-varietal-tomate-2025-11","titre":"Synthèse des questionnaires Optimisation des Variétés DV3 Tomates","pilote":"Florentin Boiziot","statut":"Effectué","src":1},{"id":"x-varietal-tomate-2025-12","titre":"Grille des Prix/Dispo Semenciers graines des Variétés Résistantes Tobrfv","pilote":"Florentin Boiziot","statut":"Effectué","src":1},{"id":"x-varietal-tomate-2025-13","titre":"Catalogue Variétal Tomates","pilote":"Florentin Boiziot","statut":"Effectué","src":1},{"id":"x-varietal-tomate-2025-14","titre":"Affectation de Lots de graines spécifiques aux Producteurs RG","pilote":"Florentin Boiziot","statut":"Effectué","src":1},{"id":"x-varietal-tomate-2025-15","titre":"Synthèse de Résultats Essais Variétaux Grappes « Productives »","pilote":"Charlotte Naulleau","statut":"Effectué","src":1},{"id":"x-varietal-tomate-2025-16","titre":"Lancer le dossier Kumato « Label Rouge »","pilote":"Florentin Boiziot","statut":"Effectué","src":1},{"id":"x-varietal-tomate-2025-17","titre":"Etudier la Faisabilité Mesures non destructive des Qualités des Tomates en Production","pilote":"Florentin Boiziot","statut":"Partiel","src":1},{"id":"x-varietal-tomate-2025-18","titre":"Etude Comparative BRIX / ACIDE Allongées Cœurs Tomates","pilote":"Charlotte Naulleau / Florentin Boiziot","statut":"Effectué","src":1},{"id":"x-varietal-tomate-2025-19","titre":"Etude Intégration Temptation Dégrappée Mélanges Tomates","pilote":"Emma Pouget","statut":"Partiel","src":1}],"2026":[{"id":"x-varietal-tomate-2026-10","titre":"Renforcer les relations entre notre Union de coopératives et les Semenciers et Producteurs de Plants","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-varietal-tomate-2026-11","titre":"Harmoniser les notions de germinations / levées / Plants utiles","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-varietal-tomate-2026-12","titre":"Formalisation des exigences autour des plants uniquement sur la notion d’homogénéité et de quantité.","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-varietal-tomate-2026-13","titre":"Etudier la faisabilité d’une maintenance de variétés populations/ lignées sauvages sur Rougeline","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-varietal-tomate-2026-14","titre":"1 synthèse mensuelle simplifié des résultats d’essais des sites d’expé de Invenio et de Camargue.","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-varietal-tomate-2026-15","titre":"Mélanges Tomates Cerises (point de récolte des cerises ivoires et noires, mélange rondes oranges)","pilote":"Emma Pouget","statut":"À venir","src":1},{"id":"x-varietal-tomate-2026-16","titre":"Synthèse Gain de calibre en cerise allongée","pilote":"Vincent Clément / Florentin Boiziot","statut":"À venir","src":1},{"id":"x-varietal-tomate-2026-17","titre":"Automatisation des mesures de plantes Via Cameras IUNU","pilote":"Camargue Innovation","statut":"À venir","src":1},{"id":"x-varietal-tomate-2026-18","titre":"Catalogue Variétal Tomates","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-varietal-tomate-2026-19","titre":"Grille des Prix/Dispo Semenciers graines des Variétés Résistantes Tobrfv","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-varietal-tomate-2026-20","titre":"Synthèse des questionnaires Optimisation des Variétés DV3 Tomates","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-varietal-tomate-2026-21","titre":"Catalogue Variétal Tomates","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-varietal-tomate-2026-22","titre":"Evaluation Renforcée Essais Variétaux Nouveautés Grappes","pilote":"Charlotte Naulleau","statut":"À venir","src":1}]},"varietal-fraise":{"2025":[{"id":"x-varietal-fraise-2025-23","titre":"Présentations variétales lors des rallyes qui vont être engagés par Cadralbret et Valprim","pilote":"Léa Berrini / Camille Membré","statut":"Effectué","src":1},{"id":"x-varietal-fraise-2025-24","titre":"Etude économique, potentiel valorisation des Nouveautés Fraise","pilote":"Florentin Boiziot","statut":"Partiel","src":1},{"id":"x-varietal-fraise-2025-25","titre":"Plan de Développement 22L01 et 22L04","pilote":"Florentin Boiziot","statut":"Partiel","src":1},{"id":"x-varietal-fraise-2025-26","titre":"Formalisation d’une fiche variétale Favori et de 2 synthèses d’essais variétaux au format 2024","pilote":"Florentin Boiziot","statut":"Effectué","src":1},{"id":"x-varietal-fraise-2025-27","titre":"Etude Perspectives Hybridation Fraisiers","pilote":"Florentin Boiziot","statut":"Effectué","src":1},{"id":"x-varietal-fraise-2025-28","titre":"Valider les Partenariats avec de nouveaux Obtenteurs : De Ruiter, BerryWord…","pilote":"Florentin Boiziot","statut":"Partiel","src":1},{"id":"x-varietal-fraise-2025-29","titre":"Elaboration d’un Plan de Financement Expé Variétal Fraise (NECTAR)","pilote":"Florentin Boiziot","statut":"Effectué","src":1},{"id":"x-varietal-fraise-2025-30","titre":"Grille des Prix/Dispo des variétés Fraises chez les Pépiniéristes","pilote":"Florentin Boiziot","statut":"Non Effectué","src":1}],"2026":[{"id":"x-varietal-fraise-2026-23","titre":"Formalisation de 2 synthèses d’essais variétaux","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-varietal-fraise-2026-24","titre":"Fiches Variétales 22L01 et 22L04","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-varietal-fraise-2026-25","titre":"Ouvrir la Commission à de nouveaux participants","pilote":"Camille Membré / Léa Berrini","statut":"À venir","src":1},{"id":"x-varietal-fraise-2026-26","titre":"Demander un positionnment des conseils d'administration vers une professionnalisation des essais variétaux fraises","pilote":"Camille Membré / Léa Berrini","statut":"À venir","src":1},{"id":"x-varietal-fraise-2026-27","titre":"Former un groupe projet Hybridation Fraise","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-varietal-fraise-2026-28","titre":"Construire un Cahier des charges Plants de fraisier","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-varietal-fraise-2026-29","titre":"Etablir les potentiels Variétaux de l'UDC Rougeline","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-varietal-fraise-2026-30","titre":"Renforcer les relations entre notre Union de coopératives et les Producteurs de Plants","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-varietal-fraise-2026-31","titre":"Formaliser une Etude Tarifs Plants de Fraisier","pilote":"Florentin Boiziot","statut":"À venir","src":1}]},"gout":{"2025":[],"2026":[{"id":"x-gout-2026-34","titre":"Organiser un GT Avril / mai pour une validation des exigences agronomqiues et Organoleptique du segment Ronde Noire Kumato LR","pilote":"Florentin Boiziot / Benoit Beaussac","statut":"À venir","src":1},{"id":"x-gout-2026-35","titre":"Suivre et comparer les segments Rondes Rouge et Ronde noire pour intégration de la variété Olmeca","pilote":"Charlotte Naulleau","statut":"À venir","src":1},{"id":"x-gout-2026-36","titre":"Fiche Variétale Olmeca","pilote":"Florentin Boiziot / Charlotte Naulleau","statut":"À venir","src":1},{"id":"x-gout-2026-37","titre":"Evaluer et comparer Diamandia Vs Cœur Bretonne Vs Cœur Espagnole","pilote":"Charlotte Naulleau","statut":"À venir","src":1},{"id":"x-gout-2026-38","titre":"Evaluer E365 (Ronde Noire) via processus DV3","pilote":"Emma Pouget","statut":"À venir","src":1},{"id":"x-gout-2026-39","titre":"Formaliser un dossier d'intégration Label Rouge pour la variété 22L01","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-gout-2026-40","titre":"Formaliser un dossier d'intégration Label Rouge pour la variété 22L04","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-gout-2026-41","titre":"Formaliser une Etude Technique des Brix","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-gout-2026-42","titre":"Etudier la faisabilité d'une cerise Ronde Rouge sans Pédoncule variété Xanudu Xr","pilote":"Emma Pouget","statut":"À venir","src":1},{"id":"x-gout-2026-43","titre":"Construire un Projet de caractérisation des Composés Organiques Volatils des Tomates avec le CNRS","pilote":"Charlotte Naulleau / Kim Conesa / Florentin Boiziot","statut":"À venir","src":1}]},"sanitaire":{"2025":[{"id":"x-sanitaire-2025-45","titre":"Formation Qualité de Pulvérisation et Conditions d'applications par Familles de Produits","pilote":"Charlotte Naulleau / Audrey Tinarelli","statut":"Effectué","src":1},{"id":"x-sanitaire-2025-46","titre":"Catalogues Essais Sanitaires UDC & Instituts 2025","pilote":"Audrey Tinarelli","statut":"Effectué","src":1},{"id":"x-sanitaire-2025-47","titre":"Guide de désinfection et Catalogue Produit","pilote":"Audrey Tinarelli","statut":"Effectué","src":1},{"id":"x-sanitaire-2025-48","titre":"Construction AAP PRAAM","pilote":"Audrey Tinarelli","statut":"Effectué","src":1},{"id":"x-sanitaire-2025-49","titre":"Fiche Technique Nourrissage Macrolophus","pilote":"Lucile Comes / Audrey Tinarelli","statut":"Effectué","src":1},{"id":"x-sanitaire-2025-50","titre":"Fiche Technique Mûrisseurs - Anticipation Retrait PRM 12","pilote":"Léa Berrini / Audrey Tinarelli","statut":"Effectué","src":1},{"id":"x-sanitaire-2025-51","titre":"Evaluation Qualité Macrolophus","pilote":"Audrey Tinarelli","statut":"Non Effectué","src":1},{"id":"x-sanitaire-2025-52","titre":"Défense et Argumentaire des solutions d'intérêt","pilote":"Audrey Tinarelli","statut":"Effectué","src":1},{"id":"x-sanitaire-2025-53","titre":"Fiche Technique Pestalo : Connaissances & Leviers de gestion","pilote":"Kim Conesa / Audrey Tinarelli","statut":"Effectué","src":1},{"id":"x-sanitaire-2025-54","titre":"Positionnement Produits Oidium selon modes d'actions","pilote":"Audrey Tinarelli","statut":"Effectué","src":1}],"2026":[{"id":"x-sanitaire-2026-45","titre":"Réaliser une Mercuriale Produits de Protection des cultures 2026 en consolidant les données Fournisseurs OPs et Producteurs Tellussia​","pilote":"Audrey Tinarelli / Kim Conesa / Emma Pouget / Félicia Fruhling","statut":"À venir","src":1},{"id":"x-sanitaire-2026-46","titre":"Diffusion des essais UDC & Instituts Technique 2026 via les Catalogues Essais Sanitaires Rougeline​","pilote":"Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-sanitaire-2026-47","titre":"Assurer l’instruction et le déploiement du projet Coop Protect – AAP PRAAM​","pilote":"Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-sanitaire-2026-48","titre":"Actualiser l’évaluation Risque Retrait Produits Phytosanitaires à 5 ans​","pilote":"Kim Conesa / Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-sanitaire-2026-49","titre":"Réaliser une étude technico économique des biostimulants et biosolutions d'intérêts pour planification des essais sur 2027​","pilote":"Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-sanitaire-2026-50","titre":"Eprouver et Renouveler les Négociation tarifiaire Phéromone Cyrto​","pilote":"Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-sanitaire-2026-51","titre":"Défense et Argumentaire des solutions d'intérêts auprès de toutes les instances (AOPn, CTIFL, DGAL, Légumes de France)​","pilote":"Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-sanitaire-2026-52","titre":"Actualiser ou Formaliser avec l’appui des experts 4 Fiches Stratégies pour ... Gestion de l'agrobacterium,","pilote":"Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-sanitaire-2026-53","titre":"… Gestion Pucerons sans Movento","pilote":"Kim Conesa / Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-sanitaire-2026-54","titre":"… Botrytis sans Signum","pilote":"Emma Pouget / Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-sanitaire-2026-55","titre":"… Cladosporiose","pilote":"Charlotte Naulleau / Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-sanitaire-2026-56","titre":"… Pestalotiopsis","pilote":"Camille Membré / Audrey Tinarelli","statut":"À venir","src":1}]},"eau-climat":{"2025":[{"id":"x-eau-climat-2025-57","titre":"Evaluation du niveaux de risques des exploitations Rougeline","pilote":"Audrey Tinarelli","statut":"Partiel","src":1},{"id":"x-eau-climat-2025-58","titre":"4 Etudes de cas Technique - Economique - Réglementaire : Retenues Colinéaires, REUT, Bassins récupération Eau de pluie, Recyclage","pilote":"Audrey Tinarelli","statut":"Effectué","src":1},{"id":"x-eau-climat-2025-59","titre":"Recensement des consommations en eau","pilote":"Audrey Tinarelli","statut":"Partiel","src":1},{"id":"x-eau-climat-2025-60","titre":"Evaluer l'impact des canicules sur climat de la serre et production","pilote":"Audrey Tinarelli","statut":"Partiel","src":1}],"2026":[{"id":"x-eau-climat-2026-57","titre":"Réaliser un recensement exhaustif du groupe pour les cultures de Tomates & Fraises par les diagnostics Ecoserre​","pilote":"Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-eau-climat-2026-58","titre":"Initier les projections climatiques via 2 scénarios optimiste et pessismiste sur 5 secteurs de production​","pilote":"Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-eau-climat-2026-59","titre":"Par des corrélations entre le climat externe et des outils de production actuel, estimer les conditions climatiques de production à moyen terme et l’incidence sur nos conditions de production (créneaux, production, sanitaire)​","pilote":"Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-eau-climat-2026-60","titre":"Réaliser une Fiche Robustesse 1 sur la construction de bassin tampon pour pallier aux sécheresses​","pilote":"Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-eau-climat-2026-61","titre":"Réaliser une Fiche Efficience 1 sur l’économie en eau et en engrais par le recyclage en fraises​","pilote":"Audrey Tinarelli","statut":"À venir","src":1}]},"decarbonation":{"2025":[{"id":"x-decarbonation-2025-65","titre":"Diagnotics Ecoserre Tomate","pilote":"Audrey Tinarelli","statut":"Partiel","src":1},{"id":"x-decarbonation-2025-66","titre":"Actualisation Grille Ecoserre","pilote":"Audrey Tinarelli","statut":"Effectué","src":1}],"2026":[{"id":"x-decarbonation-2026-65","titre":"Analyser et Diffuser aux OPs et Producteurs impliqués les diagnostics Ecoserre Tomate HS ​","pilote":"Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-decarbonation-2026-66","titre":"Construire la base des indicateurs pour l'Ecoserre Fraise​","pilote":"Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-decarbonation-2026-67","titre":"Recenser, Analyser et Diffuser aux OPs et Producteurs impliqués les diagnostics Ecoserre Fraise​","pilote":"Audrey Tinarelli","statut":"À venir","src":1}]},"main-oeuvre":{"2025":[{"id":"x-main-oeuvre-2025-73","titre":"Présentation et orientation vers des outils de Gestion de main D’œuvre","pilote":"Florentin Boiziot","statut":"Effectué","src":1},{"id":"x-main-oeuvre-2025-74","titre":"Veiller sur les nouvelles innovations en automatisation de la main-d'œuvre.","pilote":"Aicha ID M Hamed","statut":"Effectué","src":1}],"2026":[{"id":"x-main-oeuvre-2026-73","titre":"Sourcer et faire venir des experts en formation de main d’œuvre (cadralbret, Valprim et Tom d'Aqui)","pilote":"Kim Conesa / Charlotte Naulleau","statut":"À venir","src":1},{"id":"x-main-oeuvre-2026-74","titre":"Veiller sur les nouvelles innovations en automatisation de la main-d'œuvre.","pilote":"Aicha Id M Hamed","statut":"À venir","src":1}]},"dechets":{"2025":[{"id":"x-dechets-2025-81","titre":"Cartographie des circuits de valorisation des déchets","pilote":"Audrey Tinarelli","statut":"Partiel","src":1},{"id":"x-dechets-2025-82","titre":"Livret de gestion et valorisation des déchets de production (déchets verts, substrats, paillage)","pilote":"Audrey Tinarelli","statut":"Effectué","src":1},{"id":"x-dechets-2025-83","titre":"Evaluation Pouvoirs méthanogènes des déchets de production (Déchets vert et substrats)","pilote":"Audrey Tinarelli","statut":"Effectué","src":1},{"id":"x-dechets-2025-84","titre":"Etude économique des différents circuits de valorisation (Déchets verts et substrats)","pilote":"Audrey Tinarelli","statut":"Effectué","src":1}],"2026":[{"id":"x-dechets-2026-81","titre":"Accompagner les producteurs vers une utilisation des équipements de cultures BIO par un travail du prix via les appels d’offre et une identification des solutions pour la gestion de leurs déchets. ​","pilote":"Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-dechets-2026-82","titre":"Construction d’un partenariat avec ETS Capy pour le recyclage des substrats du secteur sud ouest ​","pilote":"Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-dechets-2026-83","titre":"Evaluation du pouvoir méthanogène des déchets de production (déchets verts et substrats)​","pilote":"Audrey Tinarelli","statut":"À venir","src":1},{"id":"x-dechets-2026-84","titre":"Accompagnement des producteurs aux différentes voies de valorisation de leurs déchets par secteurs avec la société GreenR​","pilote":"Audrey Tinarelli","statut":"À venir","src":1}]},"intrants":{"2025":[{"id":"x-intrants-2025-89","titre":"Synthèse des consommation en fonction du rendement par segment","pilote":"Audrey Tinarelli","statut":"Non Effectué","src":1},{"id":"x-intrants-2025-90","titre":"Recensement des intrants biosourcés d'intérêts","pilote":"Audrey Tinarelli","statut":"Partiel","src":1}],"2026":[{"id":"x-intrants-2026-89","titre":"Synthèse des consommations en fonction du rendement par segment via l’outil Tellussia","pilote":"Audrey Tinarelli","statut":"À venir","src":1}]},"developpement":{"2025":[{"id":"x-developpement-2025-97","titre":"Formaliser les Itinéraires Technique Poivron","pilote":"Florentin Boiziot","statut":"Effectué","src":1},{"id":"x-developpement-2025-98","titre":"Formaliser Itinéraire Technique Salade Vivante","pilote":"Florentin Boiziot","statut":"Partiel","src":1},{"id":"x-developpement-2025-99","titre":"Etudier la Rentabilité de la filière Poivron","pilote":"Florentin Boiziot","statut":"Effectué","src":1},{"id":"x-developpement-2025-100","titre":"Fiche technique simple filières émergentes (agrumes, fruits tropicaux)","pilote":"Florentin Boiziot","statut":"Non Effectué","src":1},{"id":"x-developpement-2025-101","titre":"Organiser des Voyages d’Etude Poivron (Orléans, Provence, Espagne, Pays Bas…)","pilote":"Florentin Boiziot","statut":"Effectué","src":1},{"id":"x-developpement-2025-102","titre":"Formaliser Résultat Essais Poivrons Cornes Jardins de Camargue","pilote":"Florentin Boiziot","statut":"Effectué","src":1},{"id":"x-developpement-2025-103","titre":"Finalisation Dossier IGP Tomate - Evaluation INAO","pilote":"Audrey Tinarelli","statut":"Effectué","src":1}],"2026":[{"id":"x-developpement-2026-97","titre":"Formaliser Bilan Technique Poivron Cornes","pilote":"Florentin Boiziot / Hugues François","statut":"À venir","src":1},{"id":"x-developpement-2026-98","titre":"Formaliser Bilan Technique Salade Hydroponique","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-developpement-2026-99","titre":"Formaliser Itinéraire Technique Agrumes","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-developpement-2026-100","titre":"Organiser des Voyages d’Etude Nouvelles Cultures","pilote":"Florentin Boiziot","statut":"À venir","src":1},{"id":"x-developpement-2026-101","titre":"Newsletter Anuelle Nouvelles cultures","pilote":"Florentin Boiziot","statut":"À venir","src":1}]},"ia-serre":{"2025":[{"id":"x-ia-serre-2025-105","titre":"Mise en place d’un Bi Météo, permettant suivi des données historiques et Prévisionnelles de nos Bassins en temps réel","pilote":"Aicha Id M Hamed","statut":"Effectué","src":1},{"id":"x-ia-serre-2025-106","titre":"Recensement des nouvelles technologies chez les Producteurs, et veille auprès des fournisseurs / Start Ups pour démonstration et mise en Place d’essais.","pilote":"Aicha Id M Hamed","statut":"Effectué","src":1},{"id":"x-ia-serre-2025-107","titre":"Lancer la Commission Serre Du Futur","pilote":"Aicha Id M Hamed","statut":"Effectué","src":1},{"id":"x-ia-serre-2025-108","titre":"Rédiger les protocoles et processus d’évaluation des essais Innovants du Groupe.","pilote":"Aicha Id M Hamed","statut":"Effectué","src":1},{"id":"x-ia-serre-2025-109","titre":"Rapports et retours d’expérience de 3 innovations : IUNU / BLUE RADIX / AISPRID","pilote":"Aicha Id M Hamed","statut":"Effectué","src":1}],"2026":[{"id":"x-ia-serre-2026-105","titre":"Mise en place d’un BI Météo, permettant suivi des données historiques et Prévisionnelles de nos Bassins en temps réel (Ajout du point Bessières)","pilote":"Aicha Id M Hamed","statut":"À venir","src":1},{"id":"x-ia-serre-2026-106","titre":"Recenser nouvelles technologies chez les Producteurs, et veille auprès des fournisseurs / StartUps pour démonstration et mise en Place d’essais.","pilote":"Aicha Id M Hamed","statut":"À venir","src":1},{"id":"x-ia-serre-2026-107","titre":"Diffuser la veille technologique auprès des producteurs via 2 webinaires","pilote":"Aicha Id M Hamed","statut":"À venir","src":1},{"id":"x-ia-serre-2026-108","titre":"Rapports Mensualisé et retour d’expérience de 3 innovations : IUNU / BLUE RADIX / FravEYE","pilote":"Aicha Id M Hamed","statut":"À venir","src":1},{"id":"x-ia-serre-2026-109","titre":"Prise de contact et organisation de rendez-vous avec les fournisseurs Ridder, Hoogendoorn et Priva afin d'évaluer les possibilités techniques et les coûts de récupération des données via API","pilote":"Aicha Id M Hamed","statut":"À venir","src":1},{"id":"x-ia-serre-2026-110","titre":"Créer un Suivi dynamique des Rendements Producteurs","pilote":"Aicha Id M Hamed / Kim Conesa","statut":"À venir","src":1},{"id":"x-ia-serre-2026-111","titre":"Créer un Suivi dynamique des Mesures Agro Producteurs","pilote":"Aicha Id M Hamed / Charlotte Naulleau","statut":"À venir","src":1}]},"biodiversite":{"2025":[{"id":"x-biodiversite-2025-113","titre":"Construction Label Biodiversité Fraise sous Abris","pilote":"Julie Sabourin / Audrey Tinarelli","statut":"Non Effectué","src":1}],"2026":[{"id":"x-biodiversite-2026-113","titre":"Construction ou Adaptation du Cahier des Charges Label Biodiversité pour les cultures sous abris","pilote":"Julie Sabourin / Audrey Tinarelli","statut":"À venir","src":1}]}}};
+const CAM = (function(){
+  const NOMS_OP = [['VALPRIM','Valprim'],['CADRALBRET','Cadralbret'],['PERRINOTS','Les Perrinots'],['AGRISUD','Agrisud'],['PARDI','Pardi'],['CRAU','Primeurs de la Crau']];
+  const TOUTES = [['UDC','UDC'], ...NOMS_OP];
+  const EN = Object.fromEntries(C13.enjeux.map(e=>[e.id,e]));
+  const EXCEL = {'ECONOMIQUE':'economique','VARIETAL TOMATE':'varietal-tomate','VARIETAL FRAISE':'varietal-fraise','GOÛT':'gout','SANITAIRE':'sanitaire','EAU ET CLIMAT':'eau-climat',
+    'DECARBONATION':'decarbonation',"MAIN D'ŒUVRE":'main-oeuvre','INTRANTS / DECHETS':'dechets','FERTILISATION':'intrants','DEVELOPPEMENT':'developpement','IA ET SERRE DU FUTUR':'ia-serre','BIODIVERSITE':'biodiversite'};
+  const ST = {an:2026, sel:'economique'};
+  const STATUTS = [['Effectué','t-ok'],['Partiel','t-pa'],['Non effectué','t-no'],['À venir','t-av']];
+  const NIV = {r:'Rupture', c:'Convenable', s:'Sécurisé', n:'Non renseigné'};
+  const COUL = {r:'var(--rup)', c:'var(--conv)', s:'var(--sec)', n:'var(--mute)'};
+  const MOTS_ROUE = {'economique':['Économique'],'varietal-tomate':['Variétal','tomate'],'varietal-fraise':['Variétal','fraise'],'sanitaire':['Sanitaire'],'ia-serre':['IA / Serre','du futur'],'gout':['Goût'],
+    'eau-climat':['Eau →','Climat'],'decarbonation':['Décarbo-','nation'],'main-oeuvre':['Main',"d'œuvre"],'dechets':['Déchets','biosourcés'],'intrants':['Intrants','biosourcés'],'developpement':['Dévelop-','pement'],'biodiversite':['Biodiversité','Sol vivant']};
+  const stock = () => (S.carto ||= {refs:{}, acts:{}, over:{}, sup:{}});
+  const edite = () => estAdmin();
+  const statut = n => n==null ? 'n' : n===0 ? 'r' : n===1 ? 'c' : 's';
+  const normSt = s => { const t=String(s||'').trim().toLowerCase(); return t.startsWith('non') ? 'Non effectué' : t.startsWith('effect') ? 'Effectué' : t.startsWith('partiel') ? 'Partiel' : 'À venir'; };
+  const spOk = u => /^https:\/\/[\w.-]+\.sharepoint\.com\//i.test(String(u||'').trim());
+  const nomLien = u => { try{ const p=decodeURIComponent(new URL(u).pathname.split('/').filter(Boolean).pop()||''); return p.replace(/\.[a-z0-9]{2,5}$/i,'')||'Document SharePoint'; }catch(_){ return 'Document SharePoint'; } };
+
+  /* experts de l'année : saisie de l'administratrice sinon fichier */
+  function refs(eid, y){
+    const u = stock().refs[eid]?.[y], s = C13.refs[eid]?.[y];
+    if(!u && !s) return null;
+    const o = {}; for(const [k] of TOUTES) o[k] = (u && k in u ? u[k] : s?.[k]) || []; return o;
+  }
+  function actions(eid, y){
+    const base = (C13.acts[eid]?.[y]||[]).map(a=>({...a, statut:normSt(stock().over[a.id]?.statut || a.statut)}));
+    const ajout = (stock().acts[eid]?.[y]||[]).map(a=>({...a, statut:normSt(stock().over[a.id]?.statut || a.statut)}));
+    return [...base, ...ajout];
+  }
+
+  /* ---- carte des experts : fond de carte de France de l'appli, cartes posées près de chaque site ---- */
+  const K = 0.74;                                    // les positions de la maquette sont dans une projection un peu plus grande
+  const VB = [150,318,452,280].map(v=>+(v*K).toFixed(1));
+  const DEC = {UDC:[-18,-16], VALPRIM:[16,-8], PERRINOTS:[-20,10], CADRALBRET:[6,18], PARDI:[12,-12], CRAU:[-10,10]};
+  function sitePos(op){
+    const {W,LO1,LO2,LA2,k} = CARTE_FR, sx = W/((LO2-LO1)*k);
+    const s = C13.sites.find(x=>x.op===op), d = (DEC[op]||[0,0]).map(v=>v*K);
+    return {x:(s.lon-LO1)*k*sx + d[0], y:(LA2-s.lat)*sx + d[1]};
+  }
+  function carteExperts(e){
+    const r = refs(e.id, ST.an) || Object.fromEntries(TOUTES.map(([k])=>[k,null]));
+    const nm = Object.fromEntries(TOUTES);
+    const sc = k => k==='UDC' ? 'u' : statut(r[k] ? r[k].length : null);
+    const col = s => s==='u' ? '#9a8f84' : COUL[s];
+    const carte = (k, i) => { const L=r[k], s=sc(k);
+      return `<div class="rc" style="--c:${col(s)}"><b><span class="no">${i+1}</span><span class="nm">${h(nm[k]==='Primeurs de la Crau'?'Crau':nm[k])}</span><span class="st">${s==='u' ? `${L?L.length:'–'} exp.` : NIV[s]}</span></b>${
+        L==null ? '<span class="none">Non renseigné</span>' : L.length ? `<ul>${L.map(n=>`<li>${h(n)}</li>`).join('')}</ul>` : '<span class="none">Aucun expert positionné</span>'}</div>`; };
+    const points = TOUTES.map(([k],i)=>{ const s=sitePos(k);
+      return `<g><circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="9.4" fill="${col(sc(k))}" stroke="#fff" stroke-width="1.6"/><text x="${s.x.toFixed(1)}" y="${(s.y+3.8).toFixed(1)}" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="11" fill="#fff">${i+1}</text></g>`; }).join('');
+    const zones = Object.entries(REGIONS_SVG).map(([nom,d])=>`<path d="${d}" style="fill:${REGIONS_ROUGELINE.includes(nom)?'#f1dde0':'#f4f1ea'};stroke:#fff" stroke-width="1"/>`).join('');
+    const ext = ST.an===2026 ? (C13.ext[e.id]||[]) : [];
+    return `<div class="rx"><div class="rxm"><svg viewBox="${VB.join(' ')}" role="img" aria-label="Carte des sites des OP, numérotés comme les cartes ci-contre">${zones}${points}</svg></div>
+      <div class="rxl">${TOUTES.map(([k],i)=>carte(k,i)).join('')}</div></div>
+      ${ext.length ? `<p class="extx"><b>Experts externes</b> ${ext.map(n=>`<span>${h(n)}</span>`).join('')}</p>` : ''}`;
+  }
+
+  /* ---- roue des 13 enjeux ---- */
+  function roue(){
+    const n = C13.enjeux.length, cx=260, cy=260, r0=88, r1=252, gap=.010, pt=(r,a)=>[cx+r*Math.sin(a), cy-r*Math.cos(a)], f=v=>v.toFixed(1);
+    let s='';
+    C13.enjeux.forEach((e,i)=>{
+      const a0=i/n*2*Math.PI+gap, a1=(i+1)/n*2*Math.PI-gap, am=(a0+a1)/2, str = e.type==='Stratégique';
+      const [x0,y0]=pt(r1,a0), [x1,y1]=pt(r1,a1), [x2,y2]=pt(r0,a1), [x3,y3]=pt(r0,a0);
+      const deg=am*180/Math.PI, rot = deg>180 ? deg+90 : deg-90, [tx,ty]=pt((r0+r1)/2+3, am), L=MOTS_ROUE[e.id]||[e.nom];
+      s += `<a href="#ca-suivi" data-ca-roue="${e.id}" class="${str?'ws':'wt'} ${e.id===ST.sel?'sel':''}" aria-label="${h(e.nom)} : afficher le suivi" data-n="${h(e.nom)}">
+        <path d="M${f(x0)} ${f(y0)}A${r1} ${r1} 0 0 1 ${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}A${r0} ${r0} 0 0 0 ${f(x3)} ${f(y3)}Z" stroke="#fff" stroke-width="3"/>
+        <text transform="translate(${f(tx)} ${f(ty)}) rotate(${f(rot)})" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="17" >${L.map((l,k)=>`<tspan x="0" dy="${k ? 20 : (L.length-1)*-10+6}">${h(l)}</tspan>`).join('')}</text></a>`;
+    });
+    return `<svg viewBox="0 0 520 520" role="img" aria-label="Roue des ${n} enjeux de l'Institut, cliquable">${s}
+      <circle cx="${cx}" cy="${cy}" r="${r0-6}" fill="var(--bx)"/>
+      <path d="M${cx} ${cy+8}v-26M${cx} ${cy-6}c-14 -2 -20 -10 -20 -22c12 0 20 8 20 22zM${cx} ${cy-12}c12 -2 18 -10 18 -20c-11 0 -18 7 -18 20z" fill="#9bd68a" stroke="#9bd68a" stroke-width="2" stroke-linejoin="round"/>
+      <text x="${cx}" y="${cy+36}" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="17" fill="#fff">Les producteurs</text></svg>`;
+  }
+  const blocRoue = () => `<div class="mq wheelbox"><div class="wheel" id="ca-roue">${roue()}</div><p class="whint" id="ca-whint" aria-live="polite">${h(EN[ST.sel].nom)}</p>
+      <p class="wleg"><span><i class="ls"></i>5 enjeux stratégiques</span><span><i class="lt"></i>8 enjeux transversaux</span></p></div>`;
+
+  /* ---- barre d'année ---- */
+  const barreAn = () => `<div class="yearbar"><div class="yb"><small>ANNÉE</small><b id="ca-yv">${ST.an}</b></div>
+    <div class="rng"><input type="range" id="ca-yr" data-ca-an min="${C13.years[0]}" max="${C13.years.at(-1)}" step="1" value="${ST.an}" aria-label="Année de suivi"><div class="ticks">${C13.years.map(y=>`<span class="${y===ST.an?'on':''}">${y}</span>`).join('')}</div></div>
+    <span class="xl">DONNÉES EXCEL</span></div>`;
+
+  /* ---- suivi de l'enjeu choisi ---- */
+  function suivi(){
+    const e = EN[ST.sel], r = refs(e.id, ST.an), ed = edite();
+    const nref = r ? NOMS_OP.reduce((a,[k])=>a+r[k].length,0) : null, nOp = r ? NOMS_OP.filter(([k])=>r[k].length).length : null;
+    const acts = actions(e.id, ST.an), faits = acts.filter(a=>a.statut==='Effectué').length, prev = String(ST.an-1), anim = C13.anim[e.id];
+    const sup = id => stock().sup[id] || [];
+    return `
+    <div class="ehead"><div><span class="etype" style="background:${e.type==='Stratégique'?'var(--bx)':'#3F6B2E'}">ENJEU ${e.type==='Stratégique'?'STRATÉGIQUE':'TRANSVERSAL'}</span><h1>${h(e.nom)}</h1>
+      <p class="obj"><small>OBJECTIF FIXÉ</small>${h(e.obj)}</p>${anim ? `<p class="sm mute" style="margin:10px 0 0"><b>Animation :</b> ${h(anim)}</p>` : ''}</div></div>
+    <div class="kp"><div style="border-top:4px solid var(--bx)"><b>${nref ?? '–'}</b><span>experts des OP en ${ST.an}${r ? ` · ${r.UDC.length} à l'UDC` : ''}</span></div>
+      <div style="border-top:4px solid var(--gold)"><b>${nOp ?? '–'} / ${NOMS_OP.length}</b><span>OP avec au moins un expert</span></div>
+      <div style="border-top:4px solid var(--sec)"><b>${faits} / ${acts.length}</b><span>livrables et actions ${ST.an} effectués</span></div>
+      <div style="border-top:4px solid var(--conv)"><b>${e.ind.length}</b><span>indicateurs de suivi</span></div></div>
+    <section class="card"><div class="sech" style="margin:0 0 10px"><h2 style="font-size:20px">Experts par OP · ${ST.an}</h2><span class="mute sm">Couleur : niveau de sécurisation de l'OP sur l'enjeu</span></div>
+      ${carteExperts(e)}
+      ${ed ? `<details class="edit"><summary>Saisir ou modifier les experts ${ST.an}</summary>
+        <p class="sm mute" style="margin:4px 0 0">Un nom par ligne.${!r && refs(e.id, ST.an-1) ? ` <button class="btn" data-ca-reprendre style="min-height:34px">Reprendre ${ST.an-1}</button>` : ''}</p>
+        <div class="eg">${TOUTES.map(([k,l])=>`<label>${h(l.toUpperCase())}<textarea class="in" rows="3" data-ca-op="${k}">${h((r?.[k]||[]).join('\n'))}</textarea></label>`).join('')}</div>
+        <button class="btn p" data-ca-enreg style="margin-top:10px">Enregistrer les experts</button></details>` : ''}
+    </section>
+    <section class="sec"><div class="sech"><h2>Livrables et actions du groupe · ${ST.an}</h2><span class="mute sm">${acts.some(a=>a.src) ? `Repris du fichier${ed?' ; statut modifiable, supports à joindre':''}` : ''}</span></div>
+      <div class="acts">${acts.length ? acts.map(a=>`<div class="act"><div><h4>${h(a.titre)}</h4><p>${a.type ? h(a.type)+' · ' : ''}${a.pilote ? 'Pilote : '+h(a.pilote) : ''}${a.ech ? ' · échéance '+h(a.ech) : ''}</p>
+        <div class="sup">${sup(a.id).map((d,i)=>`<a href="${h(d.url)}" target="_blank" rel="noopener noreferrer">🔗 ${h(d.nom)}</a>${ed?`<button class="x" data-ca-sup-rm="${h(a.id)}|${i}" aria-label="Retirer ${h(d.nom)}">✕</button>`:''}`).join('')}
+        ${ed ? `<details class="supadd"><summary class="btn" style="min-height:30px;padding:2px 10px;font-size:13px">+ Support</summary>
+          <form data-ca-supf="${h(a.id)}" class="lkf"><input class="in" name="nom" placeholder="Nom (ex. Compte rendu)"><input class="in" name="url" type="url" required placeholder="https://rougeline.sharepoint.com/…"><p class="sm err" role="alert"></p><button class="btn p" type="submit" style="justify-content:center">Ajouter le lien</button></form></details>` : ''}</div></div>
+        <div style="display:flex;gap:8px;align-items:center">${ed
+          ? `<select class="in st-${STATUTS.find(x=>x[0]===a.statut)?.[1]||'t-av'}" data-ca-st="${h(a.id)}" style="min-height:34px;padding:4px 8px;width:auto;font-weight:700" aria-label="Statut">${STATUTS.map(([s])=>`<option ${a.statut===s?'selected':''}>${s}</option>`).join('')}</select>${a.src ? '' : `<button class="x" data-ca-da="${h(a.id)}" aria-label="Supprimer">Supprimer</button>`}`
+          : `<span class="tag ${STATUTS.find(x=>x[0]===a.statut)?.[1]||'t-av'}">${h(a.statut)}</span>`}</div></div>`).join('')
+        : `<div class="empty">Aucun livrable ni action pour ${ST.an}.</div>`}</div>
+      ${ed ? `<form class="af" data-ca-af><input class="in full" name="titre" required placeholder="Ajouter un livrable ou une action"><select class="in" name="type"><option>Livrable</option><option>Action</option></select>
+        <input class="in" name="ech" placeholder="Échéance (ex. T2 ${ST.an})"><input class="in" name="pilote" placeholder="Pilote"><select class="in" name="statut">${STATUTS.map(([s])=>`<option ${s==='À venir'?'selected':''}>${s}</option>`).join('')}</select>
+        <button class="btn p full" type="submit" style="justify-content:center">Ajouter</button></form>` : ''}</section>
+    <section class="sec"><div class="sech"><h2>Indicateurs de suivi</h2><span class="mute sm">Fichier « Indicateurs Institut Technique », en lecture seule</span></div>
+      ${e.ind.length ? `<div class="scroll"><table class="it"><thead><tr><th>Indicateur</th><th>Objectif</th><th>${ST.an}</th><th>${prev}</th></tr></thead><tbody>${e.ind.map(i=>`<tr><td>${h(i.lab)}</td><td>${h(i.obj||'À définir')}</td><td class="v">${h(i.val[ST.an]||'–')}</td><td class="p">${h(i.val[prev]||'–')}</td></tr>`).join('')}</tbody></table></div>${(e.indsrc||[]).join('')==='INTRANTS / DECHETS' ? '<p class="sm mute">Indicateurs communs aux enjeux Intrants et Déchets dans le fichier.</p>' : ''}`
+        : '<div class="empty">Pas encore d\'indicateur pour cet enjeu dans le fichier.</div>'}</section>`;
+  }
+
+  /* ---- tableau de positionnement ---- */
+  function matrice(){
+    const transv = C13.enjeux.filter(e=>e.type==='Transversal');
+    const ligne = e => { const r = refs(e.id, ST.an), tot = r ? NOMS_OP.reduce((a,[k])=>a+r[k].length,0) : null;
+      return `<tr class="${e.id===ST.sel?'selrow':''}"><td class="l"><button class="lk" data-ca-lien="${e.id}">${h(e.nom)}</button></td>
+        ${NOMS_OP.map(([k,l])=>{ const c = r ? r[k].length : null, s = statut(c);
+          return `<td class="cell ${s}" title="${h(l)} · ${h(e.nom)} : ${NIV[s]}${c!=null ? ` (${c} expert${c>1?'s':''})` : ''}">${c ?? '–'}<small>${s==='n'?'':NIV[s]}</small></td>`; }).join('')}
+        <td class="cell t" title="Rougeline (UDC) · ${h(e.nom)}">${r ? r.UDC.length : '–'}</td><td class="cell t">${tot ?? '–'}</td></tr>`; };
+    const totTr = k => { let un=false, n=0; for(const e of transv){ const r=refs(e.id, ST.an); if(r){ un=true; n+=r[k].length; } } return un ? n : null; };
+    return `<thead><tr><th class="l">ENJEU</th>${NOMS_OP.map(([,l])=>`<th>${h(l.toUpperCase())}</th>`).join('')}<th>ROUGELINE</th><th>TOTAL OP</th></tr></thead><tbody>
+      ${C13.enjeux.map(ligne).join('')}
+      <tr><td class="l">Règle d'équité : positionnés / cible</td>${NOMS_OP.map(([k])=>{ const n=totTr(k), c=C13.cible[k], ok = n==null ? 'n' : n>=c ? 's' : 'r';
+        return `<td class="cell ${ok}" title="Cible d'après la règle d'équité : ${c}">${n ?? '–'} / ${c}<small>${ok==='n'?'':ok==='s'?'Cible atteinte':'Sous la cible'}</small></td>`; }).join('')}
+        <td class="cell t" title="Cible UDC : 20 positionnements pour 8 enjeux transversaux">${totTr('UDC') ?? '–'} / 20</td>
+        <td class="cell t">${NOMS_OP.reduce((a,[k])=>a+(totTr(k)||0),0)} / ${NOMS_OP.reduce((a,[k])=>a+C13.cible[k],0)}</td></tr></tbody>`;
+  }
+
+  /* ---- chiffres clés de l'année et récapitulatif des actions (repris de l'ancienne page) ---- */
+  function chiffres(){
+    const an = ST.an, noms = new Set(); let pos = 0, rupt = 0, vu = false, nAct = 0, nFait = 0;
+    C13.enjeux.forEach(e=>{ const r = refs(e.id, an); if(r){ vu = true; TOUTES.forEach(([k])=>{ pos += r[k].length; r[k].forEach(n=>noms.add(n)); }); if(NOMS_OP.some(([k])=>r[k].length===0)) rupt++; }
+      const a = actions(e.id, an); nAct += a.length; nFait += a.filter(x=>x.statut==='Effectué').length; });
+    const c = [[C13.enjeux.length,'enjeux','var(--bx)'],[vu?noms.size:'–','référents internes','var(--gold)'],[vu?pos:'–','positionnements','var(--sec)'],[nAct,'actions '+an,'var(--conv)'],[nFait,'effectuées','var(--sec)'],[vu?rupt:'–','enjeux avec au moins une OP en rupture','var(--rup)']];
+    return c.map(([n,l,col])=>`<div style="border-top:4px solid ${col}"><b>${n}</b><span>${l}</span></div>`).join('');
+  }
+  function recap(){
+    const ans = [2025, 2026];
+    const cel = (e, an) => { const l = actions(e.id, an), f = l.filter(a=>a.statut==='Effectué').length, p = l.filter(a=>a.statut==='Partiel').length, n = l.filter(a=>a.statut==='Non effectué').length;
+      return `<b>${l.length}</b>${f+p+n ? ` <span class="mute sm">· ${f} effectué${f>1?'s':''} · ${p} partiel${p>1?'s':''} · ${n} non effectué${n>1?'s':''}</span>` : ''}`; };
+    return `<thead><tr><th>Enjeu</th>${ans.map(a=>`<th>${a}</th>`).join('')}</tr></thead><tbody>${C13.enjeux.map(e=>`<tr><td><button class="lk" data-ca-lien="${e.id}">${h(e.nom)}</button></td>${ans.map(a=>`<td ${a===ST.an?'style="background:var(--bg)"':''}>${cel(e,a)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  }
+
+  /* ---- bloc « Suivi annuel » + « Positionnement » (sous les 4 cartes) ---- */
+  function bloc(){
+    return `<div class="mq"><section class="sec" id="ca-suivi"><div class="sech"><h2>Suivi annuel des enjeux</h2><span class="mute sm">Données du fichier « Cartographie Institut Technique 25-30 ». Faites glisser le curseur pour passer d'une année à l'autre.</span></div>
+      <div id="ca-barre">${barreAn()}</div>
+      <p class="sm mute" style="margin:0 0 6px">Chiffres de l'année, tous enjeux confondus</p><div class="kp" id="ca-chiffres">${chiffres()}</div>
+      <div class="egroups" role="tablist" aria-label="Enjeux">${[['Stratégique','Enjeux stratégiques','gs'],['Transversal','Enjeux transversaux','gt']].map(([t,l,c])=>`<div class="eg1 ${c}"><span class="eglab">${l}</span><div class="echips">${C13.enjeux.filter(e=>e.type===t).map(e=>`<button role="tab" data-ca-chip="${e.id}" class="${e.id===ST.sel?'on':''}" aria-selected="${e.id===ST.sel}">${h(e.nom)}</button>`).join('')}</div></div>`).join('')}</div>
+      <div id="ca-ebody" aria-live="polite">${suivi()}</div></section>
+    <section class="sec"><div class="sech"><h2>Positionnement des OP sur chaque enjeu · <span id="ca-my">${ST.an}</span></h2><span class="mute sm">Nombre d'experts par OP et niveau de sécurisation · Rougeline (UDC) affichée sans évaluation · cliquez sur un enjeu pour son suivi</span></div>
+      <div class="scroll"><table class="mx" id="ca-mx">${matrice()}</table></div>
+      <div class="lg2"><span><i style="background:var(--rup)"></i>Rupture : 0 expert</span><span><i style="background:var(--conv)"></i>Convenable : 1</span><span><i style="background:var(--sec)"></i>Sécurisé : 2 ou plus</span><span><i style="background:var(--na);border:1px dashed var(--line)"></i>Non renseigné pour l'année</span></div>
+      <p class="rule"><b>Règle d'équité :</b> 1 positionnement par 6 000 T de production de l'OP, minimum 1 et maximum 2 enjeux par technicien. Cible UDC : 20 positionnements pour 8 enjeux transversaux.</p></section>
+    <section class="sec"><div class="sech"><h2>Récapitulatif des actions par année</h2><span class="mute sm">Nombre d'actions par enjeu et leur réalisation · cliquez sur un enjeu pour l'ouvrir</span></div>
+      <div class="scroll"><table class="it" id="ca-recap">${recap()}</table></div></section></div>`;
+  }
+
+  /* ---- mises à jour partielles ---- */
+  const racine = () => document.getElementById('v-cartographie');
+  function majTout(){
+    const el = racine(); if(!el) return;
+    const q = s => el.querySelector(s);
+    if(q('#ca-ebody')) q('#ca-ebody').innerHTML = suivi();
+    if(q('#ca-mx')) q('#ca-mx').innerHTML = matrice();
+    if(q('#ca-chiffres')) q('#ca-chiffres').innerHTML = chiffres();
+    if(q('#ca-recap')) q('#ca-recap').innerHTML = recap();
+    if(q('#ca-my')) q('#ca-my').textContent = ST.an;
+    if(q('#ca-barre')) q('#ca-barre').innerHTML = barreAn();
+    el.querySelectorAll('[data-ca-roue]').forEach(a=>a.classList.toggle('sel', a.dataset.caRoue===ST.sel));
+    el.querySelectorAll('[data-ca-chip]').forEach(b=>{ const on=b.dataset.caChip===ST.sel; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    if(q('#ca-whint')) q('#ca-whint').textContent = EN[ST.sel].nom;
+  }
+  function choisir(id, defiler){
+    if(!EN[id]) return; ST.sel = id; majTout();
+    if(defiler){ const z = racine().querySelector('#ca-suivi'); if(z){ const t=z.getBoundingClientRect().top; if(t>innerHeight*.6 || t<0) z.scrollIntoView({behavior:'smooth', block:'start'}); } }
+  }
+  const enreg = () => { sauver('carto'); majTout(); };
+
+  /* ---- événements (une seule fois, sur la section) ---- */
+  let branche = false;
+  function brancher(){
+    if(branche) return; branche = true;
+    const el = racine();
+    el.addEventListener('click', ev=>{
+      const t = ev.target.closest('[data-ca-roue],[data-ca-chip],[data-ca-lien],[data-ca-reprendre],[data-ca-enreg],[data-ca-sup-rm],[data-ca-da],.roue-ca');
+      if(!t) return;
+      if(t.dataset.caRoue){ ev.preventDefault(); choisir(t.dataset.caRoue, true); }
+      else if(t.dataset.caChip) choisir(t.dataset.caChip, false);
+      else if(t.dataset.caLien) choisir(t.dataset.caLien, true);
+      else if(t.dataset.caReprendre!==undefined && edite()){ (stock().refs[ST.sel] ||= {})[ST.an] = refs(ST.sel, ST.an-1); enreg(); }
+      else if(t.dataset.caEnreg!==undefined && edite()){ const o={}; el.querySelectorAll('textarea[data-ca-op]').forEach(x=>o[x.dataset.caOp]=x.value.split('\n').map(s=>s.trim()).filter(Boolean)); (stock().refs[ST.sel] ||= {})[ST.an] = o; enreg(); }
+      else if(t.dataset.caSupRm && edite()){ const [id,i]=t.dataset.caSupRm.split('|'); (stock().sup[id]||[]).splice(+i,1); enreg(); }
+      else if(t.dataset.caDa && edite()){ const l = stock().acts[ST.sel]?.[ST.an]; if(l){ stock().acts[ST.sel][ST.an] = l.filter(a=>a.id!==t.dataset.caDa); enreg(); } }
+    });
+    el.addEventListener('mouseover', ev=>{ const a = ev.target.closest('[data-ca-roue]'); const w = el.querySelector('#ca-whint'); if(a && w) w.textContent = a.dataset.n; });
+    el.addEventListener('mouseout', ev=>{ if(ev.target.closest('[data-ca-roue]')){ const w = el.querySelector('#ca-whint'); if(w) w.textContent = EN[ST.sel].nom; } });
+    el.addEventListener('input', ev=>{ if(ev.target.matches('[data-ca-an]')){ const v=ev.target.value; el.querySelector('#ca-yv').textContent = v; el.querySelectorAll('.ticks span').forEach(s=>s.classList.toggle('on', s.textContent===v)); } });
+    el.addEventListener('change', ev=>{
+      const t = ev.target;
+      if(t.matches('[data-ca-an]')){ ST.an = +t.value; majTout(); }
+      else if(t.matches('[data-ca-st]') && edite()){ stock().over[t.dataset.caSt] = {statut:t.value}; enreg(); }
+    });
+    el.addEventListener('submit', ev=>{
+      const f = ev.target;
+      if(f.matches('[data-ca-af]') && edite()){ ev.preventDefault(); const d = new FormData(f);
+        const a = {id:uid(), titre:d.get('titre').trim(), type:d.get('type'), ech:d.get('ech').trim(), pilote:d.get('pilote').trim(), statut:d.get('statut')};
+        ((stock().acts[ST.sel] ||= {})[ST.an] ||= []).push(a); enreg(); }
+      else if(f.matches('[data-ca-supf]') && edite()){ ev.preventDefault(); const d = new FormData(f), u = String(d.get('url')||'').trim();
+        if(!spOk(u)){ f.querySelector('.err').textContent = 'Collez un lien SharePoint (adresse en https://….sharepoint.com/…). Dans SharePoint : « Copier le lien » sur le document.'; return; }
+        (stock().sup[f.dataset.caSupf] ||= []).push({nom:String(d.get('nom')||'').trim() || nomLien(u), url:u, date:new Date().toISOString().slice(0,10)}); enreg(); }
+    });
+  }
+  return {
+    roue: blocRoue, bloc, brancher, choisir,
+    choisirExcel: nom => { const id = EXCEL[nom]; if(id){ ST.sel = id; return true; } return false; },
+    selection: () => ST.sel, majTout,
+    enjeux: () => C13.enjeux, enjeu: id => EN[id]
+  };
+})();
+
+/* ============ Visites, voyages et réunions v2 : calendrier des rencontres (maquette de Florentin, 10/12/2026) ============
+   S.rdv = {liste:[{id, type Réunion|Visite|Voyage, themes[], titre, date, fin, heure, lieu, participants, links[{id,nom,url,date}], coms[{auteur,texte,date}], par}]}.
+   Thèmes suivis et rendez-vous déjà vus : propres à chaque utilisateur (ce navigateur). */
+const RVM = (function(){
+  const R = () => document.getElementById('rv-zone');
+  const Q = s => R().querySelector(s);
+  const ED = () => peutEditer();
+  const HID = () => ED() ? '' : 'style="display:none"';
+  const prefs = () => MQP.get();
+  const svp = () => MQP.save();
+  const sv = () => sauver('rdv');
+  const nomUtilisateur = () => (currentUser?.email || '').split('@')[0].replace(/[._]/g, ' ');
+  S.rdv ||= {liste:[]}; 
+  const ETIQ_COM = {cvto:'Commission variétale tomates', cvfr:'Commission variétale fraises', csan:'Commissions sanitaires', cagt:'Commission Agro-Tech Innovation'};
+  /* thèmes reconnus dans un texte libre (nom du document, thème saisi) */
+  const MOTS_THEMES = [['Commission variétale tomates', /variet\w*\s+tomate|cvto/], ['Commission variétale fraises', /variet\w*\s+fraise|cvfr/], ['Commissions sanitaires', /sanitaire|csan/],
+    ['Commission Agro-Tech Innovation', /agro.?tech|innovation/], ['GT Label Rouge', /label rouge/], ['GT ASP Rentabilité', /\basp\b|rentabilit/],
+    ['Goût', /\bgout\b/], ['Décarbonation', /decarbon/], ['Biodiversité / Sol vivant', /biodiversit/],
+    ['Économique', /economi/], ['IA / Serre du futur', /serre du futur|\bia\b|intelligence artificielle/], ['Eau → Climat', /climat|\beau\b/], ['Main d\'œuvre', /main d.?(oe|œ)uvre/], ['Intrants biosourcés', /intrants/], ['Déchets biosourcés', /dechets/]];
+  const themesDe = txt => { const n = norm(txt); return MOTS_THEMES.filter(([, re]) => re.test(n)).map(x => x[0]); };
+  /* rendez-vous à reprendre : calendrier des commissions (Commissions > La commission) et documents déjà datés (réunions, visites, voyages) */
+  function aReprendre(){
+    const ids = new Set(S.rdv.liste.map(r=>r.id)), out = [], base = {par:currentUser?.email||'', fin:'', heure:'', lieu:'', participants:'', coms:[]};
+    Object.entries(S.espaces?.coms || {}).forEach(([com, c])=>(c.calendrier||[]).forEach(e=>{
+      if(!e.date || !ETIQ_COM[com]) return; const id = 'esp-' + (e.id || (com + e.date)); if(ids.has(id)) return;
+      const t = String(e.type||'') + ' ' + String(e.titre||''), type = /voyage/i.test(t) ? 'Voyage' : /visite/i.test(t) ? 'Visite' : 'Réunion';
+      out.push({...base, id, type, themes:[ETIQ_COM[com]], titre:e.titre||'Rendez-vous', date:String(e.date).slice(0,10),
+        links:(e.docs||[]).filter(d=>spOk(d.url)).map(d=>({id:uid(), nom:d.nom||d.t||spName(d.url), url:d.url, date:todayISO()}))}); }));
+    (S.documents||[]).filter(d=>['reunion','visite','voyage'].includes(d.cat) && /^\d{4}-\d{2}-\d{2}/.test(String(d.date||''))).forEach(d=>{
+      const id = 'doc-' + d.id; if(ids.has(id)) return;
+      out.push({...base, id, type: d.cat==='visite' ? 'Visite' : d.cat==='voyage' ? 'Voyage' : 'Réunion', themes:themesDe([d.d, d.t, d.mots].join(' ')), titre:d.t||'Document', date:String(d.date).slice(0,10),
+        links: spOk(d.url) ? [{id:uid(), nom:nomCourt(d), url:d.url, date:todayISO()}] : [], coms: d.mots ? [{auteur:'', texte:d.mots, date:todayISO()}] : []}); });
+    return out;
+  }
+  const nomCourt = d => d.t || spName(d.url);
+  function reprendreCom(){ aReprendre().forEach(r=>S.rdv.liste.push(r)); sv(); }
+const COMS = ['Commission variétale tomates', 'Commission variétale fraises', 'Commissions sanitaires', 'Commission Agro-Tech Innovation', 'GT Label Rouge', 'GT ASP Rentabilité'];
+const TYPES = {'Réunion': '#7A1F2B', 'Visite': '#1F78A8', 'Voyage': '#E08A1E'};
+const CATS = {r: ['Réunion', 'Réunions', 'RÉUNIONS'], vi: ['Visite', 'Visites', 'VISITES'], vo: ['Voyage', 'Voyages', 'VOYAGES']};
+const MC = ['Janv', 'Févr', 'Mars', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc'];
+const MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+const pad = n => String(n).padStart(2, '0');
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const frD = (d, o = {day: 'numeric', month: 'long'}) => new Date(d + 'T12:00').toLocaleDateString('fr-FR', o);
+let V = {an: Math.min(Math.max(new Date().getFullYear(), 2025), 2030), view: 'annee', hideEmpty: false, month: null, cat: '', theme: '', q: '', sel: null, form: null, open: {r: true, v: true}};
+const thOf = r => (r.themes && r.themes.length) ? r.themes : (r.theme ? [r.theme] : []);
+const thTxt = r => thOf(r).join(' · ') || 'Sans thème';
+const catOf = t => t === 'Réunion' ? 'r' : t === 'Visite' ? 'vi' : 'vo';
+const inYear = r => r.date.slice(0, 4) === String(V.an) || (r.fin || r.date).slice(0, 4) === String(V.an);
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function matches(r, sansCat) {
+  if (V.cat && !sansCat && catOf(r.type) !== V.cat) return false;
+  if (V.theme && !(V.theme === '∅' ? !thOf(r).length : thOf(r).includes(V.theme))) return false;
+  if (V.q) { const t = norm(V.q), hay = norm([r.titre, ...thOf(r), r.type, r.lieu, r.participants, ...(r.coms || []).map(c => c.texte + ' ' + c.auteur), ...linksOf(r).map(d => d.nom)].join(' '));
+    if (!t.split(/\s+/).every(w => hay.includes(w))) return false; }
+  return true;
+}
+const yearRdv = () => S.rdv.liste.filter(inYear).sort((a, b) => (a.date + (a.heure || '')).localeCompare(b.date + (b.heure || '')));
+const docsYear = () => yearRdv().reduce((n, r) => n + linksOf(r).length, 0);
+function viewVisites() {
+  if (!V.month || +V.month.slice(0, 4) !== V.an) { const t = todayISO(); V.month = t.slice(0, 4) === String(V.an) ? t.slice(0, 7) : `${V.an}-01`; }
+  R().innerHTML = `<div class="rvhead"><div><p class="eyebrow" style="margin:0 0 6px">03 — VISITES, VOYAGES &amp; RÉUNIONS</p>
+      <h1 class="big" style="margin:0;border:0;padding:0">Le <mark>calendrier</mark> des rencontres de l'Institut</h1></div>
+    <span class="rvbadge" id="ndoc">${txtBadge()}</span></div>
+  <section class="rvfilt" aria-label="Filtres">
+    <div class="rvl"><span class="rvlab">Type</span><div class="rvtypes" id="vtypes"></div></div>
+    <div class="rvl rvl2"><span class="rvlab">Recherche</span><form class="vsearch" id="vs"><input class="in" id="vq" type="search" value="${h(V.q)}" placeholder="Rechercher dans les réunions, visites, voyages et rapports BI" aria-label="Rechercher"><button class="btn p" type="submit">Rechercher</button></form></div>
+    <div class="rvl"><span class="rvlab">Année</span><div class="rvyears" role="group" aria-label="Année">${C13.years.map(y => `<button data-yr="${y}" class="${y === V.an ? 'on' : ''}">${y}</button>`).join('')}</div></div>
+    <div class="rvl"><span class="rvlab">Thème</span><div class="rvth" id="vside"></div></div>
+  </section>
+  <div id="valert"></div>${ED() && aReprendre().length ? `<div class="rvrep"><button class="btn p" id="rvrep">Reprendre ${aReprendre().length} rendez-vous déjà saisis</button> <span class="sm">Calendrier des commissions et documents datés : ils sont copiés ici, les originaux restent à leur place.</span></div>` : ''}
+  <div id="vfrise"></div><section class="card" id="vcal"></section><div id="vdet"></div><section class="sec" id="vlist"></section>`;
+  R().querySelectorAll('[data-yr]').forEach(x => x.onclick = () => { V.an = +x.dataset.yr; V.month = `${V.an}-${V.month.slice(5, 7)}`; V.sel = null; V.form = null; viewVisites(); });
+  if (Q('#rvrep')) Q('#rvrep').onclick = () => { reprendreCom(); viewVisites(); };
+  Q('#vs').onsubmit = e => { e.preventDefault(); V.q = Q('#vq').value.trim(); renderV(); };
+  Q('#vq').oninput = e => { if (!e.target.value) { V.q = ''; renderV(); } };
+  renderV();
+}
+function bindFact() { Q('#fclose').onclick = () => { V.theme = ''; V.cat = ''; renderV(); }; Q('#ffol').onclick = () => toggleFollow(V.theme); Q('#fics').onclick = () => downloadIcs(V.theme); }
+const linksOf = r => r.links || [];
+const spOk = u => /^https:\/\/[\w.-]+\.sharepoint\.com\//i.test(String(u || '').trim());
+const spName = u => { try { const p = decodeURIComponent(new URL(u).pathname.split('/').filter(Boolean).pop() || ''); return p.replace(/\.[a-z0-9]{2,5}$/i, '') || 'Document SharePoint'; } catch (e) { return 'Document SharePoint'; } };
+const SPERR = 'Collez un lien SharePoint (adresse en https://….sharepoint.com/…). Dans SharePoint : « Copier le lien » sur le document.';
+const isoWeek = ds => { const d = new Date(ds + 'T12:00'); d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7); const w1 = new Date(d.getFullYear(), 0, 4); return 1 + Math.round(((d - w1) / 864e5 - 3 + (w1.getDay() + 6) % 7) / 7); };
+function renderFrise() {
+  const el = Q('#vfrise'); if (!el) return;
+  if (!V.theme) { el.innerHTML = ''; return; }
+  const l = yearRdv().filter(r => matches(r)), nm = V.theme === '∅' ? 'Sans thème' : V.theme;
+  const head = `<div class="fhead"><div><p class="eyebrow" style="margin:0">FRISE ${V.an}${V.cat ? ' · ' + CATS[V.cat][2] : ''}</p><h2>Animation ${h(nm)} ${V.an}</h2></div><div class="fact"><button class="btn ${prefs().follow.includes(V.theme) ? 'p' : ''}" id="ffol" aria-pressed="${prefs().follow.includes(V.theme)}">${prefs().follow.includes(V.theme) ? '🔔 Thème suivi' : '🔔 Suivre ce thème'}</button><button class="btn" id="fics" title="Fichier agenda avec rappels à J-7 et J-1">📅 Ajouter à mon agenda</button><button class="x" id="fclose" aria-label="Fermer la frise">✕</button></div></div>`;
+  if (!l.length) { el.innerHTML = `<section class="card frise">${head}<div class="empty">Aucun rendez-vous sur ce thème en ${V.an}.</div></section>`; bindFact(); return; }
+  const clampY = ds => ds.slice(0, 4) < String(V.an) ? `${V.an}-01-01` : ds.slice(0, 4) > String(V.an) ? `${V.an}-12-31` : ds;
+  let m0 = Math.min(...l.map(r => +clampY(r.date).slice(5, 7))), m1 = Math.max(...l.map(r => +clampY(r.fin || r.date).slice(5, 7)));
+  while (m1 - m0 < 5) { if (m1 < 12) m1++; if (m1 - m0 < 5 && m0 > 1) m0--; }
+  const nM = m1 - m0 + 1, pos = ds => { ds = clampY(ds); const m = +ds.slice(5, 7), d = +ds.slice(8, 10), nd = new Date(V.an, m, 0).getDate(); return ((m - m0) + (d - .5) / nd) / nM * 100; };
+  const W = Math.max(el.clientWidth - 48, 760), BW = nM > 8 ? 176 : 206, GAP = 26, LH = 19;
+  const wk = r => { const w1 = isoWeek(r.date), w2 = r.fin ? isoWeek(r.fin) : w1, d1 = new Date(r.date + 'T12:00'), d2 = r.fin ? new Date(r.fin + 'T12:00') : null;
+    const dd = d2 ? (d1.getMonth() === d2.getMonth() ? `${d1.getDate()}-${d2.getDate()} ${MOIS[d1.getMonth()].toLowerCase()}` : `${frD(r.date)} - ${frD(r.fin)}`) : frD(r.date);
+    return `Semaine ${w1}${w2 !== w1 ? '-' + w2 : ''} (${dd})`; };
+  /* un encadré par mois : seul -> encadré classique ; plusieurs -> encadré listant les rendez-vous du mois */
+  const byM = {}; l.forEach(r => { const m = +clampY(r.date).slice(5, 7); (byM[m] = byM[m] || []).push(r); });
+  const groups = Object.keys(byM).map(Number).sort((a, b) => a - b).map(m => { const rs = byM[m];
+    const x = rs.length === 1 ? (rs[0].fin ? (pos(rs[0].date) + pos(rs[0].fin)) / 2 : pos(rs[0].date)) : (m - m0 + .5) / nM * 100;
+    return {m, rs, x, h: rs.length === 1 ? 92 : 44 + rs.length * 29}; });
+  const placed = {up: [], dn: []};
+  groups.forEach((g, i) => { const px = g.x / 100 * W, L = Math.max(0, Math.min(W - BW, px - BW / 2)), R = L + BW + 10;
+    const fit = side => { let o = GAP; for (let t = 0; t < 40; t++) { const hit = placed[side].find(p => !(R <= p.L || L >= p.R) && !(o + g.h + 14 <= p.o || o >= p.o + p.h + 14)); if (!hit) return o; o = hit.o + hit.h + 14; } return o; };
+    const pref = i % 2 ? 'dn' : 'up', alt = pref === 'up' ? 'dn' : 'up', op = fit(pref), oa = fit(alt), side = oa + 20 < op ? alt : pref, o = side === pref ? op : oa;
+    Object.assign(g, {side, o, L}); placed[side].push({L, R, o, h: g.h}); });
+  const ext = side => Math.max(0, ...placed[side].map(p => p.o + p.h));
+  const top = 16 + ext('up'), BAND = 92, H = top + BAND + ext('dn') + 16;
+  const boxes = groups.map(g => { const multi = g.rs.length > 1, c = multi ? 'var(--bxd)' : TYPES[g.rs[0].type];
+    const bt = g.side === 'up' ? top - g.o - g.h : top + BAND + g.o;
+    const y1 = g.side === 'up' ? bt + g.h : top + BAND, y2 = g.side === 'up' ? top : bt;
+    const inner = multi ? `<b class="fgh">${MOIS[g.m - 1]} (${g.rs.length} rendez-vous)</b>${g.rs.map(r => `<button class="fli ${V.sel === r.id ? 'sel' : ''}" data-ev="${r.id}" style="--c:${TYPES[r.type]}" title="${h(wk(r) + ' : ' + r.titre)}"><em>S${isoWeek(r.date)}</em> ${h(r.titre)}</button>`).join('')}`
+      : `<button class="fone" data-ev="${g.rs[0].id}" title="${h(g.rs[0].type + ' · ' + g.rs[0].titre + (g.rs[0].lieu ? ' · ' + g.rs[0].lieu : ''))}"><b>${h(wk(g.rs[0]))} :</b><span>${h(g.rs[0].titre)}</span></button>`;
+    return `<span class="fl" style="left:${g.x}%;top:${y1}px;height:${y2 - y1}px;--c:${c}" data-side="${g.side}"></span>
+      <div class="fbox ${multi ? 'multi' : ''} ${!multi && V.sel === g.rs[0].id ? 'sel' : ''}" style="left:${g.L / W * 100}%;top:${bt}px;width:${BW}px;height:${g.h}px;--c:${c}">${inner}</div>`; }).join('');
+  const td = todayISO(), now = td.slice(0, 4) === String(V.an) && +td.slice(5, 7) >= m0 && +td.slice(5, 7) <= m1 ? `<span class="fnow" style="left:${pos(td)}%;top:${top}px;height:${BAND + 4}px"><i>Aujourd'hui</i></span>` : '';
+  el.innerHTML = `<section class="card frise">${head}
+    <div class="legend" style="margin:0 0 4px">${Object.entries(TYPES).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('')}<span class="mute">· cliquez sur un encadré pour ouvrir le rendez-vous</span></div>
+    <div class="fscroll"><div class="fz" style="height:${H}px;min-width:${W}px">
+      <div class="fband" style="top:${top}px;height:${BAND}px"><span class="farrow"></span>${Array.from({length: nM}, (_, i) => `<span class="fm">${nM > 8 ? MC[m0 - 1 + i] : MOIS[m0 - 1 + i]}</span>`).join('')}</div>${now}${boxes}</div></div></section>`;
+  bindFact();
+  el.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => { V.sel = b.dataset.ev; V.form = null; renderFrise(); renderCal(); renderDet(); renderList(); Q('#vdet').scrollIntoView({behavior: 'smooth', block: 'nearest'}); });
+}
+addEventListener('resize', () => { if (V.theme && Q('#vfrise')) renderFrise(); });
+prefs().follow = prefs().follow || [];
+const icsEsc = t => String(t || '').replace(/[\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+function downloadIcs(theme) {
+  const l = S.rdv.liste.filter(r => theme === '∅' ? !thOf(r).length : thOf(r).includes(theme)), st = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const ev = l.map(r => { const d = r.date.replace(/-/g, ''), nd = n => { const x = new Date(n + 'T12:00'); x.setDate(x.getDate() + 1); return x.toISOString().slice(0, 10).replace(/-/g, ''); };
+    const when = r.heure && !r.fin ? `DTSTART:${d}T${r.heure.replace(':', '')}00\r\nDURATION:PT2H` : `DTSTART;VALUE=DATE:${d}\r\nDTEND;VALUE=DATE:${nd(r.fin || r.date)}`;
+    return `BEGIN:VEVENT\r\nUID:${r.id}@institut-technique-rougeline\r\nDTSTAMP:${st}\r\n${when}\r\nSUMMARY:${icsEsc(r.type + ' – ' + r.titre)}\r\nLOCATION:${icsEsc(r.lieu)}\r\nDESCRIPTION:${icsEsc('Thèmes : ' + thTxt(r) + (r.participants ? '\nParticipants : ' + r.participants : ''))}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${icsEsc(r.titre)}\r\nTRIGGER:-P7D\r\nEND:VALARM\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${icsEsc(r.titre)}\r\nTRIGGER:-P1D\r\nEND:VALARM\r\nEND:VEVENT`; }).join('\r\n');
+  const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Rougeline//Institut Technique//FR\r\nX-WR-CALNAME:${icsEsc('Institut Technique – ' + theme)}\r\n${ev}\r\nEND:VCALENDAR\r\n`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type: 'text/calendar'}));
+  a.download = `Institut_Technique_${theme.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '_')}.ics`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function toggleFollow(t) { const i = prefs().follow.indexOf(t); if (i < 0) prefs().follow.push(t); else prefs().follow.splice(i, 1); svp(); renderV(); }
+function renderAlerts() {
+  const el = Q('#valert'); if (!el) return;
+  if (!prefs().follow.length) { el.innerHTML = `<p class="sm mute" style="margin:0 0 12px">🔔 Cliquez sur un thème puis sur « Suivre ce thème » pour être alerté de ses rendez-vous.</p>`; return; }
+  const td = todayISO(), lim = new Date(td + 'T12:00'); lim.setDate(lim.getDate() + 30); const li = lim.toISOString().slice(0, 10);
+  const seen = prefs().seen || {}, l = S.rdv.liste.filter(r => (r.fin || r.date) >= td && r.date <= li && thOf(r).some(t => prefs().follow.includes(t))).sort((a, b) => a.date.localeCompare(b.date));
+  const nouv = S.rdv.liste.filter(r => !seen[r.id] && (r.fin || r.date) >= td && thOf(r).some(t => prefs().follow.includes(t)) && r.date > li);
+  const days = r => { const n = Math.round((new Date(r.date + 'T12:00') - new Date(td + 'T12:00')) / 864e5); return n <= 0 ? "aujourd'hui" : n === 1 ? 'demain' : `dans ${n} j`; };
+  el.innerHTML = `<section class="valert"><div class="vah"><b>🔔 Mes alertes</b><span class="sm">Thèmes suivis : ${prefs().follow.map(t => `<button class="ftag" data-unf="${h(t)}" title="Ne plus suivre">${h(t === '∅' ? 'Sans thème' : t)} ✕</button>`).join(' ')}</span></div>
+    ${l.length ? `<ul>${l.map(r => `<li><button data-go="${r.id}" style="--c:${TYPES[r.type]}"><em>${days(r)}</em> ${h(frD(r.date))} · <b>${h(r.titre)}</b> <span class="mute">(${h(r.type)}${r.lieu ? ' · ' + h(r.lieu) : ''})</span></button></li>`).join('')}</ul>` : `<p class="sm" style="margin:4px 0 0">Aucun rendez-vous des thèmes suivis dans les 30 prochains jours.</p>`}
+    ${nouv.length ? `<p class="sm" style="margin:6px 0 0">Plus tard : ${nouv.length} rendez-vous planifié(s) sur vos thèmes. <button class="lk" id="seenall">Marquer comme vus</button></p>` : ''}</section>`;
+  el.querySelectorAll('[data-unf]').forEach(b => b.onclick = () => toggleFollow(b.dataset.unf));
+  el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const r = S.rdv.liste.find(x => x.id === b.dataset.go); prefs().seen = {...(prefs().seen || {}), [r.id]: 1}; svp(); if (r.date.slice(0, 4) !== String(V.an)) { V.an = +r.date.slice(0, 4); } V.sel = r.id; V.form = null; V.month = r.date.slice(0, 7); viewVisites(); Q('#vdet').scrollIntoView({behavior: 'smooth', block: 'nearest'}); });
+  const sa = Q('#seenall'); if (sa) sa.onclick = () => { prefs().seen = {...(prefs().seen || {})}; nouv.forEach(r => prefs().seen[r.id] = 1); svp(); renderAlerts(); };
+}
+const txtBadge = () => { const a = yearRdv().length, d = docsYear(); return `${a} rendez-vous · ${d} document${d > 1 ? 's' : ''}`; };
+function renderV() { renderAlerts(); renderSide(); renderFrise(); renderCal(); renderDet(); renderList(); const n = Q('#ndoc'); if (n) n.textContent = txtBadge(); }
+function renderSide() {
+  const baseTexte = yearRdv().filter(r => { const t = V.theme; V.theme = ''; const ok = matches(r, true); V.theme = t; return ok; });
+  const nb = k => baseTexte.filter(r => !k || catOf(r.type) === k).length;
+  Q('#vtypes').innerHTML = `<button class="rvt all ${V.cat ? '' : 'on'}" data-cat=""><b>${nb('')}</b><span>Toutes</span></button>` + Object.entries(CATS).map(([k, [t, pl]]) => `<button class="rvt ${V.cat === k ? 'on' : ''}" data-cat="${k}" style="--c:${TYPES[t]}"><i></i><b>${nb(k)}</b><span>${pl}</span></button>`).join('');
+  const th = {}; baseTexte.filter(r => !V.cat || catOf(r.type) === V.cat).forEach(r => (thOf(r).length ? thOf(r) : ['∅']).forEach(t => th[t] = (th[t] || 0) + 1));
+  const c = V.cat ? TYPES[CATS[V.cat][0]] : 'var(--bx)';
+  const el = Q('#vside'); el.style.setProperty('--c', c);
+  el.innerHTML = `<button class="vth ${V.theme ? '' : 'on'}" data-t=""><span>Tous les thèmes</span></button>` + (Object.keys(th).length ? Object.entries(th).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<button class="vth ${V.theme === t ? 'on' : ''}" data-t="${h(t)}"><span>${prefs().follow.includes(t) ? '🔔 ' : ''}${h(t === '∅' ? 'Sans thème' : t)}</span><b>${n}</b></button>`).join('') : '<span class="sm mute">Aucun rendez-vous saisi pour cette sélection.</span>');
+  Q('#vtypes').querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { V.cat = V.cat === b.dataset.cat ? '' : b.dataset.cat; V.theme = ''; renderV(); });
+  el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { V.theme = V.theme === b.dataset.t ? '' : b.dataset.t; renderV(); if (V.theme) Q('#vfrise').scrollIntoView({behavior: 'smooth', block: 'start'}); });
+}
+function renderCal() {
+  const [y, m] = V.month.split('-').map(Number), first = new Date(y, m - 1, 1), lead = (first.getDay() + 6) % 7, nd = new Date(y, m, 0).getDate(), td = todayISO();
+  const ev = S.rdv.liste.filter(r => matches(r));
+  const on = ds => ev.filter(r => r.date <= ds && (r.fin || r.date) >= ds);
+  let g = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].map(d => `<div class="dow">${d}</div>`).join('') + '<div class="day out"></div>'.repeat(lead);
+  for (let i = 1; i <= nd; i++) { const ds = `${V.month}-${pad(i)}`, es = on(ds);
+    g += `<div class="day ${ds === td ? 'today' : ''}" data-d="${ds}"><button class="dn" data-new="${ds}" title="Planifier le ${frD(ds)}" aria-label="Planifier un rendez-vous le ${frD(ds)}">${i}</button>
+      ${es.slice(0, 3).map(r => `<button class="ev ${V.sel === r.id ? 'sel' : ''}" data-ev="${r.id}" style="--c:${TYPES[r.type]}">${r.heure && r.date === ds ? `<i>${h(r.heure)}</i> ` : ''}${h(r.titre)}</button>`).join('')}${es.length > 3 ? `<span class="more">+${es.length - 3}</span>` : ''}</div>`; }
+  const mm = (k, i) => `<option value="${V.an}-${pad(i + 1)}" ${V.month === `${V.an}-${pad(i + 1)}` ? 'selected' : ''}>${k}</option>`;
+  const counts = MOIS.map((_, i) => ev.filter(r => r.date.slice(0, 7) === `${V.an}-${pad(i + 1)}`).length);
+  const el = Q('#vcal');
+  const tog = `<div class="vtog" role="group" aria-label="Vue"><button class="${V.view === 'annee' ? 'on' : ''}" data-view="annee">Année</button><button class="${V.view === 'mois' ? 'on' : ''}" data-view="mois">Mois</button></div>`;
+  if (V.view === 'annee') { renderYearView(el, ev, tog); return; }
+  el.innerHTML = `<div class="calh">${tog}<div class="calnav"><button class="btn" id="cp" aria-label="Mois précédent" ${m === 1 ? 'disabled' : ''}>‹</button><select class="in" id="cm" aria-label="Mois">${MOIS.map(mm).join('')}</select><button class="btn" id="cn" aria-label="Mois suivant" ${m === 12 ? 'disabled' : ''}>›</button></div>
+    <div class="legend" style="margin:0">${Object.entries(TYPES).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('')}</div>
+    ${ED() ? '<button class="btn p" id="cnew">+ Planifier un rendez-vous</button>' : ''}</div>
+    <div class="mstrip">${MOIS.map((k, i) => `<button class="${V.month === `${V.an}-${pad(i + 1)}` ? 'on' : ''}" data-m="${V.an}-${pad(i + 1)}">${MC[i]}${counts[i] ? `<b>${counts[i]}</b>` : ''}</button>`).join('')}</div>
+    <div class="calgrid">${g}</div><p class="sm mute" style="margin:8px 0 0">Cliquez sur un numéro de jour pour planifier, sur un rendez-vous pour voir ses supports et commentaires.</p>`;
+  bindTog(el);
+  const go = v => { V.month = v; renderCal(); };
+  Q('#cp').onclick = () => go(`${V.an}-${pad(m - 1)}`); Q('#cn').onclick = () => go(`${V.an}-${pad(m + 1)}`);
+  Q('#cm').onchange = e => go(e.target.value);
+  el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => go(b.dataset.m));
+  if (Q('#cnew')) Q('#cnew').onclick = () => openForm({date: V.month === todayISO().slice(0, 7) ? todayISO() : `${V.month}-01`});
+  el.querySelectorAll('[data-new]').forEach(b => b.onclick = () => { if (ED()) openForm({date: b.dataset.new}); });
+  el.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => { V.sel = b.dataset.ev; V.form = null; renderCal(); renderDet(); renderList(); Q('#vdet').scrollIntoView({behavior: 'smooth', block: 'nearest'}); });
+}
+function bindTog(el) { el.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { V.view = b.dataset.view; renderCal(); }); }
+function renderYearView(el, ev, tog) {
+  const yr = ev.filter(inYear), td = todayISO();
+  const rows = [['Commissions et groupes de travail', COMS], ["Enjeux de l'Institut", C13.enjeux.map(e => e.nom)]];
+  const other = [...new Set(yr.flatMap(thOf).filter(t => t && !COMS.includes(t) && !C13.enjeux.some(e => e.nom === t)))];
+  if (yr.some(r => !thOf(r).length) || other.length) rows.push(['Autres', [...other, '∅']]);
+  const monthsOf = r => { const a = r.date.slice(0, 4) < String(V.an) ? 1 : +r.date.slice(5, 7), b = (r.fin || r.date).slice(0, 4) > String(V.an) ? 12 : +(r.fin || r.date).slice(5, 7); return Array.from({length: b - a + 1}, (_, i) => a + i); };
+  const cur = td.slice(0, 4) === String(V.an) ? +td.slice(5, 7) : 0;
+  let body = '';
+  for (const [g, th] of rows) {
+    const lines = th.map(t => { const l = yr.filter(r => t === '∅' ? !thOf(r).length : thOf(r).includes(t)); if (V.hideEmpty && !l.length) return '';
+      const cells = MC.map((_, i) => { const es = l.filter(r => monthsOf(r).includes(i + 1));
+        return `<td class="${i + 1 === cur ? 'cur' : ''}">${es.map(r => `<button class="yd ${V.sel === r.id ? 'sel' : ''}" data-ev="${r.id}" style="--c:${TYPES[r.type]}" title="${h(r.type + ' · ' + frD(r.date) + ' · ' + r.titre)}" aria-label="${h(r.type + ' : ' + r.titre + ', ' + frD(r.date))}">${new Date(r.date + 'T12:00').getDate()}</button>`).join('')}</td>`; }).join('');
+      return `<tr class="${l.length ? '' : 'vide'}"><th scope="row"><button class="ylab" data-th="${h(t)}">${h(t === '∅' ? 'Sans thème' : t)}</button><b>${l.length || ''}</b></th>${cells}</tr>`; }).join('');
+    if (lines) body += `<tr class="yg"><th colspan="13">${h(g)}</th></tr>${lines}`;
+  }
+  el.innerHTML = `<div class="calh">${tog}<span class="sm mute">${yr.length} rendez-vous en ${V.an} · le chiffre dans chaque pastille est le jour du mois</span>
+    <label class="sm" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="hide" ${V.hideEmpty ? 'checked' : ''}> Masquer les thèmes sans rendez-vous</label>
+    ${ED() ? '<button class="btn p" id="cnew">+ Planifier un rendez-vous</button>' : ''}</div>
+    <div class="legend" style="margin:0 0 8px">${Object.entries(TYPES).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('')}</div>
+    <div class="ywrap"><table class="ytab"><thead><tr><th scope="col">Thème</th>${MC.map((m, i) => `<th scope="col"><button class="ym" data-m="${V.an}-${pad(i + 1)}" title="Voir ${MOIS[i]}">${m}</button></th>`).join('')}</tr></thead><tbody>${body || '<tr><td colspan="13" class="empty">Aucun rendez-vous.</td></tr>'}</tbody></table></div>
+    <p class="sm mute" style="margin:8px 0 0">Cliquez sur une pastille pour ouvrir le rendez-vous, sur un mois pour passer en vue mensuelle, sur un thème pour filtrer.</p>`;
+  bindTog(el);
+  Q('#hide').onchange = e => { V.hideEmpty = e.target.checked; renderCal(); };
+  if (Q('#cnew')) Q('#cnew').onclick = () => openForm({date: td.slice(0, 4) === String(V.an) ? td : `${V.an}-01-01`});
+  el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { V.month = b.dataset.m; V.view = 'mois'; renderCal(); });
+  el.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { const t = b.dataset.th; if (V.theme === t) { V.theme = ''; V.cat = ''; } else { V.theme = t; V.cat = ''; } renderV(); if (V.theme) Q('#vfrise').scrollIntoView({behavior: 'smooth', block: 'start'}); });
+  el.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => { V.sel = b.dataset.ev; V.form = null; renderCal(); renderDet(); renderList(); Q('#vdet').scrollIntoView({behavior: 'smooth', block: 'nearest'}); });
+}
+function openForm(init) { V.form = init; V.sel = null; renderCal(); renderDet(); Q('#vdet').scrollIntoView({behavior: 'smooth', block: 'nearest'}); }
+const themeChecks = cur => { const ck = t => `<label class="tck"><input type="checkbox" name="themes" value="${h(t)}" ${cur.includes(t) ? 'checked' : ''}><span>${h(t)}</span></label>`;
+  return `<fieldset class="tset full"><legend>Thématiques <span class="mute">(plusieurs choix possibles)</span></legend><p class="tg">Commissions et groupes de travail</p><div class="tgrid">${COMS.map(ck).join('')}</div>
+  <p class="tg">Enjeux de l'Institut</p><div class="tgrid">${C13.enjeux.map(e => ck(e.nom)).join('')}</div></fieldset>`; };
+function renderDet() {
+  const el = Q('#vdet'); if (!el) return;
+  if (V.form) { const f = V.form;
+    el.innerHTML = `<section class="card vdet"><div class="sech" style="margin:0 0 10px"><h2 style="font-size:20px">${f.id ? 'Modifier le rendez-vous' : 'Planifier un rendez-vous'}</h2><button class="x" id="fx" aria-label="Fermer">✕</button></div>
+      <form id="rf" class="rf"><label>Type<select class="in" name="type">${Object.keys(TYPES).map(t => `<option ${f.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+        
+        ${themeChecks(f.id ? thOf(f) : (f.themes || []))}<label class="full">Intitulé<input class="in" name="titre" required value="${h(f.titre || '')}" placeholder="Ex. Commission variétale tomates de printemps"></label>
+        <label>Date<input class="in" type="date" name="date" required value="${h(f.date)}"></label><label>Fin (voyage sur plusieurs jours)<input class="in" type="date" name="fin" value="${h(f.fin || '')}"></label>
+        <label>Heure<input class="in" type="time" name="heure" value="${h(f.heure || '')}"></label><label>Lieu<input class="in" name="lieu" value="${h(f.lieu || '')}" placeholder="Site, exploitation, visio…"></label>
+        <label class="full">Participants<input class="in" name="participants" value="${h(f.participants || '')}" placeholder="Noms ou structures"></label>
+        ${f.id ? '' : `<label class="full">Commentaire (facultatif)<textarea class="in" name="com" rows="2" placeholder="Ordre du jour, objectif de la visite…"></textarea></label>
+        <label>Support : nom (facultatif)<input class="in" name="lnom" placeholder="Ex. Ordre du jour"></label><label>Support : lien SharePoint (facultatif)<input class="in" name="lurl" type="url" placeholder="https://rougeline.sharepoint.com/…"></label><p class="sm err full" id="rferr" role="alert"></p>`}
+        <button class="btn p full" type="submit" style="justify-content:center">${f.id ? 'Enregistrer' : 'Ajouter au calendrier'}</button></form></section>`;
+    Q('#fx').onclick = () => { V.form = null; renderDet(); };
+    Q('#rf').onsubmit = async e => { e.preventDefault(); const d = new FormData(e.target);
+      const o = {type: d.get('type'), themes: d.getAll('themes'), theme: undefined, titre: d.get('titre').trim(), date: d.get('date'), fin: d.get('fin') && d.get('fin') > d.get('date') ? d.get('fin') : '', heure: d.get('heure'), lieu: d.get('lieu').trim(), participants: d.get('participants').trim()};
+      if (f.id) Object.assign(S.rdv.liste.find(r => r.id === f.id), o);
+      else { const u = (d.get('lurl') || '').trim(); if (u && !spOk(u)) { Q('#rferr').textContent = SPERR; return; }
+        const r = {id: uid(), par: currentUser?.email || '', ...o, coms: [], links: u ? [{id: uid(), nom: (d.get('lnom') || '').trim() || spName(u), url: u, date: todayISO()}] : []}; const c = (d.get('com') || '').trim(); if (c) r.coms.push({auteur: '', texte: c, date: todayISO()}); S.rdv.liste.push(r); f.id = r.id; }
+      sv(); V.sel = f.id; V.form = null; if (o.date.slice(0, 4) === String(V.an)) V.month = o.date.slice(0, 7); renderV(); };
+    return; }
+  const r = S.rdv.liste.find(x => x.id === V.sel); if (!r) { el.innerHTML = ''; return; }
+  const ds = linksOf(r);
+  el.innerHTML = `<section class="card vdet" style="border-left:5px solid ${TYPES[r.type]}"><div class="sech" style="margin:0 0 6px"><div><span class="etype" style="background:${TYPES[r.type]};margin:0">${h(r.type.toUpperCase())}</span> <span class="sm mute">${h(thTxt(r))}</span></div><button class="x" id="dx" aria-label="Fermer">✕</button></div>
+    <h2 style="font-size:24px;color:var(--bx)">${h(r.titre)}</h2>
+    <p class="sm" style="margin:6px 0 12px">${r.fin ? `Du ${h(frD(r.date))} au ${h(frD(r.fin, {day: 'numeric', month: 'long', year: 'numeric'}))}` : h(frD(r.date, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}))}${r.heure ? ' · ' + h(r.heure) : ''}${r.lieu ? ' · ' + h(r.lieu) : ''}${r.participants ? `<br><span class="mute">Participants : ${h(r.participants)}</span>` : ''}</p>
+    <div class="g2v"><div><h3>Supports <span class="mute sm">(${ds.length})</span></h3>
+      ${ds.length ? `<ul class="docs-l">${ds.map(d => `<li><a href="${h(d.url)}" target="_blank" rel="noopener noreferrer" title="${h(d.url)}">🔗 ${h(d.nom)}</a><span class="sm mute">SharePoint</span><button class="x" ${HID()} data-dl="${h(d.id)}" aria-label="Retirer ${h(d.nom)}">✕</button></li>`).join('')}</ul>` : '<p class="sm mute">Aucun support pour l\'instant.</p>'}
+      <form id="lkf" class="lkf" ${HID()}><p class="sm" style="margin:0;font-weight:700;color:var(--bx)">Ajouter un lien SharePoint</p><input class="in" name="nom" placeholder="Nom (ex. Compte rendu, rapport BI)"><input class="in" name="url" type="url" required placeholder="https://rougeline.sharepoint.com/…"><p class="sm err" id="lkerr" role="alert"></p><button class="btn p" type="submit" style="justify-content:center">Ajouter le lien</button></form></div>
+    <div><h3>Commentaires <span class="mute sm">(${r.coms.length})</span></h3>
+      ${r.coms.map((c, i) => `<div class="vcom"><p class="sm" style="margin:0"><b>${h(c.auteur || 'Sans nom')}</b> <span class="mute">· ${h(frD(c.date, {day: 'numeric', month: 'short'}))}</span> <button class="x" ${HID()} data-dc="${i}" aria-label="Supprimer le commentaire">✕</button></p><p class="sm" style="margin:2px 0 0">${h(c.texte)}</p></div>`).join('')}
+      <form id="cfv" class="evf" style="margin-top:8px;${ED() ? '' : 'display:none'}"><input class="in" name="auteur" placeholder="Votre nom" value="${h(nomUtilisateur())}"><textarea class="in full" name="texte" rows="2" required placeholder="Ajouter un commentaire"></textarea><button class="btn p full" type="submit" style="justify-content:center">Commenter</button></form></div></div>
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="ded" ${HID()}>Modifier</button><button class="btn" id="ddel" style="border-color:var(--rup);color:var(--rup);${ED() ? '' : 'display:none'}">Supprimer</button></div></section>`;
+  Q('#dx').onclick = () => { V.sel = null; renderCal(); renderDet(); renderList(); };
+  Q('#lkf').onsubmit = e => { e.preventDefault(); const d = new FormData(e.target), u = d.get('url').trim();
+    if (!spOk(u)) { Q('#lkerr').textContent = SPERR; return; }
+    r.links = [...linksOf(r), {id: uid(), nom: d.get('nom').trim() || spName(u), url: u, date: todayISO()}]; sv(); renderV(); };
+  el.querySelectorAll('[data-dl]').forEach(x => x.onclick = () => { r.links = linksOf(r).filter(d => d.id !== x.dataset.dl); sv(); renderV(); });
+  el.querySelectorAll('[data-dc]').forEach(x => x.onclick = () => { r.coms.splice(+x.dataset.dc, 1); sv(); renderDet(); });
+  Q('#cfv').onsubmit = e => { e.preventDefault(); const d = new FormData(e.target); r.coms.push({auteur: d.get('auteur').trim(), texte: d.get('texte').trim(), date: todayISO()}); sv(); renderDet(); renderList(); };
+  Q('#ded').onclick = () => openForm({...r});
+  Q('#ddel').onclick = () => { if (!Q('#ddel').dataset.ok) { const b = Q('#ddel'); b.dataset.ok = 1; b.textContent = 'Confirmer la suppression'; return; }
+    S.rdv.liste = S.rdv.liste.filter(x => x.id !== r.id); sv(); V.sel = null; renderV(); };
+}
+function renderList() {
+  const l = yearRdv().filter(r => matches(r));
+  const f = [V.cat ? CATS[V.cat][1] : '', V.theme === '∅' ? 'Sans thème' : V.theme, V.q ? `« ${V.q} »` : ''].filter(Boolean).join(' · ');
+  Q('#vlist').innerHTML = `<div class="sech"><h2>Rendez-vous ${V.an}</h2><span class="mute sm">${l.length} rendez-vous${f ? ' · filtre : ' + h(f) : ''}</span></div>
+    ${l.length ? `<div class="acts">${l.map(r => { const nd = linksOf(r).length;
+      return `<button class="act vrow ${V.sel === r.id ? 'on' : ''}" data-ev="${r.id}" style="--c:${TYPES[r.type]}"><span class="vdate"><b>${new Date(r.date + 'T12:00').getDate()}</b>${MC[+r.date.slice(5, 7) - 1]}</span>
+        <span><h4>${h(r.titre)}</h4><p>${h(r.type)} · ${h(thTxt(r))}${r.lieu ? ' · ' + h(r.lieu) : ''}</p></span><span class="sm mute" style="white-space:nowrap">${nd ? `🔗 ${nd}` : ''} ${r.coms.length ? `💬 ${r.coms.length}` : ''}</span></button>`; }).join('')}</div>`
+      : `<div class="empty">${S.rdv.liste.length ? 'Aucun rendez-vous ne correspond.' : 'Aucun rendez-vous pour l\'instant : planifiez-en un depuis le calendrier.'}</div>`}`;
+  R().querySelectorAll('#vlist [data-ev]').forEach(b => b.onclick = () => { const r = S.rdv.liste.find(x => x.id === b.dataset.ev); V.sel = r.id; V.form = null; V.month = r.date.slice(0, 7); renderCal(); renderDet(); renderList(); Q('#vdet').scrollIntoView({behavior: 'smooth', block: 'nearest'}); });
+}
+  function ouvrir(id){
+    const r = S.rdv.liste.find(x=>x.id===id); if(!r) return;
+    V.an = +r.date.slice(0,4); V.sel = r.id; V.month = r.date.slice(0,7); V.view = 'mois'; V.form = null;
+  }
+  function suiteTheme(t){ V.theme = t; V.cat = ''; }
+  return {vue: viewVisites, ouvrir, suiteTheme, prochains: th => { const td = todayISO(); return S.rdv.liste.filter(r => (r.fin||r.date) >= td && thOf(r).includes(th)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3); },
+          fr: frD, themesCom: COMS, norm, themeChecks, themesDe};
+})();
+
+/* ============ Applis, agents et BI : les outils de l'Institut, par thème (maquette de Florentin, 10/12/2026) ============
+   S.outils = {liste:[{id, type Application|Agent IA|Rapport BI|Autre rapport, statut En service|Pilote|En projet|Arrêté, nom, desc, url, resp, maj, themes[], publics[], par}]}.
+   L'onglet référence les outils et donne leur lien ; les droits d'accès restent gérés dans Power BI, SharePoint ou l'outil lui-même. Favoris : propres à chaque utilisateur. */
+const OUM = (function(){
+  const R = () => document.getElementById('ou-zone');
+  const Q = s => R().querySelector(s);
+  const ED = () => peutEditer();
+  const prefs = () => MQP.get();
+  const svp = () => MQP.save();
+  const sv = () => sauver('outils');
+  S.outils ||= {liste:[]};
+  /* rapports BI et applications déjà référencés dans « Documents » : repris comme outils (une seule fois chacun) */
+  function aReprendreOutils(){
+    const ids = new Set(S.outils.liste.map(x=>x.id)), vus = new Set();
+    return (S.documents||[]).filter(d=>d.cat==='bi' && d.t && /^https:\/\//i.test(String(d.url||'')) && !ids.has('doc-'+d.id)).filter(d=>{ const k = d.t + '|' + d.url; if(vus.has(k)) return false; vus.add(k); return true; });
+  }
+  function reprendreOutils(){
+    aReprendreOutils().forEach(d=>S.outils.liste.push({id:'doc-'+d.id, type:/^app/i.test(String(d.f||'')) ? 'Application' : 'Rapport BI', statut:'En service', nom:d.t, desc:d.mots || d.d || '', url:d.url, resp:'', maj:'',
+      themes:RVM.themesDe([d.d, d.t, d.mots].join(' ')), publics:[], par:currentUser?.email || ''}));
+    sv();
+  }
+const IC = {"app":"<svg class=\"oi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 4v5.5\"/></svg>","ia":"<svg class=\"oi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z\"/><path d=\"M19 14.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z\"/></svg>","bi":"<svg class=\"oi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 20v-9M12 20V4M19 20v-6\"/></svg>","doc":"<svg class=\"oi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 3h7l5 5v13H7z\"/><path d=\"M14 3v5h5M9.5 13h6M9.5 17h6\"/></svg>","star":"<svg class=\"oi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.3 6.9 19.2 8 13.5 3.7 9.5l5.8-.7z\"/></svg>","all":"<svg class=\"oi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13.5\" y=\"3.5\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13.5\" y=\"13.5\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>"};
+const OTYPES = {
+  'Application': {c: '#2B6CB0', i: IC.app, d: 'Outil de saisie ou de gestion'},
+  'Agent IA': {c: '#6D49B0', i: IC.ia, d: 'Assistant ou agent conversationnel'},
+  'Rapport BI': {c: '#2E7D5B', i: IC.bi, d: 'Tableau de bord Power BI'},
+  'Autre rapport': {c: '#C9811C', i: IC.doc, d: 'Rapport, fichier ou synthèse'}
+};
+const OSTAT = {'En service': 't-ok', 'Pilote': 't-pa', 'En projet': 't-av', 'Arrêté': 't-no'};
+const PUBLICS = ['Techniciens', 'Producteurs', 'Directions OP', 'Service technique', 'Commerce'];
+const wide = matchMedia('(min-width: 861px)').matches;
+let O = {theme: '', type: '', q: '', fav: false, form: null, open: {c: wide, e: wide}};
+const COMS = RVM.themesCom, norm = RVM.norm, themeChecks = RVM.themeChecks, frD = RVM.fr;
+const oThemes = () => [['c', 'Commissions et groupes de travail', COMS], ['e', "Enjeux de l'Institut", C13.enjeux.map(e => e.nom)]];
+const oMatch = (a, skip = {}) => {
+  if (!skip.theme && O.theme && !(O.theme === '∅' ? !(a.themes || []).length : (a.themes || []).includes(O.theme))) return false;
+  if (!skip.type && O.type && a.type !== O.type) return false;
+  if (O.fav && !prefs().favs.includes(a.id)) return false;
+  if (O.q) { const h = norm([a.nom, a.desc, a.type, a.resp, a.statut, ...(a.themes || []), ...(a.publics || [])].join(' ')); if (!norm(O.q).split(/\s+/).every(w => h.includes(w))) return false; }
+  return true;
+};
+function vue() {
+  R().innerHTML = `<section class="ohero"><div class="oht"><p class="eyebrow" style="margin:0 0 6px">06 — APPLICATIONS, AGENTS &amp; BI</p><h1>Les outils de l'Institut</h1>
+      <p>Applications, agents IA et rapports BI, classés par thème : commissions, groupes de travail et enjeux.</p></div>
+    <form class="vsearch" id="os"><input class="in" id="oq" type="search" value="${h(O.q)}" placeholder="Rechercher un outil, un thème…" aria-label="Rechercher un outil"><button class="btn p" type="submit">Rechercher</button></form></section>
+  <div class="otypes" id="otypes"></div>
+  <div id="oside"></div><div id="omain"></div>`;
+  Q('#os').onsubmit = e => { e.preventDefault(); O.q = Q('#oq').value.trim(); renderO(); };
+  Q('#oq').oninput = e => { if (!e.target.value) { O.q = ''; renderO(); } };
+  renderO();
+}
+function renderO() { renderOTypes(); renderOSide(); renderOMain(); }
+function renderOTypes() {
+  const el = Q('#otypes'), base = S.outils.liste.filter(a => oMatch(a, {type: 1}));
+  const lib = {'Application': 'Applications', 'Agent IA': 'Agents IA', 'Rapport BI': 'Rapports BI', 'Autre rapport': 'Autres rapports'};
+  const tuile = (on, attrs, c, ico, n, l) => `<button class="${on ? 'on' : ''}" ${attrs} style="--c:${c}"><span class="oico">${ico}</span><span class="otx"><b>${n}</b><span>${l}</span></span></button>`;
+  el.innerHTML = tuile(!O.type && !O.fav, 'data-ty=""', '#7A1F2B', IC.all, base.length, 'Tous les outils') +
+    Object.entries(OTYPES).map(([k, v]) => tuile(O.type === k, `data-ty="${k}"`, v.c, v.i, base.filter(a => a.type === k).length, lib[k])).join('') +
+    tuile(O.fav, 'data-fav="1"', '#C9A04A', IC.star, prefs().favs.filter(id => S.outils.liste.some(a => a.id === id)).length, 'Mes favoris');
+  el.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { O.type = O.type === b.dataset.ty ? '' : b.dataset.ty; if (!b.dataset.ty) O.fav = false; renderO(); });
+  el.querySelector('[data-fav]').onclick = () => { O.fav = !O.fav; renderO(); };
+}
+function renderOSide() {
+  const el = Q('#oside');
+  el.innerHTML = `<div class="otool">${O.theme ? `<button class="btn" id="oall">← Tous les thèmes</button><span class="ocrumb">${O.theme === '∅' ? 'Sans thème' : h(O.theme)}</span>` : ''}${ED() ? '<button class="btn p" id="onew">+ Référencer un outil</button>' : ''}</div>`;
+  if (Q('#oall')) Q('#oall').onclick = () => { O.theme = ''; O.form = null; renderO(); };
+  if (Q('#onew')) Q('#onew').onclick = () => { O.form = {themes: O.theme && O.theme !== '∅' ? [O.theme] : [], type: O.type || 'Rapport BI', statut: 'En service', publics: []}; renderOMain(); Q('#omain').scrollIntoView({behavior: 'smooth', block: 'start'}); };
+}
+const oCard = a => { const t = OTYPES[a.type] || OTYPES['Autre rapport'], fav = prefs().favs.includes(a.id);
+  return `<article class="ocard" style="--c:${t.c}"><div class="oct"><span class="otag"><i>${t.i}</i> ${h(a.type.toUpperCase())}</span><span class="tag ${OSTAT[a.statut] || ''}">${h(a.statut || '')}</span>
+      <button class="ofav ${fav ? 'on' : ''}" data-fv="${a.id}" aria-pressed="${fav}" aria-label="${fav ? 'Retirer des favoris' : 'Ajouter aux favoris'} : ${h(a.nom)}">${fav ? '★' : '☆'}</button></div>
+    <h3>${h(a.nom)}</h3><p class="sm">${h(a.desc || '')}</p>
+    <p class="othm">${(a.themes || []).map(x => `<button data-t2="${h(x)}">${h(x)}</button>`).join('')}</p>
+    <dl class="ometa">${a.resp ? `<dt>Référent</dt><dd>${h(a.resp)}</dd>` : ''}${(a.publics || []).length ? `<dt>Pour</dt><dd>${h(a.publics.join(', '))}</dd>` : ''}${a.maj ? `<dt>Mise à jour</dt><dd>${h(a.maj)}</dd>` : ''}</dl>
+    <div class="oact">${a.url ? (a.url.startsWith('#') ? `<a class="btn p" href="${h(a.url)}">Ouvrir →</a>` : `<a class="btn p" href="${h(a.url)}" target="_blank" rel="noopener noreferrer">Ouvrir ↗</a>`) : '<span class="sm mute">Lien à venir</span>'}${ED() ? `<button class="btn" data-ed="${a.id}">Modifier</button>` : ''}</div></article>`; };
+function sansTheme() {
+  const ls = S.outils.liste.filter(a => !(a.themes || []).length && (!O.type || a.type === O.type)); if (!ls.length) return '';
+  return `<h3 class="ogh">À classer</h3><div class="otiles"><button class="otile" data-t="∅"><b>Sans thème</b><span>${Object.entries(OTYPES).map(([k, v]) => { const n = ls.filter(a => a.type === k).length; return n ? `<em style="--c:${v.c}" title="${n} ${k}">${v.i} ${n}</em>` : ''; }).join('')}</span></button></div>`;
+}
+function renderOMain() {
+  const el = Q('#omain'); if (!el) return;
+  if (O.form) { renderOForm(el); return; }
+  const l = S.outils.liste.filter(a => oMatch(a)).sort((a, b) => (prefs().favs.includes(b.id) - prefs().favs.includes(a.id)) || Object.keys(OTYPES).indexOf(a.type) - Object.keys(OTYPES).indexOf(b.type) || a.nom.localeCompare(b.nom));
+  let head = '';
+  if (O.theme) { const e = C13.enjeux.find(x => x.nom === O.theme);
+    const rv = RVM.prochains(O.theme);
+    head = `<section class="card othead"><p class="eyebrow" style="margin:0">${e ? "ENJEU DE L'INSTITUT" : 'COMMISSION / GROUPE DE TRAVAIL'}</p><h2>${O.theme === '∅' ? 'Sans thème (à classer)' : h(O.theme)}</h2>${e && e.obj ? `<p class="sm"><b>Objectif :</b> ${h(e.obj)}</p>` : ''}
+      <div class="othl">${e ? `<a class="lk" href="#carto" data-carto="${e.id}">Voir l'enjeu dans la Cartographie →</a>` : ''}${rv.length ? `<span class="sm"><b>Prochains rendez-vous :</b> ${rv.map(r => `<a class="lk" href="#visites" data-rv="${r.id}">${h(RVM.fr(r.date, {day: 'numeric', month: 'short'}))} · ${h(r.titre)}</a>`).join(' · ')}</span>` : ''}</div></section>`; }
+  const f = [O.type, O.fav ? 'Favoris' : '', O.q ? `« ${O.q} »` : ''].filter(Boolean).join(' · ');
+  let body;
+  if (!S.outils.liste.length) body = `<div class="empty">Aucun outil référencé pour l'instant. Utilisez « + Référencer un outil » pour ajouter une application, un agent IA, un rapport BI ou un autre rapport, et rattachez-le à un ou plusieurs thèmes.</div>`;
+  else if (!O.theme && !O.q && !O.fav) {
+    body = oThemes().map(([k, g, th]) => `<h3 class="ogh ${k}">${g}</h3><div class="otiles ${k}">${th.map(t => { const ls = S.outils.liste.filter(a => (a.themes || []).includes(t) && (!O.type || a.type === O.type));
+      return `<button class="otile ${ls.length ? '' : 'z'}" data-t="${h(t)}"><b>${h(t)}</b><span>${Object.entries(OTYPES).map(([k, v]) => { const n = ls.filter(a => a.type === k).length; return n ? `<em style="--c:${v.c}" title="${n} ${k}">${v.i} ${n}</em>` : ''; }).join('') || '<small>Aucun outil</small>'}</span></button>`; }).join('')}</div>`).join('') + sansTheme();
+  } else body = l.length ? `<div class="ogrid">${l.map(oCard).join('')}</div>` : `<div class="empty">Aucun outil ne correspond${O.theme ? ' pour ce thème' : ''}.</div>`;
+  const banniere = ED() && aReprendreOutils().length ? `<p class="sm" style="margin:0 0 12px"><button class="btn" id="orep">Reprendre ${aReprendreOutils().length} rapports BI et applications déjà référencés dans « Documents »</button> <span class="mute">Ils sont copiés ici ; à classer ensuite par thème.</span></p>` : '';
+  el.innerHTML = banniere + head + `<div class="sech"><h2>${O.theme || O.q || O.fav ? `${l.length} outil(s)` : 'Par thème'}</h2><span class="mute sm">${f ? 'filtre : ' + h(f) : 'cliquez sur un thème pour voir ses outils'}</span></div>` + body +
+    `<div class="olegend">${Object.entries(OTYPES).map(([k, v]) => `<span style="--c:${v.c}"><i>${v.i}</i> <b>${k}</b> : ${v.d}</span>`).join('')}</div>`;
+  { const b = el.querySelector('#orep'); if (b) b.onclick = () => { reprendreOutils(); renderO(); }; }
+  el.querySelectorAll('[data-t],[data-t2]').forEach(b => b.onclick = () => { O.theme = b.dataset.t || b.dataset.t2; renderO(); el.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+  el.querySelectorAll('[data-fv]').forEach(b => b.onclick = () => { const i = prefs().favs.indexOf(b.dataset.fv); if (i < 0) prefs().favs.push(b.dataset.fv); else prefs().favs.splice(i, 1); svp(); renderO(); });
+  el.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { O.form = {...S.outils.liste.find(a => a.id === b.dataset.ed)}; renderOMain(); el.scrollIntoView({behavior: 'smooth', block: 'start'}); });
+  el.querySelectorAll('[data-carto]').forEach(a => a.onclick = ev => { ev.preventDefault(); CAM.choisir(a.dataset.carto, false); aller('cartographie'); });
+  el.querySelectorAll('[data-rv]').forEach(a => a.onclick = ev => { ev.preventDefault(); RVM.ouvrir(a.dataset.rv); aller('reunions'); vueReunions(); });
+}
+function renderOForm(el) { const f = O.form, ck = (n, v, on) => `<label class="tck"><input type="checkbox" name="${n}" value="${h(v)}" ${on ? 'checked' : ''}><span>${h(v)}</span></label>`;
+  el.innerHTML = `<section class="card vdet" style="margin-top:0"><div class="sech" style="margin:0 0 10px"><h2 style="font-size:20px">${f.id ? "Modifier l'outil" : 'Référencer un outil'}</h2><button class="x" id="ofx" aria-label="Fermer">✕</button></div>
+    <form id="of" class="rf"><label>Type<select class="in" name="type">${Object.keys(OTYPES).map(t => `<option ${f.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <label>Statut<select class="in" name="statut">${Object.keys(OSTAT).map(t => `<option ${f.statut === t ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <label class="full">Nom<input class="in" name="nom" required value="${h(f.nom || '')}" placeholder="Ex. Rendements hebdo par OP"></label>
+      <label class="full">Description<textarea class="in" name="desc" rows="2" placeholder="À quoi sert l'outil, quelles données">${h(f.desc || '')}</textarea></label>
+      <label class="full">Lien d'accès<input class="in" name="url" type="url" value="${h(f.url || '')}" placeholder="https://app.powerbi.com/… , https://rougeline.sharepoint.com/… , lien de l'appli ou de l'agent"></label>
+      <label>Référent<input class="in" name="resp" value="${h(f.resp || '')}" placeholder="Nom ou service"></label>
+      <label>Fréquence de mise à jour<input class="in" name="maj" value="${h(f.maj || '')}" placeholder="Ex. hebdomadaire, en continu"></label>
+      ${themeChecks(f.themes || [])}
+      <fieldset class="tset full"><legend>Pour qui</legend><div class="tgrid">${PUBLICS.map(p => ck('publics', p, (f.publics || []).includes(p))).join('')}</div></fieldset>
+      <p class="sm err full" id="oferr" role="alert"></p>
+      <div class="full" style="display:flex;gap:8px"><button class="btn p" type="submit" style="flex:1;justify-content:center">${f.id ? 'Enregistrer' : 'Ajouter'}</button>${f.id ? '<button class="btn" type="button" id="odel" style="border-color:var(--rup);color:var(--rup)">Supprimer</button>' : ''}</div></form></section>`;
+  Q('#ofx').onclick = () => { O.form = null; renderOMain(); };
+  Q('#of').onsubmit = e => { e.preventDefault(); const d = new FormData(e.target), u = d.get('url').trim();
+    if (u && !/^https:\/\//i.test(u)) { Q('#oferr').textContent = "Le lien doit commencer par https://"; return; }
+    if (!d.getAll('themes').length) { Q('#oferr').textContent = 'Cochez au moins un thème : l\'onglet est organisé par thème.'; return; }
+    const o = {type: d.get('type'), statut: d.get('statut'), nom: d.get('nom').trim(), desc: d.get('desc').trim(), url: u, resp: d.get('resp').trim(), maj: d.get('maj').trim(), themes: d.getAll('themes'), publics: d.getAll('publics')};
+    if (f.id) Object.assign(S.outils.liste.find(a => a.id === f.id), o); else S.outils.liste.push({id: uid(), par: currentUser?.email || '', ...o});
+    sv(); O.form = null; renderO(); };
+  const del = Q('#odel'); if (del) del.onclick = () => { if (!del.dataset.ok) { del.dataset.ok = 1; del.textContent = 'Confirmer la suppression'; return; } S.outils.liste = S.outils.liste.filter(a => a.id !== f.id); prefs().favs = prefs().favs.filter(x => x !== f.id); sv(); O.form = null; renderO(); };
+}
+  return {vue, themeActif: () => O.theme, choisirTheme: t => { O.theme = t; O.form = null; }};
 })();
 
 /* ============ 02 · Indicateurs (administrateurs) — tableau de bord du fichier « Indicateurs Institut Technique » ============ */
@@ -3381,7 +4505,23 @@ function barreAnneeDocs(){
   </div>`;
 }
 
+let modeReunions = 'calendrier';
 function vueReunions(){
+  const el = document.getElementById('v-reunions');
+  const bascule = `<div class="mq no-print" style="margin-bottom:14px"><div class="vtog" role="group" aria-label="Affichage">
+    <button data-mode-reunions="calendrier" class="${modeReunions==='calendrier'?'on':''}">Calendrier des rencontres</button>
+    <button data-mode-reunions="documents" class="${modeReunions==='documents'?'on':''}">Documents et rapports BI</button></div></div>`;
+  if(modeReunions==='documents'){ vueDocumentsAnciens(); el.insertAdjacentHTML('afterbegin', bascule); return; }
+  el.innerHTML = bascule + '<div class="mq" id="rv-zone"></div>';
+  RVM.vue();
+}
+(function(){ document.getElementById('v-reunions').addEventListener('click', e=>{ const b = e.target.closest('[data-mode-reunions]'); if(!b) return; modeReunions = b.dataset.modeReunions; vueReunions(); }); })();
+function vueOutils(){
+  const el = document.getElementById('v-outils');
+  el.innerHTML = '<div class="mq" id="ou-zone"></div>';
+  OUM.vue();
+}
+function vueDocumentsAnciens(){
   const el = document.getElementById('v-reunions');
   if(rechDocs.trim()==='' && !RUBRIQUES_DOCS[rubActive]) rubActive = 'reunions';
   el.innerHTML = `
@@ -8995,7 +10135,7 @@ function demanderAssistant(question, parVoix){
     else if(type==='commission'){ comActive = id; comPartie = 'commission'; ficheVar = ''; ficheSan = ''; ficheOutil = ''; comRecherche = ''; aller('commissions'); vueCommissions(); }
     else if(type==='fraise'){ comActive = 'cvfr'; comPartie = 'essais'; fraiseProfil = ''; fraiseOuvert[id] = true; ficheVar = ''; ficheSan = ''; ficheOutil = ''; comRecherche = ''; aller('commissions'); vueCommissions();
       setTimeout(()=>{ const x = [...document.querySelectorAll('#v-commissions [data-fr-nom]')].find(n=>n.dataset.frNom===id); x?.querySelector('details')?.setAttribute('open',''); x?.scrollIntoView({block:'center'}); }, 80); }
-    else if(type==='enjeu'){ enjeuActif = id; aller('cartographie'); vueCartographie(); }
+    else if(type==='enjeu'){ CAM.choisirExcel(id); aller('cartographie'); CAM.majTout(); }
     else if(type==='hebdo'){ aller('hebdo'); }
     if(innerWidth < 900 || type==='essai' || type==='variete' || type==='outil' || type==='fraise' || type==='commission' || type==='projets') basculer(false);
   };
